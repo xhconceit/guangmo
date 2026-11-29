@@ -16,6 +16,50 @@ function tokenValue(name) {
   return tokenStyles.getPropertyValue(name).trim().toUpperCase();
 }
 
+const colorUses = {
+  "--surface": "对话画布",
+  "--sidebar": "侧栏底色",
+  "--outer": "工作台外底色",
+  "--input": "输入区与用户气泡",
+  "--panel": "卡片底色",
+  "--popup-bg": "弹层底色",
+  "--selected": "导航选中项",
+  "--hover": "悬停底色",
+  "--text": "标题与回答正文",
+  "--secondary": "对话输入提示、辅助文字",
+  "--muted": "作者署名、次要说明",
+  "--line": "分隔线",
+  "--input-line": "输入框边线",
+  "--strong": "主按钮底色",
+  "--on-strong": "主按钮文字与图标",
+  "--focus": "键盘焦点环",
+  "--soft-bg": "次按钮底色",
+  "--avatar-bg": "头像底色",
+  "--reference-highlight-bg": "引用高亮",
+  "--disabled-foreground": "禁用文字与图标",
+  "--disabled-bg": "禁用按钮底色",
+  "--disabled-border": "禁用控件边线",
+  "--disabled-input-bg": "禁用输入框底色",
+  "--switch-disabled-on-bg": "禁用开关底色（开启时）"
+};
+
+function readThemeUses(dark) {
+  const wasDark = root.classList.contains("theme-dark");
+  root.classList.toggle("theme-dark", dark);
+  const byColor = new Map();
+  for (const [name, use] of Object.entries(colorUses)) {
+    const color = tokenValue(name);
+    if (!byColor.has(color)) byColor.set(color, []);
+    byColor.get(color).push(use);
+  }
+  root.classList.toggle("theme-dark", wasDark);
+  return byColor;
+}
+
+const themeUses = [
+  ["浅色", readThemeUses(false)],
+  ["深色", readThemeUses(true)]
+];
 const grayLevelByColor = new Map();
 for (const name of graySteps) {
   const grayLevel = name.slice("--gray-".length);
@@ -27,6 +71,15 @@ for (const name of graySteps) {
   const level = document.createElement("strong");
   level.textContent = grayLevel;
   step.append(level, color);
+  const uses = document.createElement("dl");
+  for (const [theme, usesByColor] of themeUses) {
+    const term = document.createElement("dt");
+    term.textContent = theme;
+    const description = document.createElement("dd");
+    description.textContent = usesByColor.get(color)?.join("、") ?? "未分配";
+    uses.append(term, description);
+  }
+  step.append(uses);
   scale.append(step);
 }
 
