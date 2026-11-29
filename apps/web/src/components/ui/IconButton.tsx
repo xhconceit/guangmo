@@ -10,8 +10,8 @@ type IconButtonProps = Omit<
 };
 
 const sizeClasses = {
-  sm: "size-[34px] [&_svg]:size-[18px]",
-  md: "size-9 [&_svg]:size-5",
+  sm: "[&_svg]:size-[18px]",
+  md: "[&_svg]:size-5",
 };
 
 export function IconButton({
@@ -32,12 +32,11 @@ export function IconButton({
         "[&_svg]:shrink-0",
         "m-0 border-0 p-0 rounded-control",
         "bg-transparent text-secondary",
-        "transition-colors",
+        "size-compact pointer-coarse:size-touch control-transition",
         "enabled:cursor-pointer enabled:hover:bg-hover",
-        "enabled:hover:text-foreground",
+        "enabled:hover:text-foreground enabled:active:bg-pressed enabled:active:text-foreground",
         "disabled:cursor-not-allowed disabled:text-disabled",
-        "focus-visible:outline-2 focus-visible:outline-offset-2",
-        "focus-visible:outline-focus",
+        "focus-visible:control-focus",
         sizeClasses[size],
         className,
       ]

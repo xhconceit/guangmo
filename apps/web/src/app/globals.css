@@ -11,6 +11,7 @@
   --color-foreground: var(--text);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
+  --color-avatar: var(--avatar-bg);
   --color-soft: var(--soft-bg);
   --color-pressed: var(--pressed-bg);
   --color-pressed-strong: var(--pressed-strong-bg);
@@ -27,6 +28,9 @@
 
   --color-line: var(--line);
 
+  --spacing-compact: var(--control-compact);
+  --spacing-touch: var(--control-touch);
+  --spacing-control-inset: var(--space-3);
   --spacing-panel-gap: var(--panel-gap);
   --spacing-page-inset: var(--page-inset);
   --spacing-frame-gap: var(--frame-gap);
@@ -53,9 +57,27 @@
   --text-page-heading--font-weight: var(--weight-semibold);
   --text-page-heading-mobile: var(--text-page-title-mobile);
 
+  --text-button: var(--text-control);
+  --text-button--line-height: var(--leading-standard);
+  --text-button--font-weight: var(--weight-medium);
+
   --text-gallery-category: var(--text-body);
   --text-gallery-category--line-height: var(--leading-standard);
   --text-gallery-category--font-weight: var(--weight-medium);
+}
+
+@utility control-focus {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+}
+
+@utility control-transition {
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--duration-color);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0s;
+  }
 }
 
 @utility grid-cols-workspace {

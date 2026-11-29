@@ -14,8 +14,8 @@ const variantClasses = {
 };
 
 const sizeClasses = {
-  sm: "min-h-[34px] px-3 py-1.5 text-xs leading-5",
-  md: "min-h-11 px-3 py-2 text-sm leading-5",
+  sm: "py-1",
+  md: "py-1.5",
 };
 
 export function Button({
@@ -36,11 +36,11 @@ export function Button({
         "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
         "m-0 border-0",
         shape === "pill" ? "rounded-full" : "rounded-control",
-        "transition-colors",
+        "text-button px-control-inset min-h-compact pointer-coarse:min-h-touch",
+        "control-transition",
         "enabled:cursor-pointer",
         "disabled:cursor-not-allowed disabled:text-disabled",
-        "focus-visible:outline-2 focus-visible:outline-offset-2",
-        "focus-visible:outline-focus",
+        "focus-visible:control-focus",
         variantClasses[variant],
         sizeClasses[size],
         className,
