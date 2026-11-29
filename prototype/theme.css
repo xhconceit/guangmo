@@ -60,6 +60,8 @@
   --border-width: 1px;
   --focus-width: 2px;
   --duration-color: 150ms;
+  --duration-check-stroke: 240ms;
+  --duration-radio-select: 220ms;
   --duration-popup: 200ms;
   --duration-theme: 400ms;
   --ease-popup: ease-out;

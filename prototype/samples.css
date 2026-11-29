@@ -113,21 +113,6 @@ input, progress { accent-color: var(--strong); }
 summary { cursor: pointer; }
 details ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
 details li + li { margin-top: var(--space-1); }
-.tip { position: relative; display: inline-block; }
-.tip [role=tooltip] {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 1;
-  white-space: nowrap;
-  border-radius: 10px;
-  padding: var(--space-1) var(--space-2);
-  background: var(--strong);
-  color: var(--on-strong);
-  font-size: var(--text-control);
-}
-.tip:not(.dismissed):hover [role=tooltip], .tip:not(.dismissed):focus-within [role=tooltip] { display: block; }
 #notice { position: fixed; z-index: 5; right: 24px; bottom: 24px; margin: 0; font-size: var(--text-control); }
 #notice:not(:empty) { padding: var(--space-1) var(--space-3); border-radius: 14px; background: var(--strong); color: var(--on-strong); box-shadow: var(--popup-shadow); }
 #notice { max-width: calc(100vw - 48px); overflow-wrap: anywhere; }
@@ -160,22 +145,9 @@ input[type=radio]:checked {
 input[type=radio]::before {
   content: "";
   width: 7px;
-  height: 4px;
-  border: solid var(--on-strong);
-  border-width: 0 0 2px 2px;
-  transform: rotate(-45deg);
-  opacity: 0;
-}
-input[type=radio]::before {
-  width: 7px;
   height: 7px;
-  border: 0;
-  transform: none;
   border-radius: 50%;
   background: var(--on-strong);
-}
-input[type=radio]:checked::before {
-  opacity: 1;
 }
 input:disabled { opacity: .55; cursor: default; }
 #volume { width: min(220px, 70%); }
@@ -273,7 +245,7 @@ dialog[open] { translate: 0 0; }
 button:not(:disabled):active { opacity: .75; }
 @supports (corner-shape: squircle) {
   .sample-table, dialog,
-  #notice, .tip [role=tooltip] {
+  #notice {
     corner-shape: squircle;
   }
 }

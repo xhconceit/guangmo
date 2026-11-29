@@ -74,13 +74,15 @@ try {
     <section>
       <h2>下拉选择</h2>
       <details class="picker select-preview" id="detail-picker">
-        <summary class="field" aria-label="内容详略：简明">简明</summary>
+        <summary class="field" aria-label="内容详略：简明"><span>简明</span><i class="ph ph-caret-down select-caret" aria-hidden="true"></i></summary>
         <div class="picker-panel picker-options">
           <button type="button" aria-pressed="true">简明</button>
           <button type="button" aria-pressed="false">详细</button>
         </div>
       </details>
-      <label class="preview select-preview">内容详略<select class="field" disabled><option>简明</option></select></label>
+      <label class="preview select-preview">内容详略
+        <span class="select-field"><select class="field" disabled><option>简明</option></select><i class="ph ph-caret-down select-caret" aria-hidden="true"></i></span>
+      </label>
     </section>
     <section>
       <h2>滑块</h2>
@@ -126,10 +128,6 @@ try {
       </div>
       <div id="overview" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">共 3 份学习资料</div>
       <div id="notes" role="tabpanel" aria-labelledby="notes-tab" tabindex="0" hidden>暂无笔记</div>
-    </section>
-    <section>
-      <h2>工具提示</h2>
-      <span class="tip"><button type="button" class="icon" aria-label="帮助" aria-describedby="help-tip"><i aria-hidden="true" class="ph-icon ph ph-question"></i></button><span role="tooltip" id="help-tip">只有你能看到这份资料</span></span>
     </section>
     <section>
       <h2>弹窗</h2>
@@ -265,7 +263,7 @@ const options = detailPicker.querySelectorAll('button');
 for (const option of options) {
   option.onclick = () => {
     for (const button of options) button.setAttribute('aria-pressed', String(button === option));
-    detailSummary.textContent = option.textContent;
+    detailSummary.querySelector('span').textContent = option.textContent;
     detailSummary.setAttribute('aria-label', '内容详略：' + option.textContent);
     detailPicker.open = false;
     detailSummary.focus();
@@ -384,13 +382,6 @@ for (const picker of pickers) {
     picker.open = false;
     picker.querySelector('summary').focus();
   });
-}
-for (const tip of document.querySelectorAll('.tip')) {
-  tip.addEventListener('keydown', event => {
-    if (event.key === 'Escape') tip.classList.add('dismissed');
-  });
-  tip.addEventListener('pointerleave', () => tip.classList.remove('dismissed'));
-  tip.addEventListener('focusout', () => tip.classList.remove('dismissed'));
 }
 </script>
 </html>
