@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>广莫 · 对话设计</title>
-  <meta name="description" content="从对话到项目卡片，看看广莫如何安排文字、灰阶与留白。">
+  <meta name="description" content="从对话到项目卡片，看看广莫如何使用文字、灰阶、留白与圆角。">
   <link rel="icon" href="../design/guangmo-logo-river.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../apps/web/src/app/tokens.css">
   <link rel="stylesheet" href="design-intro.css">
@@ -23,7 +23,8 @@
         <a href="#conversation">对话界面</a>
         <a href="#typography">文字排版</a>
         <a href="#palette">配色与色阶</a>
-        <a href="#layout">间距与卡片</a>
+        <a href="#layout">间距与留白</a>
+        <a href="#shapes">形状与圆角</a>
       </nav>
       <button type="button" class="theme-control" id="theme-switch">
         <img src="../design/icons/phosphor/regular/moon.svg" alt="" width="19" height="19">
@@ -37,8 +38,8 @@
       <div class="hero-copy">
         <p class="eyeline">个人 AI 工作台</p>
         <h1 id="hero-title">给思考，<br>留一点空间。</h1>
-        <p class="intro">广莫陪你梳理想法，安排下一步。它给出的建议，你可以修改、拒绝，也可以先放一放。</p>
-        <a class="primary-link" href="#conversation">体验对话原型</a>
+        <p class="intro">广莫陪你梳理想法，安排下一步。每条建议都可以修改、拒绝，或先放一放。</p>
+        <a class="primary-link" href="#conversation">看对话设计</a>
       </div>
       <figure class="brand-print">
         <svg class="print-art" viewBox="0 0 560 340" aria-hidden="true" focusable="false">
@@ -64,10 +65,7 @@
 
     <section id="conversation" class="chapter" aria-labelledby="conversation-title">
       <div class="chapter-heading">
-        <div>
-          <h2 id="conversation-title">对话界面</h2>
-          <p>提问收进气泡，回复直接排在画布上。</p>
-        </div>
+        <h2 id="conversation-title">对话界面</h2>
         <a class="quiet-link" href="../prototype/index.html#today" target="_blank" rel="noopener">单独打开原型</a>
       </div>
       <div class="workspace">
@@ -79,125 +77,167 @@
       <div class="chapter-heading">
         <div>
           <h2 id="typography-title">文字排版</h2>
-          <p>广莫使用系统无衬线字体。页面标题标明当前位置，回复小标题方便扫读，按钮文字用中等字重提示操作。</p>
+          <p>使用系统无衬线字体。</p>
         </div>
       </div>
-      <dl class="type-samples">
-        <div>
-          <dt>页面标题</dt>
-          <dd class="type-page-title">项目</dd>
-          <dd class="type-detail"><span data-length="--text-page-title"></span> · 半粗体 <span data-length="--weight-semibold"></span></dd>
+      <figure class="type-samples" aria-labelledby="typography-title">
+        <div class="type-row">
+          <span class="type-page-title">项目</span>
+          <p class="type-note">页面标题 <span><span data-length="--text-page-title"></span> · 半粗体 <span data-length="--weight-semibold"></span></span></p>
         </div>
-        <div>
-          <dt>回复小标题</dt>
-          <dd class="type-heading">用一句短标题点出要做的事</dd>
-          <dd class="type-detail"><span data-length="--text-section-title"></span> · 半粗体 <span data-length="--weight-semibold"></span></dd>
+        <div class="type-reply">
+          <div class="type-row">
+            <span class="type-author">广莫</span>
+            <p class="type-note">作者署名 <span><span data-length="--text-caption"></span> · 常规 <span data-length="--weight-regular"></span></span></p>
+          </div>
+          <p class="type-heading">把阅读挪到周六</p>
+          <p class="type-body">周六读原定的那一章，周三晚上留空。</p>
+          <div class="type-gap" style="--sample:var(--space-5)">
+            <span>两条建议间距 <span data-length="--space-5"></span></span>
+          </div>
+          <div class="type-row">
+            <span class="type-heading">周日留给复习</span>
+            <p class="type-note">回复小标题 <span><span data-length="--text-section-title"></span> · 半粗体 <span data-length="--weight-semibold"></span></span></p>
+          </div>
+          <div class="type-gap" style="--sample:var(--space-2)">
+            <span>小标题与正文 <span data-length="--space-2"></span></span>
+          </div>
+          <div class="type-row">
+            <span class="type-body">花十分钟回顾这一章，记下一个还没弄懂的问题。</span>
+            <p class="type-note">回答正文 <span><span data-length="--text-body"></span> · 常规 <span data-length="--weight-regular"></span> · <span data-length="--leading-reading"></span> 倍行高</span></p>
+          </div>
         </div>
-        <div>
-          <dt>回答正文</dt>
-          <dd class="type-body">正文接着说清楚这条建议怎样做。遇到较长的解释，舒展的行距让视线容易找到下一行。</dd>
-          <dd class="type-detail"><span data-length="--text-body"></span> · 常规 <span data-length="--weight-regular"></span> · <span data-length="--leading-reading"></span> 倍行高</dd>
+        <div class="type-controls">
+          <div class="type-row">
+            <span class="type-input">例如：帮我安排本周的学习…</span>
+            <p class="type-note">输入框文字 <span><span data-length="--text-input"></span> · 常规 <span data-length="--weight-regular"></span></span></p>
+          </div>
+          <div class="type-row">
+            <span class="type-button">上下文</span>
+            <p class="type-note">按钮文字 <span><span data-length="--text-control"></span> · 中等 <span data-length="--weight-medium"></span></span></p>
+          </div>
         </div>
-        <div>
-          <dt>输入框文字</dt>
-          <dd class="type-input">例如：帮我安排本周的学习…</dd>
-          <dd class="type-detail"><span data-length="--text-input"></span> · 常规 <span data-length="--weight-regular"></span></dd>
-        </div>
-        <div>
-          <dt>按钮文字</dt>
-          <dd class="type-button">上下文</dd>
-          <dd class="type-detail"><span data-length="--text-control"></span> · 中等 <span data-length="--weight-medium"></span></dd>
-        </div>
-        <div>
-          <dt>作者署名</dt>
-          <dd class="type-author">广莫</dd>
-          <dd class="type-detail"><span data-length="--text-caption"></span> · 常规 <span data-length="--weight-regular"></span></dd>
-        </div>
-      </dl>
-      <p class="type-spacing">小标题与自己的正文相隔 <span data-length="--space-2"></span>，到下一条建议留出 <span data-length="--space-5"></span>。只看留白，也能分清哪几行属于同一条建议。</p>
+      </figure>
     </section>
 
     <section id="palette" class="chapter palette" aria-labelledby="palette-title">
       <div class="chapter-heading">
         <div>
           <h2 id="palette-title">对话里的黑、白与灰</h2>
-          <p>回答与背景的明暗差最大，提示文字退后一级，让长回答更容易扫读。</p>
+          <p>把最强的明暗对比留给回答正文。</p>
         </div>
       </div>
-      <dl class="roles">
-        <div class="role" data-token="surface">
-          <dt>对话画布</dt><dd class="color-strip" style="--sample:var(--surface)"></dd>
-          <dd class="value"></dd>
+      <figure class="palette-example" aria-label="对话界面配色示例">
+        <div class="palette-chat">
+          <span class="measure-label palette-note canvas-note">对话画布 <span data-color="--surface"></span></span>
+          <p class="palette-bubble">周三晚上没空了，想把这周的阅读挪到周末。怎么安排？</p>
+          <div class="palette-reply">
+            <span class="type-author">广莫</span>
+            <p class="type-heading">把阅读挪到周六</p>
+            <div class="palette-text-row">
+              <p class="type-body">周六读原定的那一章，周三晚上留空。</p>
+              <span class="measure-label palette-note">回答正文 <span data-color="--text"></span></span>
+            </div>
+          </div>
+          <div class="shape-composer palette-composer">
+            <div class="palette-text-row">
+              <span class="palette-placeholder">例如：帮我安排本周的学习…</span>
+              <span class="measure-label palette-note">辅助文字（输入提示） <span data-color="--secondary"></span></span>
+            </div>
+            <span class="measure-label palette-note input-note">输入区与用户气泡 <span data-color="--input"></span></span>
+            <div class="shape-toolbar" aria-hidden="true">
+              <span class="shape-attachment"><img src="../design/icons/phosphor/regular/plus.svg" width="18" height="18" alt=""></span>
+              <span class="shape-context">上下文<img src="../design/icons/phosphor/regular/caret-down.svg" width="12" height="12" alt=""></span>
+              <span class="shape-send"></span>
+            </div>
+          </div>
         </div>
-        <div class="role" data-token="input">
-          <dt>输入区与用户气泡</dt><dd class="color-strip" style="--sample:var(--input)"></dd>
-          <dd class="value"></dd>
-        </div>
-        <div class="role" data-token="secondary">
-          <dt>辅助文字</dt><dd class="color-strip" style="--sample:var(--secondary)"></dd>
-          <dd class="value"></dd>
-        </div>
-        <div class="role" data-token="text">
-          <dt>回答正文</dt><dd class="color-strip" style="--sample:var(--text)"></dd>
-          <dd class="value"></dd>
-        </div>
-      </dl>
+      </figure>
 
       <div class="scale-section">
-        <div class="scale-heading">
-          <h3 id="scale-title">灰阶</h3>
-          <span class="readout" role="status"><span id="scale-usage"></span><span id="scale-value"></span></span>
-        </div>
-        <fieldset class="scale" id="scale" aria-labelledby="scale-title"></fieldset>
+        <h3 id="scale-title">灰阶</h3>
+        <ol class="scale" id="scale" aria-labelledby="scale-title"></ol>
       </div>
     </section>
 
     <section id="layout" class="chapter" aria-labelledby="layout-title">
       <div class="chapter-heading">
-        <div>
-          <h2 id="layout-title">间距、边距与卡片</h2>
-          <p>项目名和下一步行动放在一起，卡片之间的一道留白把不同项目分开。</p>
-        </div>
-        <a class="quiet-link" href="../prototype/index.html#projects" target="_blank" rel="noopener">打开项目原型</a>
+        <h2 id="layout-title">间距与留白</h2>
       </div>
-
-      <div class="geometry" data-measure="card-padding">
-        <figure class="geometry-example">
+      <dl class="spacing-scale" id="spacing-scale" aria-labelledby="layout-title"></dl>
+      <section class="spacing-example" id="project-spacing" aria-labelledby="project-spacing-title">
+        <div class="chapter-heading">
+          <h3 id="project-spacing-title">项目页的间距标注</h3>
+          <a class="quiet-link" href="../prototype/index.html#projects" target="_blank" rel="noopener">打开项目原型</a>
+        </div>
+        <figure class="geometry" aria-labelledby="project-spacing-title">
           <div class="sample-frame">
+            <span class="measure-label frame-label">工作台外距 <span data-length="--frame-gap"></span></span>
             <div class="sample-columns">
+              <span class="measure-label panels-label">侧栏间隔 <span data-length="--panel-gap"></span></span>
               <div class="sample-rail" aria-hidden="true">
                 <img src="../design/icons/phosphor/regular/chat-circle.svg" width="20" height="20" alt="">
                 <span><img src="../design/icons/phosphor/fill/circles-four.svg" width="20" height="20" alt=""></span>
               </div>
               <div class="sample-page">
-                <h3>项目</h3>
+                <span class="sample-title">项目</span>
+                <span class="measure-label side-label inset-label">内容左右边距 <span data-length="--page-inset"></span></span>
                 <div class="sample-cards">
-                  <article class="sample-card"><div class="card-content">
-                    <span>研究 / 写作</span>
-                    <h4>AI 与创作</h4>
-                    <p>下一步：完成文章提纲，对比两个创作者案例。</p>
-                  </div></article>
-                  <article class="sample-card"><div class="card-content">
-                    <span>摄影 / 实践</span>
-                    <h4>城市的另一面</h4>
-                    <p>下一步：为周末拍摄选一个地点，写下三个观察问题。</p>
-                  </div></article>
+                  <article class="sample-card">
+                    <span class="measure-label side-label padding-label">卡片内边距 <span data-length="--space-4"></span></span>
+                    <div class="card-content">
+                      <span>研究 / 写作</span>
+                      <h4>AI 与创作</h4>
+                      <p>下一步：完成文章提纲，对比两个创作者案例。</p>
+                    </div>
+                  </article>
+                  <article class="sample-card">
+                    <span class="measure-label side-label gap-label">卡片间隔 <span data-length="--space-2"></span></span>
+                    <div class="card-content">
+                      <span>摄影 / 实践</span>
+                      <h4>城市的另一面</h4>
+                      <p>下一步：为周末拍摄选一个地点，写下三个观察问题。</p>
+                    </div>
+                  </article>
                 </div>
               </div>
             </div>
           </div>
-          <figcaption>斜线标出所选位置。</figcaption>
         </figure>
+      </section>
+    </section>
 
-        <fieldset class="dimensions">
-          <legend>尺寸标注</legend>
-          <label><input type="radio" name="dimension" value="frame"><span>工作台外距</span><span data-length="--frame-gap"></span></label>
-          <label><input type="radio" name="dimension" value="panels"><span>侧栏间隔</span><span data-length="--panel-gap"></span></label>
-          <label><input type="radio" name="dimension" value="inset"><span>内容左右边距</span><span data-length="--page-inset"></span></label>
-          <label><input type="radio" name="dimension" value="card-gap"><span>卡片间隔</span><span data-length="--space-2"></span></label>
-          <label><input type="radio" name="dimension" value="card-padding" checked><span>卡片内边距</span><span data-length="--space-4"></span></label>
-          <label><input type="radio" name="dimension" value="radius"><span>卡片圆角</span><span data-length="--radius-lg"></span></label>
-        </fieldset>
+    <section id="shapes" class="chapter" aria-labelledby="shapes-title">
+      <div class="chapter-heading">
+        <h2 id="shapes-title">形状与圆角</h2>
+      </div>
+      <dl class="radius-scale" id="radius-scale" aria-labelledby="shapes-title"></dl>
+      <div class="shape-gallery">
+        <figure class="card-example">
+          <div class="sample-card">
+            <div class="card-content">
+              <span>摄影 / 实践</span>
+              <h4>城市的另一面</h4>
+              <p>下一步：为周末拍摄选一个地点。</p>
+            </div>
+          </div>
+          <figcaption><strong>项目卡片</strong><span><span data-length="--radius-lg"></span> 圆角</span></figcaption>
+        </figure>
+        <figure class="composer-example">
+          <div class="shape-composer">
+            <p>想把周三的阅读挪到周末。</p>
+            <div class="shape-toolbar" aria-hidden="true">
+              <span class="shape-attachment"><img src="../design/icons/phosphor/regular/plus.svg" width="18" height="18" alt=""></span>
+              <span class="shape-context">上下文<img src="../design/icons/phosphor/regular/caret-down.svg" width="12" height="12" alt=""></span>
+              <span class="shape-send"><img src="../design/icons/phosphor/regular/arrow-up.svg" width="18" height="18" alt=""></span>
+            </div>
+          </div>
+          <figcaption><strong>对话输入框</strong><span><span data-length="--radius-composer"></span> 圆角</span></figcaption>
+        </figure>
+        <figure class="send-example">
+          <span class="shape-send"><img src="../design/icons/phosphor/regular/arrow-up.svg" width="18" height="18" alt=""></span>
+          <figcaption><strong>发送按钮</strong><span>胶囊形</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>
