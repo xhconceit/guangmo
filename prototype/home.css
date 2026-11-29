@@ -124,6 +124,15 @@ main:has(#today.active) .topbar {
 }
 
 /* Keep the conversation layout compact once messages exist. */
+.chat-suggestions {
+  display: grid;
+  gap: var(--space-5);
+  white-space: normal;
+}
+
+.chat-suggestions h2 { margin: 0 0 var(--space-2); }
+.chat-suggestions p { margin: 0; }
+
 #today .has-messages .welcome,
 #today .has-messages .prompt-options {
   display: none;

@@ -1,5 +1,17 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## 界面实现
+
+[基础组件](src/components/ui)管理外观与状态，业务页面负责组合与触发条件。共用变量在 [globals.css](src/app/globals.css) 的 `@theme inline` 中按用途映射为 Tailwind 工具类，间距映射需核对实际取值。图标统一从 [Icon.tsx](src/components/ui/Icon.tsx) 导入并校准，只缩放图形，保持点击范围。连续圆角在 `@supports` 内应用于元素和伪元素，圆形和胶囊用 `data-corner="round"` 标记。输入高度和主题扩散范围可按内容与位置计算。
+
+目前待接入的共用设计包括：
+
+- 主题选择本地保存、统一排版和内容占位页限宽。
+- 复选框、开关和通用列表，按钮以外控件的紧凑／触屏尺寸、状态色和动效，以及按下、加载、错误和成功反馈。
+- 聊天圆角、边框和焦点尺度、面板及浮层阴影、间距工具类、主题动画参数与浮层显隐。
+
+对话页进展见[正式 Web 实现缺口](../../docs/对话页面规范.md#正式-web-实现缺口)。
+
 ## Getting Started
 
 First, run the development server:

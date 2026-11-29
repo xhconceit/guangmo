@@ -54,6 +54,18 @@
 <dialog id="study-note-dialog" aria-labelledby="study-note-heading"><form id="study-note-form"><div class="eyebrow">LEARNING NOTES</div><h2 id="study-note-heading">保存学习笔记</h2><label for="study-note-title">标题</label><input id="study-note-title" maxlength="100" required><label for="study-note-body">笔记 · 可以加入自己的理解</label><textarea id="study-note-body" required></textarea><div id="study-note-source" class="study-meta"></div><p id="study-save-status" role="status"></p><div class="dialog-actions"><button class="primary">保存笔记</button><button type="button" class="quiet" id="study-note-cancel">取消</button></div></form></dialog>
 <footer class="footer"><span>广莫 GUANGMO · 界面原型</span><span>本地演示 / 未连接真实数据</span></footer>
 </main></div>
+<template id="weekend-reply">
+  <div class="chat-suggestions">
+    <section>
+      <h2>把阅读挪到周六</h2>
+      <p>周六读原定的那一章，周三晚上留空。</p>
+    </section>
+    <section>
+      <h2>周日留给复习</h2>
+      <p>花十分钟回顾这一章，记下一个还没弄懂的问题。</p>
+    </section>
+  </div>
+</template>
 <dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-body"><div class="eyebrow" id="modal-label">日程草稿 · 等待你的确认</div><h2 id="modal-title"></h2><p id="modal-body"></p><div class="dialog-actions"><button class="primary" id="modal-confirm">确认保留这段时间</button><button class="quiet" id="modal-close">再想一想</button></div></dialog><div class="toast" role="status" aria-live="polite" aria-atomic="true" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);const modal=$('#modal');let confirmAction=()=>{};let toastTimer;
@@ -75,7 +87,40 @@ document.addEventListener('click',e=>{if(!contextMenu.contains(e.target)&&!conte
 let composing=false,compositionEnded=0;input.addEventListener('compositionstart',()=>composing=true);input.addEventListener('compositionend',()=>{composing=false;compositionEnded=performance.now()});input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!composing&&!e.isComposing&&e.keyCode!==229&&performance.now()-compositionEnded>100){e.preventDefault();form.requestSubmit()}};
 const sendButton=form.querySelector('.send');function syncInput(){sendButton.disabled=!input.value.trim();input.style.height='auto';input.style.height=Math.min(input.scrollHeight,240)+'px'}syncInput();
 input.addEventListener('input',()=>{syncInput();$('#chat-error').hidden=true;input.removeAttribute('aria-invalid')});
-form.onsubmit=e=>{e.preventDefault();if(composing)return;const value=input.value.trim();if(!value){$('#chat-error').textContent='请输入想聊的内容，再发送。';$('#chat-error').hidden=false;input.setAttribute('aria-invalid','true');input.focus();return}const result=$('#chat-result');result.hidden=false;$('.chat-home').classList.add('has-messages');const user=document.createElement('div');user.className='chat-message user';user.textContent=value;const reply=document.createElement('div');reply.className='chat-message assistant';const author=document.createElement('span');author.className='message-author';author.textContent='广莫';reply.append(author,document.createTextNode('我们可以先明确你想达成什么，再根据本周可以投入的时间，拆出一个可执行的小步骤。\n\n这是示例回复，当前原型尚未连接模型。'));result.append(user,reply);result.scrollTop=result.scrollHeight;input.value='';syncInput();input.focus()};
+function appendConversationTurn(question, answer) {
+  const result = $('#chat-result');
+  result.hidden = false;
+  $('.chat-home').classList.add('has-messages');
+
+  const user = document.createElement('div');
+  user.className = 'chat-message user';
+  user.textContent = question;
+  const reply = document.createElement('div');
+  reply.className = 'chat-message assistant';
+  const author = document.createElement('span');
+  author.className = 'message-author';
+  author.textContent = '广莫';
+  reply.append(author, answer);
+  result.append(user, reply);
+  return result;
+}
+form.onsubmit = event => {
+  event.preventDefault();
+  if (composing) return;
+  const question = input.value.trim();
+  if (!question) {
+    $('#chat-error').textContent = '请输入想聊的内容，再发送。';
+    $('#chat-error').hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+    return;
+  }
+  const result = appendConversationTurn(question, '我们可以先明确你想达成什么，再根据本周可以投入的时间，拆出一个可执行的小步骤。\n\n这是示例回复，当前原型尚未连接模型。');
+  result.scrollTop = result.scrollHeight;
+  input.value = '';
+  syncInput();
+  input.focus();
+};
 window.addEventListener('beforeunload',e=>{if(input.value.trim()){e.preventDefault();e.returnValue=''}});
 $('#review-feedback').onclick=()=>{$('#review-feedback').textContent='已记录你的反馈';toast('谢谢，你的反馈会帮助修正判断 · 演示')};$('#revise').onclick=()=>{page('today');$('#chat-input').value='关于上周的回看，我有不同的想法：';$('#chat-input').dispatchEvent(new Event('input'));$('#chat-input').focus()};document.querySelectorAll('.delete-memory').forEach(b=>b.onclick=()=>{const panel=b.closest('.secondary-panel');openModal('删除记忆','确认删除这条记忆？','删除后该记忆会从当前演示中移除，刷新页面可恢复。','确认删除',()=>{panel.remove();toast('已从本次演示中删除');requestAnimationFrame(()=>{const target=$('#memory .delete-memory')||$('#memory h1');target.tabIndex=0;target.focus()})})});$('#confirm-memory').onclick=()=>{$('#confirm-memory').closest('.secondary-panel').querySelector('.eyebrow').textContent='观察 · 用户已确认';$('#confirm-memory').disabled=true;$('#confirm-memory').textContent='已确认'};
 const historyToggle=$('#history-toggle'),historyPanel=$('#conversation-list'),historyNav=$('[data-page="today"]');let historyOpener=historyNav;
@@ -91,8 +136,41 @@ $('#prototype-info').onclick=()=>openModal('关于广莫','个人工作台原型
 function requestNewChat(){if(input.value.trim()){openModal('新建对话','放下当前草稿？','输入框里还有未发送的内容。新建对话会清空当前演示记录与草稿。','新建对话',resetChat)}else resetChat()}
 $('#new-chat').onclick=requestNewChat;$('#history-new-chat').onclick=requestNewChat;
 function resetChat(){page('today');if(window.matchMedia('(max-width:900px)').matches)closeHistory();history.replaceState(null,'','#today');$('#chat-result').replaceChildren();$('#chat-result').hidden=true;$('.chat-home').classList.remove('has-messages');input.value='';$('#file-input').value='';$('#attachment-label').textContent='';$('#attachment-label').title='';$('#chat-error').hidden=true;input.removeAttribute('aria-invalid');closeContext();syncInput();input.focus()}
-const themeToggle=$('#theme-toggle');function setTheme(dark){document.documentElement.classList.toggle('theme-dark',dark);themeToggle.setAttribute('aria-label',dark?'切换亮色主题':'切换暗色主题');themeToggle.title=dark?'切换亮色主题':'切换暗色主题';themeToggle.setAttribute('aria-pressed',String(dark));document.querySelector('meta[name="theme-color"]').content=dark?'#24252a':'#ffffff';try{localStorage.setItem('guangmo-theme',dark?'dark':'light')}catch{}}
-let savedTheme='light';try{savedTheme=localStorage.getItem('guangmo-theme')||'light'}catch{}setTheme(savedTheme==='dark');themeToggle.onclick=()=>animateTheme(themeToggle,()=>setTheme(!document.documentElement.classList.contains('theme-dark')));
+const themeToggle = $('#theme-toggle');
+const previewParams = new URLSearchParams(location.search);
+const isConversationPreview = window.parent !== window && previewParams.get('preview') === 'conversation';
+
+function setTheme(dark) {
+  document.documentElement.classList.toggle('theme-dark', dark);
+  themeToggle.title = dark ? '切换亮色主题' : '切换暗色主题';
+  themeToggle.setAttribute('aria-label', themeToggle.title);
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+  if (!isConversationPreview) {
+    try { localStorage.setItem('guangmo-theme', dark ? 'dark' : 'light'); } catch {}
+  }
+}
+if (isConversationPreview) {
+  setTheme(previewParams.get('theme') === 'dark');
+  const reply = $('#weekend-reply').content.firstElementChild.cloneNode(true);
+  appendConversationTurn('周三晚上没空了，想把这周的阅读挪到周末。怎么安排？', reply);
+  window.addEventListener('message', event => {
+    if (event.source !== window.parent || event.data?.type !== 'guangmo-preview-theme') return;
+    const theme = event.data.theme;
+    if (theme === 'light' || theme === 'dark') setTheme(theme === 'dark');
+  });
+} else {
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('guangmo-theme'); } catch {}
+  setTheme(savedTheme === 'dark');
+}
+themeToggle.onclick = () => animateTheme(themeToggle, () => {
+  const dark = !document.documentElement.classList.contains('theme-dark');
+  setTheme(dark);
+  if (isConversationPreview) {
+    window.parent.postMessage({ type: 'guangmo-preview-theme', theme: dark ? 'dark' : 'light' }, '*');
+  }
+});
 </script>
 <script>
 document.getElementById('history-close').innerHTML='<i aria-hidden="true" class="ph-icon ph ph-x"></i>';
