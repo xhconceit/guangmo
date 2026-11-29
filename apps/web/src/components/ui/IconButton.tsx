@@ -35,7 +35,7 @@ export function IconButton({
         "transition-colors",
         "enabled:cursor-pointer enabled:hover:bg-hover",
         "enabled:hover:text-foreground",
-        "disabled:cursor-not-allowed disabled:opacity-50",
+        "disabled:cursor-not-allowed disabled:text-disabled",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         "focus-visible:outline-focus",
         sizeClasses[size],

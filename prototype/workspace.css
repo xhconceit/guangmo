@@ -1,7 +1,7 @@
 /* Page structure and demo-specific layout. Shared controls live in ui.css. */
 @layer prototype {
 
-:root{color-scheme:light;--text:#29292e;--secondary:#72727b;--muted:#95959e;--sidebar:var(--surface);--hover:#eaeaec;--line:#e8e8ec;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--frame-gap:6px;--page-inset:20px;--header-height:52px;--rail-width:52px;--corner-shape:squircle;--radius-sm:12px;--radius-md:16px;--radius-lg:24px;--radius-composer:56px;--radius-panel:20px;--radius-button:20px;--radius:var(--radius-md)}
+
 /* Smooth rectangular corners; border-radius remains the compatibility fallback. */
 @supports (corner-shape: squircle){
   *,*::before,*::after{corner-shape:var(--corner-shape)}
@@ -27,8 +27,8 @@ main{position:relative}.topbar{height:var(--header-height)}.breadcrumb b{font-si
 
 
 /* Responsive spacing uses the same scale, with compact frame and page insets. */
-@media(width < 1000px){:root{--page-inset:16px}.chat-home{max-width:680px}.welcome h1{font-size:26px}.review-grid{grid-template-columns:1fr;gap:0}}
-@media(width < 640px){:root{--frame-gap:4px;--page-inset:12px;--header-height:48px;--rail-width:52px}.workspace-sidebar{padding:var(--space-3) var(--space-2)}.sidebar-compact .workspace-sidebar{padding:var(--space-2) var(--space-1)}.topbar-left{gap:var(--space-2)}.welcome h1{font-size:23px}.welcome p{font-size:13px}.chat-home{padding-bottom:var(--space-4)}.new-composer{padding:var(--space-3)}.new-composer textarea{font-size:16px;min-height:56px}.prompt-options{gap:var(--space-1);margin-top:var(--space-2)}.prompt-options button{font-size:11px;padding:var(--space-3) var(--space-2);min-height:44px}.has-messages .new-composer{margin-bottom:calc(var(--space-4) + env(safe-area-inset-bottom))}.chat-message.user{max-width:92%}.composer-tools{gap:var(--space-1)}.context-button{font-size:11px}#attachment-label{max-width:70px}.greeting{margin-top:var(--space-3)}.footer{font-size:9px}.dialog-actions button{min-height:44px}.new-conversation span{display:none}.page-actions{gap:var(--space-1)}.history-toggle{font-size:11px}}
+@media(width < 1000px){.chat-home{max-width:680px}.welcome h1{font-size:26px}.review-grid{grid-template-columns:1fr;gap:0}}
+@media(width < 640px){.workspace-sidebar{padding:var(--space-3) var(--space-2)}.sidebar-compact .workspace-sidebar{padding:var(--space-2) var(--space-1)}.topbar-left{gap:var(--space-2)}.welcome h1{font-size:23px}.welcome p{font-size:13px}.chat-home{padding-bottom:var(--space-4)}.new-composer{padding:var(--space-3)}.new-composer textarea{font-size:16px;min-height:56px}.prompt-options{gap:var(--space-1);margin-top:var(--space-2)}.prompt-options button{font-size:11px;padding:var(--space-3) var(--space-2);min-height:44px}.has-messages .new-composer{margin-bottom:calc(var(--space-4) + env(safe-area-inset-bottom))}.chat-message.user{max-width:92%}.composer-tools{gap:var(--space-1)}.context-button{font-size:11px}#attachment-label{max-width:70px}.greeting{margin-top:var(--space-3)}.footer{font-size:9px}.dialog-actions button{min-height:44px}.new-conversation span{display:none}.page-actions{gap:var(--space-1)}.history-toggle{font-size:11px}}
 .review-action,.memory-action{margin-left:var(--space-4)}
 
 /* Phosphor icons share one family across regular and filled states. */

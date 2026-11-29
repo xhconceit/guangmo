@@ -7,10 +7,10 @@ type ButtonProps = ComponentPropsWithoutRef<"button"> & {
 };
 
 const variantClasses = {
-  primary: "bg-strong text-on-strong enabled:hover:opacity-85",
+  primary: "bg-strong text-on-strong enabled:hover:opacity-85 enabled:active:bg-pressed-strong enabled:active:opacity-100 disabled:bg-disabled-bg",
   ghost:
-    "bg-transparent text-secondary enabled:hover:bg-hover enabled:hover:text-foreground",
-  soft: "bg-selected text-secondary enabled:hover:bg-hover enabled:hover:text-foreground",
+    "bg-transparent text-secondary enabled:hover:bg-hover enabled:hover:text-foreground enabled:active:bg-pressed enabled:active:text-foreground",
+  soft: "bg-soft disabled:bg-disabled-bg text-secondary enabled:hover:bg-hover enabled:hover:text-foreground enabled:active:bg-pressed enabled:active:text-foreground",
 };
 
 const sizeClasses = {
@@ -38,7 +38,7 @@ export function Button({
         shape === "pill" ? "rounded-full" : "rounded-control",
         "transition-colors",
         "enabled:cursor-pointer",
-        "disabled:cursor-not-allowed disabled:opacity-50",
+        "disabled:cursor-not-allowed disabled:text-disabled",
         "focus-visible:outline-2 focus-visible:outline-offset-2",
         "focus-visible:outline-focus",
         variantClasses[variant],

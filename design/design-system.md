@@ -6,7 +6,7 @@
 
 - 正文为已确认要求；待确认事项集中在第 12 节或页面规范，确认前保持现状。正式应用的实现缺口集中在第 10 节。
 - 本文定义设计用途、共用关系和交互要求；已声明的变量值以对应源码为准。尚未实现且需要明确的数值约束在本文保留。源码接入与验收通过分别记录。
-- 排版、间距、布局及通用圆角值见 [tokens.css](../apps/web/src/app/tokens.css)；补充状态色、输入背景、聊天圆角、轻投影、边框／焦点、控件／列表／开关尺度及动效见原型 [theme.css](../prototype/theme.css)。正式 `--radius-nav`、`--radius-panel` 暂位于 [globals.css](../apps/web/src/app/globals.css)。迁移变量时更新来源，不保留两份数值规范。
+- 正式 Web 和原型共用 [tokens.css](../apps/web/src/app/tokens.css) 中的设计变量，亮暗主题及响应式取值在此维护。原型 [theme.css](../prototype/theme.css) 引入该文件，并保留展示页专用尺度和原型样式别名。
 
 ## 2. 产品气质
 
@@ -261,7 +261,7 @@ Logo 与品牌颜色见[品牌说明](README.md)，保持轮廓和比例，不�
 ## 10. 样式实现约定
 
 - `tokens.css` 管基础值，`globals.css` 映射 Tailwind 工具类并负责重置、字体和底色；[基础组件](../apps/web/src/components/ui)管理外观、尺寸和状态，业务页负责布局组合。
-- 开发或修改 Web UI 时，使用共用设计值前，先查 `token.css` 中的变量、`globals.css` 中的 `@theme inline` ，以及现有基础组件的用法。已有同用途的 Tailwind 工具类时直接复用。已有设计变量且需要公共工具类时，先在 `globals.css` 补齐映射，再在组件或页面中使用改工具类。
+- 开发或修改 Web UI 时，使用共用设计值前，先查 `tokens.css` 中的变量、`globals.css` 中的 `@theme inline` ，以及现有基础组件的用法。已有同用途的 Tailwind 工具类时直接复用。已有设计变量且需要公共工具类时，先在 `globals.css` 补齐映射，再在组件或页面中使用该工具类。
 - 间距映射按用途和实际数值核对，不按数字名机械替换。
 - 连续曲率用 `--corner-shape`、`corner-shape: squircle`，在 `@supports` 内覆盖元素及伪元素；不支持时回退普通圆角。正式圆形／胶囊标记 `data-corner="round"`，此为 Web 近似。[参考](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape)
 - Web 图标只从 `@/components/ui/Icon` 导入，仅 `Icon.tsx` 直引 Phosphor，由 ESLint 限制。校准统一用 `calibrateIcon`：`CirclesFourIcon` 1.18；`BrainIcon` regular 0.9、fill 0.95；其他不缩放。调用方控制尺寸与字重，按钮／链接控制状态；不同尺寸与字重须检查效果。[SVG 与许可证](icons/phosphor/)
@@ -271,12 +271,12 @@ Logo 与品牌颜色见[品牌说明](README.md)，保持轮廓和比例，不�
 
 | 范围 | 缺口 |
 |---|---|
-| 颜色、主题 | 基础色阶抽取、主题本地保存；输入浅灰色与 Textarea 背景引用；soft 按钮／头像去除 `--selected` 复用；补充非选中、按下、禁用变量和组件接入，替换整体禁用透明度 |
-| 排版、布局 | 统一排版接入，Textarea 从 `text-sm` 接入输入字号；内容占位页接入限宽；中间屏宽内边距、手机安全区 |
-| 圆角、边界、阴影 | 圆角变量集中、聊天圆角接入；边框与焦点尺度接入、Textarea 边框表现对齐第 6 节；迁入并接入 `--frame-shadow`，通用浮层接入已有 `--popup-shadow` |
+| 颜色、主题 | 主题本地保存；头像接入 `--avatar-bg`，其余控件按用途接入状态变量 |
+| 排版、布局 | 统一排版接入；内容占位页接入限宽；手机安全区 |
+| 圆角、边界、阴影 | 聊天圆角接入；边框与焦点尺度接入；面板接入 `--frame-shadow`，通用浮层接入已有 `--popup-shadow` |
 | 控件、状态 | 紧凑／触屏及列表尺度；复选框、开关、通用列表组件；按下、加载、错误、成功反馈与语义 |
 | 动效 | 统一变量及减少动态效果适配；菜单／浮层显隐；主题动画内联参数迁入变量 |
-| 样式职责 | 全局 button／textarea 外观迁入组件；输入背景工具类修正为 `--input`；间距变量与 Tailwind 映射 |
+| 样式职责 | 继续补齐间距变量与 Tailwind 映射 |
 
 对话页面的具体实现缺口由页面规范维护。
 

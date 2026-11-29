@@ -54,14 +54,14 @@ export function Textarea({
       rows={rows}
       className={[
         "m-0 block w-full min-w-0 min-h-[52px]",
-        "rounded-[20px] border border-[var(--input-line)] px-3 py-2",
-        "bg-[var(--panel)] text-foreground",
-        "text-sm leading-5 placeholder:text-muted",
+        "rounded-field border-0 px-3 py-2",
+        "bg-input-bg text-foreground",
+        "text-field placeholder:text-muted",
         autoResize
           ? "max-h-[160px] resize-none overflow-y-auto"
           : "resize-y",
-        "focus:border-[var(--focus)] focus:outline-none focus:shadow-none",
-        "disabled:cursor-not-allowed disabled:opacity-50", className
+        "focus:outline-none focus:shadow-none",
+        "disabled:cursor-not-allowed disabled:bg-disabled-input disabled:text-disabled disabled:placeholder:text-disabled", className
       ].filter(Boolean).join(" ")}
     >
     </textarea>

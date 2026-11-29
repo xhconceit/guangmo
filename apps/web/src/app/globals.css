@@ -6,11 +6,19 @@
   --color-sidebar: var(--sidebar);
   --color-hover: var(--hover);
   --color-selected: var(--selected);
-  --color-input-bg: var(--input-bg);
+  --color-input-bg: var(--input);
 
   --color-foreground: var(--text);
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
+  --color-soft: var(--soft-bg);
+  --color-pressed: var(--pressed-bg);
+  --color-pressed-strong: var(--pressed-strong-bg);
+  --color-disabled: var(--disabled-foreground);
+  --color-disabled-bg: var(--disabled-bg);
+  --color-disabled-input: var(--disabled-input-bg);
+  --text-field: var(--text-input);
+  --text-field--line-height: var(--leading-standard);
   --color-focus: var(--focus);
 
   --color-strong: var(--strong);
@@ -27,8 +35,9 @@
   --spacing-group-inset: var(--space-5);
 
   --radius-control: var(--radius-button);
-  --radius-panel: 20px; /* 侧栏、会话列表和主区的面板圆角 */
-  --radius-nav: 20px; /* 侧栏导航项圆角 */
+  --radius-workspace: var(--radius-panel);
+  --radius-navigation: var(--radius-nav);
+  --radius-field: var(--radius-lg);
 
   --breakpoint-sm: 40rem; /* 640px */
   --breakpoint-md: 48rem; /* 768px */
@@ -75,44 +84,6 @@
   h1 {
     font-size: 32px;
     margin-bottom: 8px;
-  }
-
-  textarea {
-    width: 100%;
-    margin-top: 24px;
-    padding: 16px;
-    border: 1px solid var(--input-line);
-    border-radius: 12px;
-    background: var(--input);
-    color: var(--text);
-    font: inherit;
-    resize: vertical;
-  }
-
-  textarea:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--focus);
-  }
-
-  button:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
-
-  button {
-    margin-top: 12px;
-    padding: 10px 16px;
-    border: 0;
-    border-radius: var(--radius-button);
-    background: var(--strong);
-    color: var(--on-strong);
-    font: inherit;
-    cursor: pointer;
-  }
-
-  button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
   }
 }
 /* @media (prefers-reduced-motion: no-preference) { */
