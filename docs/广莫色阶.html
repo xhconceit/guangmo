@@ -77,7 +77,7 @@
       <div class="chapter-heading">
         <div>
           <h2 id="typography-title">文字排版</h2>
-          <p>使用系统无衬线字体。</p>
+          <p>统一使用系统无衬线字体。标题靠字号和字重拉开层次，正文用较宽的行距，方便逐行阅读。</p>
         </div>
       </div>
       <figure class="type-samples" aria-labelledby="typography-title">
@@ -124,7 +124,7 @@
       <div class="chapter-heading">
         <div>
           <h2 id="palette-title">对话里的黑、白与灰</h2>
-          <p>把最强的明暗对比留给回答正文。</p>
+          <p>深浅主题共用一套灰阶。回答正文与画布保持高对比，输入提示用较柔和的灰色。</p>
         </div>
       </div>
       <figure class="palette-example" aria-label="对话界面配色示例">
@@ -142,7 +142,7 @@
           <div class="shape-composer palette-composer">
             <div class="palette-text-row">
               <span class="palette-placeholder">例如：帮我安排本周的学习…</span>
-              <span class="measure-label palette-note">辅助文字（输入提示） <span data-color="--secondary"></span></span>
+              <span class="measure-label palette-note">输入提示 <span data-color="--secondary"></span></span>
             </div>
             <span class="measure-label palette-note input-note">输入区与用户气泡 <span data-color="--input"></span></span>
             <div class="shape-toolbar" aria-hidden="true">
@@ -155,14 +155,22 @@
       </figure>
 
       <div class="scale-section">
-        <h3 id="scale-title">灰阶</h3>
-        <ol class="scale" id="scale" aria-labelledby="scale-title"></ol>
+        <div class="chapter-heading">
+          <div>
+            <h3 id="scale-title">灰阶</h3>
+            <p id="scale-description">从白到近黑共 24 档，编号从 0 到 1150，每档加 50。浅色和深色两端分得较细，中段相邻两档的明暗差别更明显。</p>
+          </div>
+        </div>
+        <ol class="scale" id="scale" aria-labelledby="scale-title" aria-describedby="scale-description"></ol>
       </div>
     </section>
 
     <section id="layout" class="chapter" aria-labelledby="layout-title">
       <div class="chapter-heading">
-        <h2 id="layout-title">间距与留白</h2>
+        <div>
+          <h2 id="layout-title">间距与留白</h2>
+          <p>这组常用间距按 <span data-length="--space-1"></span> 的倍数取值。同一条建议的标题与正文靠近，两条建议之间多留白。</p>
+        </div>
       </div>
       <dl class="spacing-scale" id="spacing-scale" aria-labelledby="layout-title"></dl>
       <section class="spacing-example" id="project-spacing" aria-labelledby="project-spacing-title">
@@ -209,7 +217,10 @@
 
     <section id="shapes" class="chapter" aria-labelledby="shapes-title">
       <div class="chapter-heading">
-        <h2 id="shapes-title">形状与圆角</h2>
+        <div>
+          <h2 id="shapes-title">形状与圆角</h2>
+          <p>卡片和输入框用连续圆角，让直边平滑过渡到弧边。胶囊形按钮两端的半径等于按钮高度的一半。</p>
+        </div>
       </div>
       <dl class="radius-scale" id="radius-scale" aria-labelledby="shapes-title"></dl>
       <div class="shape-gallery">

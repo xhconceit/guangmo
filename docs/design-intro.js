@@ -16,10 +16,17 @@ function tokenValue(name) {
   return tokenStyles.getPropertyValue(name).trim().toUpperCase();
 }
 
+const grayLevelByColor = new Map();
 for (const name of graySteps) {
+  const grayLevel = name.slice("--gray-".length);
+  const color = tokenValue(name);
+  grayLevelByColor.set(color, grayLevel);
+
   const step = document.createElement("li");
   step.style.setProperty("--sample", "var(" + name + ")");
-  step.textContent = tokenValue(name);
+  const level = document.createElement("strong");
+  level.textContent = grayLevel;
+  step.append(level, color);
   scale.append(step);
 }
 
@@ -101,7 +108,9 @@ function applyTheme(dark) {
   themeSwitch.querySelector("img").src = "../design/icons/phosphor/regular/" + (dark ? "sun" : "moon") + ".svg";
   themeSwitch.querySelector("span").textContent = dark ? "浅色外观" : "深色外观";
   for (const label of colorLabels) {
-    label.textContent = tokenValue(label.dataset.color);
+    const color = tokenValue(label.dataset.color);
+    const level = grayLevelByColor.get(color);
+    label.textContent = level === undefined ? color : `${level} 档 · ${color}`;
   }
 }
 
