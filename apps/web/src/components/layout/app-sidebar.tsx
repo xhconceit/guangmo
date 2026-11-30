@@ -72,7 +72,7 @@ export function AppSidebar() {
       <div className="mt-auto flex shrink-0 flex-col items-center gap-1 pt-3">
         <IconButton
           size="md"
-          className="min-h-touch min-w-touch"
+          className="min-h-11 min-w-11"
           label="切换亮暗模式"
           title="切换亮暗模式"
           onClick={(event) => {

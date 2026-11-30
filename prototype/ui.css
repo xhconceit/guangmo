@@ -74,14 +74,14 @@ button:disabled, input:disabled, textarea:disabled, select:disabled, .field:disa
 button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disabled, select:disabled { background: var(--disabled-bg); }
 :is(.ghost, .quiet, .study-button, .icon-button, .lab-source button, .history-new-chat):disabled { background: transparent; }
 .avatar { background: var(--avatar-bg); color: var(--secondary); }
-.new-conversation, .secondary { background: var(--soft-bg); color: var(--secondary); }
+.new-conversation, .secondary { background: var(--secondary-bg); color: var(--secondary); }
 .study-passage.is-cited { background: var(--reference-highlight-bg); color: var(--text); }
 #chat-error, .theme-dark #chat-error { color: var(--text); }
 .app { gap: var(--panel-gap); }
 .chat-home, #today .chat-home:not(.has-messages) { max-width: var(--conversation-width); }
 .page:not(#today):not(#learning) { max-width: var(--content-width); }
 .sidebar-compact .workspace-sidebar nav a::before { border-radius: var(--radius-nav); }
-#theme-toggle { width: var(--control-touch); height: var(--control-touch); flex-shrink: 0; }
+#theme-toggle { width: 44px; height: 44px; flex-shrink: 0; }
 .icon-button, .attach-button, .history-header .history-close { width: var(--control-compact); height: var(--control-compact); }
 .history-items button, .history-new-chat, .picker-options button, .study-outline button {
   min-height: var(--list-single); padding: var(--space-2) var(--space-3); white-space: normal; overflow-wrap: anywhere;
@@ -222,22 +222,6 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .component-gallery #date-picker { width: 340px; }
 .component-gallery #date-picker > .picker-panel { width: 100%; padding: var(--space-2); }
 .component-gallery .size-example button { min-height: max(var(--control-compact), var(--sample-size)); }
-@media (width < 640px) {
-  h1, .greeting h1, #learning h1, .study-paper h2 { font-size: var(--text-page-title-mobile); }
-  #today .welcome h1 { font-size: var(--text-welcome-mobile); }
-  .has-messages .new-composer { margin-bottom: var(--space-4); }
-  #today .chat-home.has-messages { padding-bottom: env(safe-area-inset-bottom, var(--space-1)); }
-}
-@media (pointer: coarse) {
-  button, summary, .study-button, .study-tabs button, .lab-switch button, .history-items button,
-  .history-new-chat, .study-passage button, .study-citation, .study-composer .primary,
-  #today .attach-button, #today .context-button, #today .send, .picker-options button,
-  #detail-picker .picker-options button, .component-gallery .size-example button { min-height: var(--control-touch); }
-  .icon-button, .icon, .attach-button, .history-header .history-close, #today .attach-button,
-  .component-gallery .calendar-nav button { min-width: var(--control-touch); height: var(--control-touch); }
-  .component-gallery .calendar button { width: 100%; min-width: 0; height: var(--control-touch); }
-  .study-passage { padding-bottom: var(--space-7); }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
@@ -259,7 +243,7 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .ph-icon-sun, .star-fill { display: none; }
 .theme-dark .ph-icon-moon, #favorite[aria-pressed=true] .star-regular { display: none; }
 .theme-dark .ph-icon-sun, #favorite[aria-pressed=true] .star-fill { display: inline-block; }
-.component-gallery .secondary:not(:disabled):hover, .component-gallery button:not(.primary):not([role=tab]):not(:disabled):hover { background: var(--hover); }
+.component-gallery button:not(.primary):not([role=tab]):not(:disabled):hover:not(:where(.secondary:active, .ghost:active)) { background: var(--hover); }
 .component-gallery button:not(:disabled):active { background: var(--pressed-bg); opacity: 1; }
 .component-gallery .primary:not(:disabled):active { background: var(--pressed-strong-bg); color: var(--on-strong); }
 .component-gallery .icon[aria-pressed=true], .component-gallery .picker-options [aria-pressed=true] { background: var(--selected); }
@@ -330,9 +314,6 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
   .component-gallery #volume::-webkit-slider-thumb { corner-shape: round; }
   .component-gallery #volume::-moz-range-thumb { corner-shape: round; }
 }
-@media (pointer: coarse) {
-  .component-gallery #volume { height: var(--control-touch); }
-}
 .component-gallery #volume-value {
   min-width: 4ch;
   font-size: var(--text-caption);
@@ -349,15 +330,11 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .lab-compose textarea::placeholder, input::placeholder, textarea::placeholder { color: var(--secondary); }
 /* Keep shortcut pills and captions readable at every viewport. */
 #today .prompt-options button { min-height: var(--control-compact); }
-@media (pointer: coarse) { #today .prompt-options button { min-height: var(--control-touch); } }
 blockquote, .study-message blockquote, .study-selection, .knowledge-card blockquote {
   font: var(--weight-regular) var(--text-body)/var(--leading-reading) var(--font-sans);
 }
 .component-gallery .icon { width: var(--control-compact); height: var(--control-compact); }
 .component-gallery .size-example .icon { width: max(var(--control-compact), var(--sample-size)); height: max(var(--control-compact), var(--sample-size)); }
-@media (pointer: coarse) {
-  .component-gallery .icon, .component-gallery .size-example .icon { width: max(var(--control-touch), var(--sample-size, 0px)); height: max(var(--control-touch), var(--sample-size, 0px)); }
-}
 
 #today .new-composer textarea { max-height: min(240px, 35dvh); }
 
@@ -472,7 +449,7 @@ input[type=radio]:checked::before {
   margin: 0;
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-round);
-  background: var(--soft-bg);
+  background: var(--secondary-bg);
   box-shadow: none;
   cursor: inherit;
 }
@@ -505,9 +482,6 @@ input[type=radio]:checked::before {
 }
 .component-gallery .switch input[role=switch]:disabled::before {
   background: var(--disabled-foreground);
-}
-@media (pointer: coarse) {
-  .switch { min-height: var(--control-touch); }
 }
 @media (prefers-reduced-motion: reduce) {
   .switch input[role=switch]::before { transition: none; }
@@ -592,16 +566,6 @@ input[type=radio]:checked::before {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-@media (pointer: coarse) {
-  .component-gallery .tab-switch { --gallery-tab-height: var(--control-touch); }
-  .component-gallery .select-preview {
-    --gallery-select-height: var(--control-touch);
-    --gallery-select-option-height: var(--control-touch);
-  }
-  .component-gallery :is(input.field, select.field),
-  .component-gallery .picker > summary.field,
-  .component-gallery label.row { min-height: var(--control-touch); }
 }
 
 /* Gallery typography uses the same roles at every density and state. */

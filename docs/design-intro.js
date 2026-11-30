@@ -33,7 +33,7 @@ const colorUses = {
   "--strong": "主按钮底色",
   "--on-strong": "主按钮文字与图标",
   "--focus": "键盘焦点环",
-  "--soft-bg": "次按钮底色",
+  "--secondary-bg": "次按钮底色",
   "--avatar-bg": "头像底色",
   "--reference-highlight-bg": "引用高亮",
   "--disabled-foreground": "禁用文字与图标",

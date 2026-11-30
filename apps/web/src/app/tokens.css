@@ -9,9 +9,7 @@
 
   /* 已确认的排版尺度；页面与组件逐步接入。 */
   --text-welcome: 32px;
-  --text-welcome-mobile: 24px;
   --text-page-title: 28px;
-  --text-page-title-mobile: 24px;
   --text-section-title: 18px;
   --text-body: 16px;
   --text-input: 16px;
@@ -107,7 +105,7 @@
   --radius-panel: 20px;
   --radius-nav: 20px;
   --radius-composer: 56px;
-  --soft-bg: var(--gray-350);
+  --secondary-bg: var(--gray-350);
   --avatar-bg: var(--gray-350);
   --reference-highlight-bg: var(--gray-350);
   --scrollbar-thumb: #8a8a8a;
@@ -141,7 +139,6 @@
   --slider-track-height: 6px;
   --slider-thumb-size: 16px;
   --control-compact: 36px;
-  --control-touch: 44px;
   --list-single: 36px;
   --list-multiline: 60px;
 }
@@ -165,7 +162,7 @@
   --focus: var(--gray-550);
   --popup-shadow: 0 8px 28px var(--shadow-alpha-4);
   --frame-shadow: 0 1px 3px var(--shadow-alpha-5), 0 3px 12px var(--shadow-alpha-6);
-  --soft-bg: var(--gray-800);
+  --secondary-bg: var(--gray-800);
   --avatar-bg: var(--gray-800);
   --reference-highlight-bg: var(--gray-800);
   --scrollbar-thumb: #787982;
@@ -179,7 +176,4 @@
   --switch-disabled-on-bg: var(--gray-750);
 }
 
-@media (640px <= width < 1000px) { :root { --page-inset: 16px; } }
-@media (width < 640px) {
-  :root { --page-inset: 12px; --frame-gap: 4px; --panel-gap: 4px; --header-height: 48px; }
-}
+@media (width < 1000px) { :root { --page-inset: 16px; } }

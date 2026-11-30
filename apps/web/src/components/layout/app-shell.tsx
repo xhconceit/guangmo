@@ -48,7 +48,7 @@ export function AppShell({ sidebar, header, children }: AppShellProps) {
             m-0 w-full min-h-0 min-w-0 max-w-none flex-1
             overflow-y-auto
             px-page-inset
-            py-6 max-sm:py-4
+            py-6
           "
         >
           {children}

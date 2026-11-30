@@ -32,7 +32,7 @@ export function IconButton({
         "[&_svg]:shrink-0",
         "m-0 border-0 p-0 rounded-control",
         "bg-transparent text-secondary",
-        "size-compact pointer-coarse:size-touch control-transition",
+        "size-compact control-transition",
         "enabled:cursor-pointer enabled:hover:bg-hover",
         "enabled:hover:text-foreground enabled:active:bg-pressed enabled:active:text-foreground",
         "disabled:cursor-not-allowed disabled:text-disabled",

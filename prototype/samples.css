@@ -29,11 +29,6 @@ h1 { margin: 0 0 var(--space-4); font-size: var(--text-page-title); font-weight:
 .samples .size-example { gap: var(--space-2); }
 .samples .composer-sizes { gap: var(--space-4); }
 .gallery-intro { max-width: var(--content-width); margin: 0 auto var(--space-4); color: var(--secondary); }
-@media (max-width: 760px) {
-  .samples > section { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-5); }
-  .samples > section > h2 { grid-column: 1; grid-row: auto; padding-top: 0; }
-  .samples > section > :not(h2) { grid-column: 1; }
-}
 h2 { font-size: var(--text-section-title); font-weight: var(--weight-semibold); margin: 0 0 var(--space-1); }
 .preview { max-width: 380px; }
 .row:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
@@ -118,10 +113,6 @@ details li + li { margin-top: var(--space-1); }
 #notice { max-width: calc(100vw - 48px); overflow-wrap: anywhere; }
 dialog { padding: var(--space-4); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); max-width: min(420px, calc(100% - 32px)); box-shadow: var(--popup-shadow); }
 dialog p { margin: var(--space-2) 0 var(--space-3); color: var(--secondary); font-size: var(--text-control); }
-@media (max-width: 560px) {
-  header { padding-inline: var(--space-4); }
-  main { padding-inline: var(--space-3); }
-}
 button, .field {
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
 }

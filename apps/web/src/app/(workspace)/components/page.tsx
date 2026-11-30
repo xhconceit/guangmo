@@ -13,16 +13,23 @@ const buttonExamples = [
   },
 
   {
-    variant: "soft",
+    variant: "secondary",
     label: "次级",
     action: "预览",
   },
   { variant: "ghost", label: "文本", action: "取消" },
 ] as const;
+
+const sizeExamples = [
+  { label: "主要胶囊", action: "保存", variant: "primary", shape: "pill", height: "h-10" },
+  { label: "次级胶囊", action: "预览", variant: "secondary", shape: "pill", height: "h-compact" },
+  { label: "发送 · 36px", action: "发送", variant: "primary", shape: "rounded", height: "h-compact" },
+] as const;
+
 export default function ComponentsPage() {
   return (
     <div lang="zh-CN" className="mx-auto max-w-content">
-      <h1 className="m-0 text-page-heading max-sm:text-page-heading-mobile">
+      <h1 className="m-0 text-page-heading">
         组件库
       </h1>
 
@@ -47,6 +54,16 @@ export default function ComponentsPage() {
               </Button>
             </div>
           ))}
+          <div className="flex flex-wrap items-end gap-4">
+            {sizeExamples.map(({ label, action, variant, shape, height }) => (
+              <figure key={label} className="grid justify-items-center gap-2">
+                <Button variant={variant} shape={shape} className={height}>
+                  {action}
+                </Button>
+                <figcaption className="text-xs text-secondary">{label}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
     </div>

@@ -12,7 +12,7 @@
   --color-secondary: var(--secondary);
   --color-muted: var(--muted);
   --color-avatar: var(--avatar-bg);
-  --color-soft: var(--soft-bg);
+  --color-secondary-bg: var(--secondary-bg);
   --color-pressed: var(--pressed-bg);
   --color-pressed-strong: var(--pressed-strong-bg);
   --color-disabled: var(--disabled-foreground);
@@ -29,7 +29,6 @@
   --color-line: var(--line);
 
   --spacing-compact: var(--control-compact);
-  --spacing-touch: var(--control-touch);
   --spacing-control-inset: var(--space-3);
   --spacing-panel-gap: var(--panel-gap);
   --spacing-page-inset: var(--page-inset);
@@ -55,7 +54,6 @@
   --text-page-heading: var(--text-page-title);
   --text-page-heading--line-height: var(--leading-title);
   --text-page-heading--font-weight: var(--weight-semibold);
-  --text-page-heading-mobile: var(--text-page-title-mobile);
 
   --text-button: var(--text-control);
   --text-button--line-height: var(--leading-standard);
