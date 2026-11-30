@@ -122,9 +122,9 @@ dialog, #context-menu, .picker-panel {
 dialog::backdrop { background: var(--dialog-backdrop-bg); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   dialog, #context-menu, .picker-panel {
-    background: var(--dialog-glass-bg);
-    -webkit-backdrop-filter: blur(var(--dialog-glass-blur));
-    backdrop-filter: blur(var(--dialog-glass-blur));
+    background: var(--popup-glass-bg);
+    -webkit-backdrop-filter: blur(var(--popup-glass-blur));
+    backdrop-filter: blur(var(--popup-glass-blur));
   }
   dialog::backdrop {
     -webkit-backdrop-filter: blur(var(--dialog-backdrop-blur));
@@ -251,7 +251,7 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .component-gallery .date-picker > .picker-panel { width: 100%; padding: var(--space-2); }
 .component-gallery .size-example button { min-height: max(var(--control-compact), var(--sample-size)); }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 /* The component gallery uses the same persistent rail and theme access. */
 .component-gallery { background: var(--outer); padding: var(--frame-gap); padding-left: calc(var(--frame-gap) + var(--rail-width) + var(--panel-gap)); min-height: 100dvh; }
@@ -346,7 +346,7 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .component-gallery .volume-value {
   min-width: 4ch;
   font-size: var(--text-caption);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--numeric-tabular);
   color: var(--secondary);
 }
 #lab-send, #study-send, #study-stop { min-width: 88px; }

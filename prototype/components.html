@@ -4,9 +4,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>组件库 · 广莫</title>
 <script>
-try {
-  document.documentElement.classList.toggle('theme-dark', localStorage.getItem('guangmo-theme') === 'dark');
-} catch {}
+const previewParams = new URLSearchParams(location.search);
+const isMotionPreview = previewParams.get('preview') === 'motion';
+if (isMotionPreview) {
+  document.documentElement.classList.add('motion-preview');
+  document.documentElement.classList.toggle('theme-dark', previewParams.get('theme') === 'dark');
+  document.title = '控件动效 · 广莫';
+} else {
+  try {
+    document.documentElement.classList.toggle('theme-dark', localStorage.getItem('guangmo-theme') === 'dark');
+  } catch {}
+}
 </script>
 
 <link rel="stylesheet" href="./samples.css">
@@ -249,12 +257,21 @@ function applyTheme(dark) {
   themeButton.setAttribute('aria-label', dark ? '切换亮色主题' : '切换暗色主题');
   themeButton.title = themeButton.getAttribute('aria-label');
 }
-try { applyTheme(localStorage.getItem('guangmo-theme') === 'dark'); } catch {}
-themeButton.onclick = () => animateTheme(themeButton, () => {
-  const dark = !document.documentElement.classList.contains('theme-dark');
-  applyTheme(dark);
-  try { localStorage.setItem('guangmo-theme', dark ? 'dark' : 'light'); } catch {}
-});
+applyTheme(document.documentElement.classList.contains('theme-dark'));
+if (isMotionPreview) {
+  window.addEventListener('message', event => {
+    if (window.parent === window || event.source !== window.parent || event.origin !== location.origin) return;
+    if (event.data?.type !== 'guangmo-preview-theme') return;
+    const theme = event.data.theme;
+    if (theme === 'light' || theme === 'dark') applyTheme(theme === 'dark');
+  });
+} else {
+  themeButton.onclick = () => animateTheme(themeButton, () => {
+    const dark = !document.documentElement.classList.contains('theme-dark');
+    applyTheme(dark);
+    try { localStorage.setItem('guangmo-theme', dark ? 'dark' : 'light'); } catch {}
+  });
+}
 </script>
 <script src="./gallery.js"></script>
 </html>

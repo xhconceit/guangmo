@@ -53,7 +53,7 @@ export function AppSidebar() {
               <span
                 className={[
                   "flex size-9 items-center justify-center",
-                  "rounded-navigation transition-colors",
+                  "rounded-navigation control-transition ease-in-out",
                   active
                     ? "bg-selected text-foreground"
                     : "group-hover:bg-hover group-hover:text-foreground",
@@ -75,42 +75,43 @@ export function AppSidebar() {
           className="min-h-11 min-w-11"
           label="切换亮暗模式"
           title="切换亮暗模式"
-          onClick={(event) => {
-            const nextIsDark = !isDark
+          onClick={async (event) => {
+            const root = document.documentElement;
+            const changeTheme = () => setIsDark(root.classList.toggle("theme-dark"));
+            if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+              changeTheme();
+              return;
+            }
 
-            const rect = event.currentTarget.getBoundingClientRect()
+            const themeStyle = getComputedStyle(root);
+            const cssTime = themeStyle.getPropertyValue("--duration-theme").trim().toLowerCase();
+            const duration = parseFloat(cssTime) * (cssTime.endsWith("ms") ? 1 : 1000);
+            if (!(duration > 0)) {
+              changeTheme();
+              return;
+            }
+            const easing = themeStyle.getPropertyValue("--ease-theme").trim();
+            const rect = event.currentTarget.getBoundingClientRect();
             const x = rect.left + rect.width / 2;
             const y = rect.top + rect.height / 2;
             const radius = Math.hypot(
               Math.max(x, window.innerWidth - x),
               Math.max(y, window.innerHeight - y)
-            )
-
-            const changeTheme = () => {
-              document.documentElement.classList.toggle("theme-dark", nextIsDark)
-              setIsDark(nextIsDark)
+            );
+            const transition = document.startViewTransition(changeTheme);
+            try {
+              await transition.ready;
+            } catch {
+              // 浏览器跳过扩散时仍会执行主题切换回调。
+              return;
             }
 
-            if (document.startViewTransition) {
-              const transition = document.startViewTransition(changeTheme)
-
-              transition.ready.then(() => {
-                document.documentElement.animate({
-                  clipPath: [
-                    `circle(0px at ${x}px ${y}px)`,
-                    `circle(${radius}px at ${x}px ${y}px)`
-                  ],
-                },
-                  {
-                    duration: 400,
-                    easing: "ease-in-out",
-                    pseudoElement: "::view-transition-new(root)"
-                  })
-              })
-            } else {
-              changeTheme()
-            }
-
+            root.animate({
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${radius}px at ${x}px ${y}px)`,
+              ],
+            }, { duration, easing, pseudoElement: "::view-transition-new(root)" });
           }}
         >
           {

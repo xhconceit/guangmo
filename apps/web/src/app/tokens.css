@@ -1,27 +1,25 @@
+/* 基础 token：广莫在排版、颜色、布局和动效中使用的原始值。 */
 :root {
-  /* 浏览器按浅色绘制原生控件和滚动条。 */
-  color-scheme: light;
-
-  /* 字体 */
-  --font-sans:
+  /* 排版。字号编号沿用 Spectrum 的相应档位，只收录广莫实际使用的尺寸。 */
+  --font-family-system:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Microsoft YaHei", sans-serif;
+  --font-family-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-variant-tabular: tabular-nums;
+  --font-size-75: 12px;
+  --font-size-100: 14px;
+  --font-size-200: 16px;
+  --font-size-300: 18px;
+  --font-size-700: 28px;
+  --font-size-800: 32px;
+  --line-height-140: 1.4;
+  --line-height-150: 1.5;
+  --line-height-175: 1.75;
+  --font-weight-400: 400;
+  --font-weight-500: 500;
+  --font-weight-600: 600;
 
-  /* 已确认的排版尺度；页面与组件逐步接入。 */
-  --text-welcome: 32px;
-  --text-page-title: 28px;
-  --text-section-title: 18px;
-  --text-body: 16px;
-  --text-input: 16px;
-  --text-control: 14px;
-  --text-caption: 12px;
-  --leading-title: 1.4;
-  --leading-standard: 1.5;
-  --leading-reading: 1.75;
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-
+  /* 亮暗主题共用的基础灰阶，编号从浅到深。下方的语义色为界面用途选取色值。 */
   --gray-0: #fff;
   --gray-50: #fafafa;
   --gray-100: #f5f5f5;
@@ -30,15 +28,23 @@
   --gray-250: #e8e8e8;
   --gray-300: #e8e7e3;
   --gray-350: #e5e5e5;
+  --gray-375: #dedede;
   --gray-400: #d9d9d9;
+  --gray-425: #d0cfd4;
   --gray-450: #b0afb4;
   --gray-500: #99989f;
   --gray-550: #8c8b93;
+  --gray-560: #8a8a8a;
+  --gray-580: #787982;
   --gray-600: #737373;
+  --gray-625: #6b6b6b;
   --gray-650: #666;
   --gray-700: #52535a;
+  --gray-720: #45464e;
+  --gray-735: #414249;
   --gray-750: #3a3b41;
   --gray-800: #393a40;
+  --gray-825: #383838;
   --gray-850: #34353b;
   --gray-900: #2d2e33;
   --gray-950: #2b2c31;
@@ -46,8 +52,9 @@
   --gray-1050: #202125;
   --gray-1100: #202020;
   --gray-1150: #17181b;
+  --transparent: transparent;
 
-    /* 间距尺度 */
+  /* 内边距和元素间距共用的尺度，编号越大，档位间的跨度也逐渐增大。 */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -57,6 +64,36 @@
   --space-7: 48px;
   --space-8: 64px;
 
+  /* 尺寸按项目使用的像素档位排列，用于控件几何和工作区布局。 */
+  --size-3: 3px;
+  --size-6: 6px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-20: 20px;
+  --size-22: 22px;
+  --size-36: 36px;
+  --size-52: 52px;
+  --size-60: 60px;
+  --size-240: 240px;
+  --size-736: 736px;
+  --size-880: 880px;
+
+  --curve-squircle: squircle;
+  --corner-radius-100: 12px;
+  --corner-radius-200: 16px;
+  --corner-radius-300: 20px;
+  --corner-radius-400: 24px;
+  --corner-radius-500: 56px;
+  --corner-radius-full: 99999px;
+  --stroke-100: 1px;
+  --stroke-200: 2px;
+
+  /* 阴影的偏移和模糊范围在两个主题中相同。 */
+  --shadow-geometry-100: 0 1px 3px;
+  --shadow-geometry-200: 0 3px 12px;
+  --shadow-geometry-300: 0 8px 28px;
+  /* 半透明黑色阴影。1–3 用于浅色主题，4–6 用于深色主题。
+     每组三档依次用于浮层阴影、面板近处阴影和面板外围阴影。 */
   --shadow-alpha-1: #00000012;
   --shadow-alpha-2: #00000005;
   --shadow-alpha-3: #00000004;
@@ -64,85 +101,154 @@
   --shadow-alpha-5: #00000014;
   --shadow-alpha-6: #0000000f;
 
-  /* 连续曲率风格与圆角尺寸分开配置。 */
-  --corner-shape: squircle;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-button: 20px; /* 所有非胶囊按钮及工具入口 */
-  --radius-round: 99999px;
+  /* 磨砂效果中的底色占比和背景模糊半径。 */
+  --opacity-20: 20%;
+  --opacity-80: 80%;
+  --blur-100: 2px;
+  --blur-200: 5px;
 
-  --surface: var(--gray-0);
-  --outer: var(--gray-100);
-  --sidebar: var(--surface);
-  --input: var(--gray-150);
-  --panel: var(--gray-50);
-  --selected: var(--gray-350);
-  --hover: var(--gray-200);
-  --text: var(--gray-1100);
-  --secondary: var(--gray-650);
-  --muted: var(--gray-600);
-  --line: var(--gray-250);
-  --input-line: var(--gray-400);
-  --strong: var(--gray-1100);
-  --on-strong: var(--gray-0);
-  --focus: var(--gray-600);
-  --popup-shadow: 0 8px 28px var(--shadow-alpha-1);
-  --frame-shadow: 0 1px 3px var(--shadow-alpha-2), 0 3px 12px var(--shadow-alpha-3);
-
-  /* 布局 */
-  --frame-gap: 6px; /* 页面四周的外距 */
-  --panel-gap: 4px; /* 侧边栏、会话列表、主区之间的间距 */
-  --page-inset: 20px; /* 主内容的内边距 */
-  --header-height: 52px; /* 顶部栏的高度 */
-
-  --rail-width: 52px; /* 左侧图标栏宽度 */
-  --sidebar-width: 240px; /* 展开的会话列表宽度 */
-
-  --conversation-width: 736px;
-  --content-width: 880px;
-
-  --radius-panel: 20px;
-  --radius-nav: 20px;
-  --radius-composer: 56px;
-  --secondary-bg: var(--gray-350);
-  --avatar-bg: var(--gray-350);
-  --reference-highlight-bg: var(--gray-350);
-  --scrollbar-thumb: #8a8a8a;
-  --scrollbar-track: transparent;
-  --pressed-bg: #dedede;
-  --pressed-strong-bg: #383838;
-  --disabled-foreground: #6b6b6b;
-  --disabled-bg: #fafafa;
-  --disabled-input-bg: var(--gray-350);
-  --disabled-border: #d9d9d9;
-  --popup-bg: var(--surface);
-  --dialog-glass-bg: color-mix(in srgb, var(--popup-bg) 80%, transparent);
-  --dialog-glass-blur: 5px;
-  --dialog-backdrop-bg: color-mix(in srgb, var(--outer) 20%, transparent);
-  --dialog-backdrop-blur: 2px;
-  --border-width: 1px;
-  --focus-width: 2px;
-  --duration-color: 150ms;
-  --duration-check-stroke: 240ms;
-  --duration-radio-select: 220ms;
-  --duration-popup: 200ms;
-  --duration-theme: 400ms;
-  --ease-popup: ease-out;
-  --ease-theme: ease-in-out;
-  --switch-width: 36px;
-  --switch-height: 22px;
-  --switch-thumb-size: 14px;
-  --switch-thumb-inset: 3px;
-  --switch-thumb-travel: calc(var(--switch-width) - 2 * var(--border-width) - 2 * var(--switch-thumb-inset) - var(--switch-thumb-size));
-  --switch-disabled-on-bg: var(--gray-350);
-  --slider-track-height: 6px;
-  --slider-thumb-size: 16px;
-  --control-compact: 36px;
-  --list-single: 36px;
-  --list-multiline: 60px;
+  /* 动效使用的时长和缓动。 */
+  --time-150: 150ms;
+  --time-200: 200ms;
+  --time-220: 220ms;
+  --time-240: 240ms;
+  --time-400: 400ms;
+  --easing-out: ease-out;
+  --easing-in-out: ease-in-out;
 }
 
+/* 正式 Web、原型和设计系统展示页按用途引用以下语义 token。 */
+:root {
+  /* 浏览器原生控件跟随页面主题。 */
+  color-scheme: light;
+
+  --font-sans: var(--font-family-system);
+  --font-code: var(--font-family-mono); /* 代码与色值 */
+  --numeric-tabular: var(--font-variant-tabular); /* 让日期和读数中的数字等宽 */
+  --text-welcome: var(--font-size-800); /* 新对话欢迎语 */
+  --text-page-title: var(--font-size-700); /* 页面标题 */
+  --text-section-title: var(--font-size-300); /* 区块标题 */
+  --text-body: var(--font-size-200); /* 正文 */
+  --text-input: var(--font-size-200); /* 输入框中的文字 */
+  --text-control: var(--font-size-100); /* 按钮和控件标签 */
+  --text-caption: var(--font-size-75); /* 署名和辅助说明 */
+
+  --leading-title: var(--line-height-140);
+  --leading-standard: var(--line-height-150);
+  --leading-reading: var(--line-height-175); /* 长文行高 */
+  --weight-regular: var(--font-weight-400);
+  --weight-medium: var(--font-weight-500);
+  --weight-semibold: var(--font-weight-600);
+
+  /* 连续曲率风格与圆角尺寸分开配置。 */
+  --corner-shape: var(--curve-squircle);
+  --radius-sm: var(--corner-radius-100); /* 小圆角，如工作台临时提示 */
+  --radius-md: var(--corner-radius-200); /* 中圆角，如弹出菜单 */
+  --radius-lg: var(--corner-radius-400); /* 大圆角，如项目卡片 */
+  --radius-button: var(--corner-radius-300); /* 常规按钮及工具入口 */
+  --radius-round: var(--corner-radius-full); /* 胶囊和圆形控件 */
+
+  /* 工作台背景与交互层次 */
+  --surface: var(--gray-0); /* 主内容画布 */
+  --outer: var(--gray-100); /* 面板外侧和面板间隙露出的底色 */
+  --sidebar: var(--surface); /* 侧栏底色，默认跟随主画布 */
+  --input: var(--gray-150); /* 输入区和用户消息气泡 */
+  --panel: var(--gray-50); /* 画布上的内容卡片 */
+  --selected: var(--gray-350); /* 导航等条目保持选中时的底色 */
+  --hover: var(--gray-200); /* 指针悬停时的底色 */
+
+  /* 文字与边线 */
+  --text: var(--gray-1100); /* 标题和正文 */
+  --secondary: var(--gray-650); /* 输入提示、辅助文字和次要图标 */
+  --muted: var(--gray-600); /* 作者署名和次要说明 */
+  --line: var(--gray-250); /* 区块之间的分隔线 */
+  --input-line: var(--gray-400); /* 输入区边框 */
+  --strong: var(--gray-1100); /* 主按钮等强调控件的底色 */
+  --on-strong: var(--gray-0); /* 强调底色上的文字和图标 */
+  --focus: var(--gray-600); /* 键盘焦点指示色 */
+
+  /* 弹窗、菜单使用浮层阴影，面板和对话输入区使用较浅的双层阴影。 */
+  --popup-shadow: var(--shadow-geometry-300) var(--shadow-alpha-1);
+  --frame-shadow: var(--shadow-geometry-100) var(--shadow-alpha-2), var(--shadow-geometry-200) var(--shadow-alpha-3);
+
+  /* 布局 */
+  --frame-gap: var(--size-6); /* 页面四周的外距 */
+  --panel-gap: var(--space-1); /* 侧边栏、会话列表、主区之间的间距 */
+  --page-inset: var(--size-20); /* 主内容的内边距 */
+  --header-height: var(--size-52); /* 顶部栏的高度 */
+
+  --rail-width: var(--size-52); /* 左侧图标栏宽度 */
+  --sidebar-width: var(--size-240); /* 展开的会话列表宽度 */
+
+  --conversation-width: var(--size-736); /* 对话区最大宽度 */
+  --content-width: var(--size-880); /* 常规内容页最大宽度 */
+
+  /* 组件外轮廓 */
+  --radius-panel: var(--corner-radius-300); /* 工作区面板 */
+  --radius-nav: var(--corner-radius-300); /* 导航项的选中背景 */
+  --radius-composer: var(--corner-radius-500); /* 对话输入区外框 */
+
+  /* 各用途的底色可独立调整，即使当前使用同一档灰色。 */
+  --secondary-bg: var(--gray-350); /* 次级按钮底色 */
+  --avatar-bg: var(--gray-350); /* 头像底色 */
+  --reference-highlight-bg: var(--gray-350); /* 引用文字的高亮底色 */
+
+  /* 滚动条的滑块与底轨 */
+  --scrollbar-thumb: var(--gray-560);
+  --scrollbar-track: var(--transparent);
+
+  /* 按住控件时的反馈 */
+  --pressed-bg: var(--gray-375); /* 普通控件 */
+  --pressed-strong-bg: var(--gray-825); /* 主按钮等强调控件 */
+
+  /* 禁用状态的前景、底色和边线 */
+  --disabled-foreground: var(--gray-625); /* 控件名称、当前值和图标 */
+  --disabled-bg: var(--gray-50); /* 禁用按钮等控件的底色 */
+  --disabled-input-bg: var(--gray-350); /* 禁用输入框的底色 */
+  --disabled-border: var(--gray-400); /* 禁用控件的边框 */
+
+  /* 弹窗、菜单和日期面板共用浮层底色和模糊效果。 */
+  --popup-bg: var(--surface); /* 磨砂底色的来源，也是关闭模糊时的实色背景 */
+  --popup-glass-bg: color-mix(in srgb, var(--popup-bg) var(--opacity-80), var(--transparent));
+  --popup-glass-blur: var(--blur-200);
+
+  /* 模态弹窗后方的遮罩有独立的颜色和模糊半径。 */
+  --dialog-backdrop-bg: color-mix(in srgb, var(--outer) var(--opacity-20), var(--transparent));
+  --dialog-backdrop-blur: var(--blur-100);
+
+  --border-width: var(--stroke-100); /* 常规边框线宽 */
+  --focus-width: var(--stroke-200); /* 键盘焦点环线宽 */
+
+  /* 状态过渡时长 */
+  --duration-color: var(--time-150); /* 文字、底色和边框变色 */
+  --duration-check-stroke: var(--time-240); /* 复选框绘制勾线 */
+  --duration-radio-select: var(--time-220); /* 单选框选中圆点放大 */
+  --duration-popup: var(--time-200); /* 浮层显隐 */
+  --duration-theme: var(--time-400); /* 主题从切换位置向外扩散 */
+
+  /* 浮层显隐和主题扩散各自使用的缓动曲线。 */
+  --ease-popup: var(--easing-out);
+  --ease-theme: var(--easing-in-out);
+
+  /* 开关轨道的外部尺寸和内部滑块尺寸。inset 从边框内侧量到滑块。 */
+  --switch-width: var(--size-36);
+  --switch-height: var(--size-22);
+  --switch-thumb-size: var(--size-14);
+  --switch-thumb-inset: var(--size-3);
+  /* 滑块从关到开的水平位移，两端各留一份边框和内距。 */
+  --switch-thumb-travel: calc(var(--switch-width) - 2 * var(--border-width) - 2 * var(--switch-thumb-inset) - var(--switch-thumb-size));
+  --switch-disabled-on-bg: var(--gray-350); /* 保持开启时的禁用轨道底色 */
+
+  /* 连续值滑块的轨道高度和拖动圆点直径。 */
+  --slider-track-height: var(--size-6);
+  --slider-thumb-size: var(--size-16);
+
+  --control-compact: var(--size-36); /* 普通按钮最小高度，也用作紧凑图标按钮的边长 */
+  --list-single: var(--size-36); /* 单行列表项最小高度 */
+  --list-multiline: var(--size-60); /* 多行列表项最小高度 */
+}
+
+/* 深色主题沿用上面的用途，为背景、文字、阴影和控件状态重新配色。 */
 :root.theme-dark {
   color-scheme: dark;
   --surface: var(--gray-1000);
@@ -160,20 +266,21 @@
   --strong: var(--gray-300);
   --on-strong: var(--gray-1050);
   --focus: var(--gray-550);
-  --popup-shadow: 0 8px 28px var(--shadow-alpha-4);
-  --frame-shadow: 0 1px 3px var(--shadow-alpha-5), 0 3px 12px var(--shadow-alpha-6);
+  --popup-shadow: var(--shadow-geometry-300) var(--shadow-alpha-4);
+  --frame-shadow: var(--shadow-geometry-100) var(--shadow-alpha-5), var(--shadow-geometry-200) var(--shadow-alpha-6);
   --secondary-bg: var(--gray-800);
   --avatar-bg: var(--gray-800);
   --reference-highlight-bg: var(--gray-800);
-  --scrollbar-thumb: #787982;
-  --pressed-bg: #414249;
-  --pressed-strong-bg: #d0cfd4;
-  --disabled-foreground: #99989f;
-  --disabled-bg: #24252a;
+  --scrollbar-thumb: var(--gray-580);
+  --pressed-bg: var(--gray-735);
+  --pressed-strong-bg: var(--gray-425);
+  --disabled-foreground: var(--gray-500);
+  --disabled-bg: var(--gray-1000);
   --disabled-input-bg: var(--gray-900);
-  --disabled-border: #45464e;
+  --disabled-border: var(--gray-720);
   --popup-bg: var(--panel);
   --switch-disabled-on-bg: var(--gray-750);
 }
 
-@media (width < 1000px) { :root { --page-inset: 16px; } }
+/* 较窄的桌面窗口收紧主内容内边距。 */
+@media (width < 1000px) { :root { --page-inset: var(--space-4); } }

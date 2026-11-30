@@ -137,6 +137,35 @@
   width: 100%;
   min-height: var(--control-compact);
   font-size: var(--text-control);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: var(--numeric-tabular);
 }
 .progress-example progress { width: 100%; }
+
+/* 设计系统页嵌入同一组真实控件，独立组件库保留完整目录和示例。 */
+.motion-preview .component-gallery {
+  padding: 0;
+  background: var(--surface);
+}
+.motion-preview :is(.gallery-rail, .gallery-header, .catalog, .group-title),
+.motion-preview .component-group:not(:has(> #switch)),
+.motion-preview .component-group > section:not(:is(#checkbox, #radio, #switch, #select)),
+.motion-preview .demo-stage label:has(:disabled) {
+  display: none;
+}
+.motion-preview .gallery-layout {
+  display: block;
+  padding: var(--space-3) 0;
+  border-radius: 0;
+}
+.motion-preview .gallery-layout .samples { max-width: none; }
+.motion-preview .component-group {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+@media (width < 36rem) {
+  .motion-preview .component-group { grid-template-columns: minmax(0, 1fr); }
+}
+.motion-preview .component-group > section > h3,
+.motion-preview .demo-stage {
+  padding: var(--space-3) var(--space-4);
+}

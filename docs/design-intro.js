@@ -2,18 +2,37 @@
 
 const root = document.documentElement;
 const preview = document.querySelector("#workspace");
+const motionPreview = document.querySelector("#motion-preview");
 const themeSwitch = document.querySelector("#theme-switch");
 const scale = document.querySelector("#scale");
 const colorLabels = document.querySelectorAll("[data-color]");
 const storageKey = "guangmo-design-intro-theme";
-const tokenStyles = getComputedStyle(root);
-const tokenNames = Array.from(tokenStyles);
-const graySteps = tokenNames
-  .filter(name => /^--gray-\d+$/.test(name))
-  .sort((a, b) => Number(a.slice(7)) - Number(b.slice(7)));
+const grayLevelByColor = new Map();
 
 function tokenValue(name) {
-  return tokenStyles.getPropertyValue(name).trim().toUpperCase();
+  return getComputedStyle(root).getPropertyValue(name).trim().toUpperCase();
+}
+
+function updateTokenExamples() {
+  // 计算样式给出最终值；共享样式表中的根选择器保留基础 token 的名称。
+  const sheet = document.getElementById("shared-tokens").sheet;
+  let declarations = [];
+  try {
+    declarations = Array.from(sheet?.cssRules ?? [])
+      .filter(rule => rule.type === CSSRule.STYLE_RULE && root.matches(rule.selectorText))
+      .reverse()
+      .map(rule => rule.style);
+  } catch (error) {
+    if (error.name !== "SecurityError") throw error; // 本地文件可能只允许读取计算样式。
+  }
+  const computed = getComputedStyle(root);
+  for (const row of document.querySelectorAll(".token-examples tbody tr")) {
+    const name = row.querySelector("code").textContent;
+    const declared = declarations.find(style => style.getPropertyValue(name))?.getPropertyValue(name);
+    const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(declared?.trim() ?? "");
+    row.querySelector("[data-token-source]").textContent = alias?.[1] ?? "—";
+    row.querySelector("[data-token-value]").textContent = computed.getPropertyValue(name).trim() || "—";
+  }
 }
 
 const colorUses = {
@@ -25,6 +44,9 @@ const colorUses = {
   "--popup-bg": "弹层底色",
   "--selected": "导航选中项",
   "--hover": "悬停底色",
+  "--pressed-bg": "普通控件按下底色",
+  "--pressed-strong-bg": "强调控件按下底色",
+  "--scrollbar-thumb": "滚动条滑块",
   "--text": "标题与回答正文",
   "--secondary": "对话输入提示、辅助文字",
   "--muted": "作者署名、次要说明",
@@ -56,36 +78,46 @@ function readThemeUses(dark) {
   return byColor;
 }
 
-const themeUses = [
-  ["浅色", readThemeUses(false)],
-  ["深色", readThemeUses(true)]
-];
-const grayLevelByColor = new Map();
-for (const name of graySteps) {
-  const grayLevel = name.slice("--gray-".length);
-  const color = tokenValue(name);
-  grayLevelByColor.set(color, grayLevel);
-
-  const step = document.createElement("li");
-  step.style.setProperty("--sample", "var(" + name + ")");
-  const level = document.createElement("strong");
-  level.textContent = grayLevel;
-  step.append(level, color);
-  const uses = document.createElement("dl");
-  for (const [theme, usesByColor] of themeUses) {
-    const term = document.createElement("dt");
-    term.textContent = theme;
-    const description = document.createElement("dd");
-    description.textContent = usesByColor.get(color)?.join("、") ?? "未分配";
-    uses.append(term, description);
+function renderGrayScale() {
+  const graySteps = Array.from(getComputedStyle(root))
+    .filter(name => /^--gray-\d+$/.test(name))
+    .sort((a, b) => Number(a.slice(7)) - Number(b.slice(7)));
+  if (!graySteps.length) {
+    document.getElementById("scale-description").textContent = "共享设计样式未加载。请通过项目根目录的本地 HTTP 服务打开本页，再查看灰阶和尺寸。";
+    return;
   }
-  step.append(uses);
-  scale.append(step);
+  const themeUses = [
+    ["浅色", readThemeUses(false)],
+    ["深色", readThemeUses(true)]
+  ];
+  document.getElementById("gray-step-count").textContent = `，共 ${graySteps.length} 档`;
+  for (const name of graySteps) {
+    const grayLevel = name.slice("--gray-".length);
+    const color = tokenValue(name);
+    grayLevelByColor.set(color, grayLevel);
+
+    const step = document.createElement("li");
+    step.style.setProperty("--sample", "var(" + name + ")");
+    const level = document.createElement("strong");
+    level.textContent = grayLevel;
+    step.append(level, color);
+    const uses = document.createElement("dl");
+    for (const [theme, usesByColor] of themeUses) {
+      const term = document.createElement("dt");
+      term.textContent = theme;
+      const description = document.createElement("dd");
+      description.textContent = usesByColor.get(color)?.join("、") ?? "未分配";
+      uses.append(term, description);
+    }
+    step.append(uses);
+    scale.append(step);
+  }
 }
 
 function measureSizes(pattern) {
+  const tokenStyles = getComputedStyle(root);
   const bySize = new Map();
-  for (const name of tokenNames.filter(name => pattern.test(name))) {
+  for (const name of Array.from(tokenStyles).filter(name => pattern.test(name))) {
     const value = tokenStyles.getPropertyValue(name).trim();
     if (!bySize.has(value)) bySize.set(value, []);
     bySize.get(value).push(name);
@@ -120,17 +152,19 @@ const spacingUses = {
   "--space-8": "新对话区域底部留白"
 };
 
-const spacingScale = document.getElementById("spacing-scale");
-for (const [value, names] of measureSizes(/^--space-\d+$/)) {
-  const size = document.createElement("dt");
-  size.textContent = value;
-  size.style.setProperty("--sample", "var(" + names[0] + ")");
-  const usage = document.createElement("dd");
-  usage.textContent = names.map(name => spacingUses[name]).filter(Boolean).join("、");
-  spacingScale.append(size, usage);
+function renderSpacingScale() {
+  const spacingScale = document.getElementById("spacing-scale");
+  for (const [value, names] of measureSizes(/^--space-\d+$/)) {
+    const size = document.createElement("dt");
+    size.textContent = value;
+    size.style.setProperty("--sample", "var(" + names[0] + ")");
+    const usage = document.createElement("dd");
+    usage.textContent = names.map(name => spacingUses[name]).filter(Boolean).join("、");
+    spacingScale.append(size, usage);
+  }
 }
 
-renderRadiusScale({
+const radiusUses = {
   "--radius-sm": "临时提示",
   "--radius-md": "弹出菜单",
   "--radius-button": "常规按钮",
@@ -139,25 +173,28 @@ renderRadiusScale({
   "--radius-lg": "项目卡片",
   "--radius-composer": "对话输入框",
   "--radius-round": "发送按钮"
-});
+};
 
 const lengthLabels = document.querySelectorAll("[data-length]");
 function updateDimensions() {
+  const tokenStyles = getComputedStyle(root);
   for (const label of lengthLabels) {
     label.textContent = tokenStyles.getPropertyValue(label.dataset.length).trim();
   }
 }
 window.addEventListener("resize", updateDimensions);
-updateDimensions();
 
 const previewOrigin = location.protocol === "file:" ? "*" : location.origin;
 function syncPreviewTheme() {
   const theme = root.classList.contains("theme-dark") ? "dark" : "light";
-  preview.contentWindow?.postMessage({ type: "guangmo-preview-theme", theme }, previewOrigin);
+  for (const frame of [preview, motionPreview]) {
+    frame.contentWindow?.postMessage({ type: "guangmo-preview-theme", theme }, previewOrigin);
+  }
 }
 
 function applyTheme(dark) {
   root.classList.toggle("theme-dark", dark);
+  updateTokenExamples();
   themeSwitch.querySelector("img").src = "../design/icons/phosphor/regular/" + (dark ? "sun" : "moon") + ".svg";
   themeSwitch.querySelector("span").textContent = dark ? "浅色外观" : "深色外观";
   for (const label of colorLabels) {
@@ -165,6 +202,7 @@ function applyTheme(dark) {
     const level = grayLevelByColor.get(color);
     label.textContent = level === undefined ? color : `${level} 档 · ${color}`;
   }
+  syncPreviewTheme();
 }
 
 function chooseTheme(dark) {
@@ -174,14 +212,23 @@ function chooseTheme(dark) {
 
 let initialDark = false;
 try { initialDark = localStorage.getItem(storageKey) === "dark"; } catch {}
-applyTheme(initialDark);
-
-themeSwitch.addEventListener("click", () => {
-  chooseTheme(!root.classList.contains("theme-dark"));
-  syncPreviewTheme();
+root.classList.toggle("theme-dark", initialDark);
+// 在首次渲染时读取已应用的样式，Safari 在此之前可能还读不到自定义属性。
+requestAnimationFrame(() => {
+  renderGrayScale();
+  renderSpacingScale();
+  renderRadiusScale(radiusUses);
+  updateDimensions();
+  applyTheme(root.classList.contains("theme-dark"));
 });
+
+for (const button of [themeSwitch, document.querySelector("#motion-theme")]) {
+  button.addEventListener("click", () => {
+    window.animateTheme(button, () => chooseTheme(!root.classList.contains("theme-dark")));
+  });
+}
 preview.addEventListener("load", syncPreviewTheme);
-syncPreviewTheme();
+motionPreview.addEventListener("load", syncPreviewTheme);
 window.addEventListener("message", event => {
   if (event.source !== preview.contentWindow || event.data?.type !== "guangmo-preview-theme") return;
   if (location.protocol !== "file:" && event.origin !== location.origin) return;

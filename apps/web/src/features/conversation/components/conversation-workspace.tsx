@@ -17,7 +17,7 @@ export function ConversationWorkspace() {
   }
 
   return (
-    <div className="mx-auto flex h-full max-w-[736px] flex-col">
+    <div className="mx-auto flex h-full max-w-conversation flex-col">
       <div className="flex-1">
         <p>你好，我是广莫。你现在最想理清或推进什么？</p>
       </div>
