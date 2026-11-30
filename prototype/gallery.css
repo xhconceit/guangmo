@@ -140,4 +140,3 @@
   font-variant-numeric: tabular-nums;
 }
 .progress-example progress { width: 100%; }
-.progress-example:has([aria-disabled="true"]) { color: var(--disabled-foreground); }

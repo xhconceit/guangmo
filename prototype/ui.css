@@ -182,7 +182,6 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .component-gallery header, .component-gallery main { max-width: var(--content-width); padding-inline: var(--page-inset); }
 .component-gallery .secondary { border-radius: var(--radius-button); }
 .component-gallery progress {
-  --progress-fill: var(--strong);
   height: var(--gallery-progress-height);
   -webkit-appearance: none;
   appearance: none;
@@ -192,7 +191,6 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
   background: var(--input);
   box-shadow: none;
 }
-.component-gallery progress[aria-disabled="true"] { --progress-fill: var(--disabled-foreground); }
 .component-gallery progress::-webkit-progress-bar {
   border: 0;
   border-radius: var(--radius-round);
@@ -202,13 +200,13 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 .component-gallery progress::-webkit-progress-value {
   border: 0;
   border-radius: var(--radius-round);
-  background: var(--progress-fill);
+  background: var(--strong);
   box-shadow: none;
 }
 .component-gallery progress::-moz-progress-bar {
   border: 0;
   border-radius: var(--radius-round);
-  background: var(--progress-fill);
+  background: var(--strong);
   box-shadow: none;
 }
 @supports (corner-shape: squircle) {
