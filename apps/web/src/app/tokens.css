@@ -48,12 +48,31 @@
   --gray-1050: #202125;
   --gray-1100: #202020;
   --gray-1150: #17181b;
+
+    /* 间距尺度 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
   --shadow-alpha-1: #00000012;
   --shadow-alpha-2: #00000005;
   --shadow-alpha-3: #00000004;
   --shadow-alpha-4: #0005;
   --shadow-alpha-5: #00000014;
   --shadow-alpha-6: #0000000f;
+
+  /* 连续曲率风格与圆角尺寸分开配置。 */
+  --corner-shape: squircle;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-button: 20px; /* 所有非胶囊按钮及工具入口 */
+  --radius-round: 99999px;
 
   --surface: var(--gray-0);
   --outer: var(--gray-100);
@@ -72,24 +91,6 @@
   --focus: var(--gray-600);
   --popup-shadow: 0 8px 28px var(--shadow-alpha-1);
   --frame-shadow: 0 1px 3px var(--shadow-alpha-2), 0 3px 12px var(--shadow-alpha-3);
-
-  /* 间距尺度 */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-
-  /* 连续曲率风格与圆角尺寸分开配置。 */
-  --corner-shape: squircle;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-button: 20px; /* 所有非胶囊按钮及工具入口 */
-  --radius-round: 99999px;
 
   /* 布局 */
   --frame-gap: 6px; /* 页面四周的外距 */
