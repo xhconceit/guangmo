@@ -45,7 +45,7 @@
 const exampleDialog = document.querySelector('#example-dialog');
 document.querySelector('#show-dialog').onclick = () => {
   exampleDialog.returnValue = '';
-  exampleDialog.showModal();
+  showDialog(exampleDialog);
 };
 exampleDialog.addEventListener('close', () => {
   if (exampleDialog.returnValue === 'save') showNotice('示例备注已保存');
@@ -271,7 +271,7 @@ advance.onclick = () => {
 };
 
 for (const trigger of document.querySelectorAll('[data-dialog]')) {
-  trigger.onclick = () => document.getElementById(trigger.dataset.dialog).showModal();
+  trigger.onclick = () => showDialog(document.getElementById(trigger.dataset.dialog));
 }
 
 const removeItem = document.querySelector('#remove-item');

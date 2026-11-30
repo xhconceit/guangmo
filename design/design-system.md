@@ -16,7 +16,7 @@
 
 ### 动效
 
-按动作选取时长。控件变色用 `--duration-color`，复选框绘制勾线用 `--duration-check-stroke`，单选框的选中圆点放大用 `--duration-radio-select`。浮层显隐使用 `--duration-popup` 和 `--ease-popup`，从按钮中心展开新主题使用 `--duration-theme` 和 `--ease-theme`。[操作示例与当前取值](../docs/广莫设计系统.html#motion)
+按动作选取时长。控件变色用 `--duration-color`，复选框绘制勾线用 `--duration-check-stroke`，单选框的选中圆点放大用 `--duration-radio-select`。浮层显隐使用 `--duration-popup` 和 `--ease-popup`。普通模式下，弹窗本体与遮罩打开时同步淡入，关闭时在原位淡出。从按钮中心展开新主题使用 `--duration-theme` 和 `--ease-theme`。[操作示例与当前取值](../docs/广莫设计系统.html#motion)
 
 ### 圆角
 
@@ -86,7 +86,7 @@ Code 用于代码和色值等需要逐字符辨认的内容，字体取 `--font-
 ### 主题与系统偏好
 
 - **主题切换**　刷新后恢复用户选择的主题。浏览器不支持主题扩散时直接切换。
-- **减少动态效果**　跳过非必要动画，直接呈现最终状态。
+- **减少动态效果**　跳过非必要动画，直接呈现最终状态。弹窗本体与遮罩都立即显示或隐藏。
 - **磨砂浮层**　弹窗、菜单和日期选择面板共用 `--popup-glass-bg`（80% 不透明的底色）与 `--popup-glass-blur`（5px 背景模糊）。用户选择减少透明效果，或浏览器不支持背景模糊时，回退到实色 `--popup-bg`。模态弹窗后面的遮罩独立使用 `--dialog-backdrop-bg` 和 `--dialog-backdrop-blur`。
 
 ## 验收要求

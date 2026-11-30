@@ -147,9 +147,18 @@ dialog::backdrop { background: var(--dialog-backdrop-bg); }
 #context-menu:not([hidden]), .picker[open] > .picker-panel {
   animation: popup-fade var(--duration-popup) var(--ease-popup);
 }
-dialog, dialog::backdrop { opacity: 0; translate: none; transition: opacity var(--duration-popup) var(--ease-popup), display var(--duration-popup) allow-discrete, overlay var(--duration-popup) allow-discrete; }
-dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
-@starting-style { dialog[open], dialog[open]::backdrop { opacity: 0; translate: none; } }
+dialog, dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--duration-popup) var(--ease-popup),
+    display var(--duration-popup) allow-discrete,
+    overlay var(--duration-popup) allow-discrete;
+}
+dialog[open], dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  dialog[open], dialog[open]::backdrop { opacity: 0; }
+}
+dialog[data-closing], dialog[data-closing]::backdrop { opacity: 0; }
 /* Gallery feedback keeps its subtle entrance while sharing popup timing. */
 @keyframes content-appear {
   from { opacity: 0; transform: translateY(5px); }
