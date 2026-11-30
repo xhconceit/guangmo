@@ -110,9 +110,34 @@
 #date .date-picker { max-width: 100%; }
 .component-gallery .demo-stage .icon.large-button { width: 40px; height: 40px; }
 .component-gallery .demo-stage .circle { border-radius: 50%; }
-#textarea .field-label { flex: 1 1 240px; }
-#message-input { min-height: 52px; max-height: 160px; resize: none; }
+#slider .slider-example { width: 100%; flex-wrap: nowrap; }
+.slider-example .volume-slider { min-width: 0; }
+.component-gallery .disabled-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radius-round);
+}
+#textarea .demo-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+#textarea .composer-sample { min-height: 52px; max-height: 160px; resize: none; }
 #tabs [role=tabpanel], #table table { flex-basis: 100%; }
 #search-results { margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); font-size: var(--text-control); }
 #empty-results { color: var(--secondary); }
 .sample-table.compact :is(th, td) { height: auto; }
+.progress-example {
+  display: grid;
+  grid-template-columns: auto minmax(0, 220px) 4ch auto;
+  align-items: center;
+  justify-content: start;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-compact);
+  font-size: var(--text-control);
+  font-variant-numeric: tabular-nums;
+}
+.progress-example progress { width: 100%; }
+.progress-example:has([aria-disabled="true"]) { color: var(--disabled-foreground); }

@@ -54,6 +54,7 @@ try {
           <span>胶囊</span>
           <button type="button" class="pill secondary" data-feedback="示例消息已发送">发送</button><small>36 px</small>
           <button type="button" class="pill primary large-button" data-feedback="示例消息已发送">发送</button><small>40 px</small>
+          <button type="button" class="pill secondary" disabled>发送</button><small>禁用</small>
         </div>
       </section>
       <section id="icon-button" data-category="操作" aria-labelledby="icon-button-heading">
@@ -113,7 +114,8 @@ try {
       <section id="slider" data-category="表单" aria-labelledby="slider-heading">
         <h3 id="slider-heading">滑块</h3>
         <div class="demo-stage">
-          <div class="row"><input class="volume-slider" id="volume" style="--fill: 60%" type="range" aria-label="音量" value="60"><output class="volume-value" for="volume" id="volume-value">60%</output></div>
+          <div class="row slider-example"><label for="volume">可用</label><input class="volume-slider" id="volume" style="--fill: 60%" type="range" aria-label="音量" value="60"><output class="volume-value" for="volume" id="volume-value">60%</output></div>
+          <div class="row slider-example"><label for="volume-disabled">禁用</label><input class="volume-slider" id="volume-disabled" style="--fill: 60%" type="range" aria-label="音量（禁用）" value="60" disabled><output class="volume-value" for="volume-disabled">60%</output></div>
         </div>
       </section>
       <section id="input" data-category="表单" aria-labelledby="input-heading">
@@ -132,6 +134,8 @@ try {
         <div class="demo-stage">
           <label class="field-label">备注<textarea class="field" rows="3" placeholder="输入备注"></textarea></label>
           <label class="field-label">消息<textarea class="field composer-sample" id="message-input" rows="1" placeholder="输入消息"></textarea></label>
+          <label class="field-label">备注（禁用）<textarea class="field" rows="3" disabled>已归档的备注</textarea></label>
+          <label class="field-label">消息（禁用）<textarea class="field composer-sample" rows="1" disabled>当前会话已结束</textarea></label>
         </div>
       </section>
       <section id="search" data-category="表单" aria-labelledby="search-heading">
@@ -142,6 +146,7 @@ try {
             <ul id="search-results"><li>阅读笔记</li><li>学习提纲</li><li>项目草稿</li></ul>
             <p id="empty-results" role="status" hidden>没有匹配的资料</p>
           </div>
+          <input class="field" type="search" aria-label="搜索资料（禁用）" placeholder="搜索资料（禁用）" disabled>
         </div>
       </section>
       <section id="date" data-category="表单" aria-labelledby="date-heading">
@@ -158,6 +163,7 @@ try {
               <div class="calendar" id="calendar"></div>
             </div>
           </details>
+          <button type="button" class="field date-picker disabled-date" disabled>选择日期（禁用）<i class="ph ph-caret-down" aria-hidden="true"></i></button>
         </div>
       </section>
     </div>
@@ -169,9 +175,11 @@ try {
           <div class="row tab-switch" role="tablist" aria-label="资料视图">
             <button type="button" role="tab" id="overview-tab" aria-selected="true" aria-controls="overview">概览</button>
             <button type="button" role="tab" id="notes-tab" aria-selected="false" aria-controls="notes" tabindex="-1">笔记</button>
+            <button type="button" role="tab" id="archive-tab" aria-controls="archive-panel" aria-selected="false" disabled>归档</button>
           </div>
           <div id="overview" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">共 3 份学习资料</div>
           <div id="notes" role="tabpanel" aria-labelledby="notes-tab" tabindex="0" hidden>暂无笔记</div>
+          <div id="archive-panel" role="tabpanel" aria-labelledby="archive-tab" hidden></div>
         </div>
       </section>
     </div>
@@ -180,7 +188,7 @@ try {
       <section id="dialog" data-category="反馈" aria-labelledby="dialog-heading">
         <h3 id="dialog-heading">弹窗</h3>
         <div class="demo-stage">
-          <div class="preview row"><button type="button" id="show-dialog" class="primary">保存备注</button><button type="button" class="secondary" data-dialog="info-dialog">资料详情</button></div>
+          <div class="preview row"><button type="button" id="show-dialog" class="primary">保存备注</button><button type="button" class="secondary" data-dialog="info-dialog">资料详情</button><button type="button" class="primary" disabled>保存备注</button></div>
           <dialog id="example-dialog" aria-labelledby="dialog-title">
             <h2 id="dialog-title">保存备注</h2>
             <p>将当前备注添加到学习资料。</p>
@@ -194,7 +202,7 @@ try {
       <section id="notification" data-category="反馈" aria-labelledby="notice-heading">
         <h3 id="notice-heading">消息提示</h3>
         <div class="demo-stage">
-          <div class="row"><button type="button" id="show-notice" class="secondary"><i class="ph ph-check-circle" aria-hidden="true"></i>成功提示</button><button type="button" class="secondary" data-feedback="保存失败，请重试"><i class="ph ph-warning-circle" aria-hidden="true"></i>错误提示</button></div>
+          <div class="row"><button type="button" id="show-notice" class="secondary"><i class="ph ph-check-circle" aria-hidden="true"></i>成功提示</button><button type="button" class="secondary" data-feedback="保存失败，请重试"><i class="ph ph-warning-circle" aria-hidden="true"></i>错误提示</button><button type="button" class="secondary" disabled>发送提示</button></div>
         </div>
       </section>
     </div>
@@ -204,6 +212,7 @@ try {
         <h3 id="table-heading">表格</h3>
         <div class="demo-stage">
           <label class="switch"><input type="checkbox" role="switch" id="table-density">紧凑排列</label>
+          <label class="switch"><input type="checkbox" role="switch" disabled>紧凑排列（禁用）</label>
           <table class="sample-table" aria-label="资料表">
             <thead><tr><th scope="col">资料</th><th scope="col">类型</th><th scope="col">状态</th></tr></thead>
             <tbody>
@@ -216,7 +225,17 @@ try {
       <section id="progress" data-category="数据展示" aria-labelledby="progress-heading">
         <h3 id="progress-heading">进度条</h3>
         <div class="demo-stage">
-          <div class="row"><progress aria-label="学习进度" max="100" value="65"></progress><output id="progress-value">65%</output><button type="button" id="advance-progress">推进一步</button></div>
+          <div class="progress-example">
+            <label for="learning-progress">默认</label>
+            <progress id="learning-progress" max="100" value="65"></progress>
+            <output id="progress-value" for="learning-progress">65%</output>
+            <button type="button" id="advance-progress">推进一步</button>
+          </div>
+          <div class="progress-example">
+            <label for="disabled-progress">禁用</label>
+            <progress id="disabled-progress" aria-disabled="true" max="100" value="65"></progress>
+            <span>65%</span>
+          </div>
         </div>
       </section>
     </div>

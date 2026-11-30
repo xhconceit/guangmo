@@ -63,7 +63,7 @@ volume.oninput = () => {
   document.querySelector('#volume-value').value = percentage;
 };
 
-const tabs = [...document.querySelectorAll('[role=tab]')];
+const tabs = [...document.querySelectorAll('[role=tab]:enabled')];
 function updateTabIndicator() {
   const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
   const tablist = selected.closest('[role=tablist]');
@@ -262,7 +262,7 @@ search.oninput = () => {
 const density = document.querySelector('#table-density');
 density.onchange = () => document.querySelector('.sample-table').classList.toggle('compact', density.checked);
 
-const progress = document.querySelector('#progress progress');
+const progress = document.querySelector('#learning-progress');
 const advance = document.querySelector('#advance-progress');
 advance.onclick = () => {
   progress.value = progress.value === progress.max ? 0 : Math.min(progress.value + 10, progress.max);
