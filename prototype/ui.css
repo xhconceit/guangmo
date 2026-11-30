@@ -13,7 +13,7 @@ p, .chat-result, .study-paper p, .study-message, .lab-message, .lab-output, .lab
 button, summary, label, .history-items button, .history-new-chat, .study-button,
 .study-tabs button, .lab-switch button, .lab-source button, .lab-prompts button,
 .lab-tile, .lab-artifact, .lab-answer, .study-passage button, .picker-options button,
-#detail-picker .picker-options button, .calendar button,
+.detail-picker .picker-options button, .calendar button,
 #study-welcome .study-tools button, .study-message button, .knowledge-actions button,
 .study-composer .primary, .study-selection .study-button {
   font: var(--weight-medium) var(--text-control)/var(--leading-standard) var(--font-sans);
@@ -33,7 +33,7 @@ button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar n
 .sample-table tbody tr { transition: background-color var(--duration-color); }
 input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select, .field,
 .new-composer textarea, #today .new-composer textarea, .study-composer textarea,
-.lab-compose textarea, .knowledge-controls select, .knowledge-card select, #detail-picker > summary {
+.lab-compose textarea, .knowledge-controls select, .knowledge-card select, .detail-picker > summary {
   font: var(--weight-regular) var(--text-input)/var(--leading-standard) var(--font-sans);
   background: var(--input); color: var(--text);
   border-radius: var(--radius-round);
@@ -116,9 +116,33 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
 :is(.study-tabs, .lab-switch) > button:not(:disabled):active::after {
   border-color: var(--pressed-bg);
 }
-dialog, #context-menu, .picker-panel, #detail-picker > .picker-panel {
+dialog, #context-menu, .picker-panel {
   background: var(--popup-bg); color: var(--text); border-radius: var(--radius-md); box-shadow: var(--popup-shadow);
 }
+dialog::backdrop { background: var(--dialog-backdrop-bg); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  dialog, #context-menu, .picker-panel {
+    background: var(--dialog-glass-bg);
+    -webkit-backdrop-filter: blur(var(--dialog-glass-blur));
+    backdrop-filter: blur(var(--dialog-glass-blur));
+  }
+  dialog::backdrop {
+    -webkit-backdrop-filter: blur(var(--dialog-backdrop-blur));
+    backdrop-filter: blur(var(--dialog-backdrop-blur));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  dialog, #context-menu, .picker-panel {
+    background: var(--popup-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 @keyframes popup-fade { from { opacity: 0; } to { opacity: 1; } }
 #context-menu:not([hidden]), .picker[open] > .picker-panel {
   animation: popup-fade var(--duration-popup) var(--ease-popup);
@@ -216,11 +240,10 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
 
 .component-gallery .picker summary::after { content: "\e136"; width: 12px; height: 12px; font: 12px/1 "Phosphor"; color: var(--secondary); background: none; mask: none; }
 .component-gallery .picker[open] > summary::after { transform: translateY(-50%); }
-.component-gallery .picker-options button::after { content: "\e184"; width: 18px; height: 18px; font: 18px/1 "Phosphor"; border: 0; transform: none; background: none; mask: none; }
 .component-gallery .calendar { gap: var(--space-1); }
 .component-gallery .calendar button, .component-gallery .calendar-nav button { width: var(--control-compact); height: var(--control-compact); }
-.component-gallery #date-picker { width: 340px; }
-.component-gallery #date-picker > .picker-panel { width: 100%; padding: var(--space-2); }
+.component-gallery .date-picker { width: 340px; }
+.component-gallery .date-picker > .picker-panel { width: 100%; padding: var(--space-2); }
 .component-gallery .size-example button { min-height: max(var(--control-compact), var(--sample-size)); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -263,7 +286,7 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
   background: var(--pressed-strong-bg);
   color: var(--on-strong);
 }
-.component-gallery #volume {
+.component-gallery .volume-slider {
   -webkit-appearance: none;
   appearance: none;
   height: var(--control-compact);
@@ -274,19 +297,19 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
   background: transparent;
   cursor: pointer;
 }
-.component-gallery #volume::-webkit-slider-runnable-track {
+.component-gallery .volume-slider::-webkit-slider-runnable-track {
   height: var(--slider-track-height);
   border: 0;
   border-radius: var(--radius-round);
   background: linear-gradient(to right, var(--strong) var(--fill), var(--input) var(--fill));
 }
-.component-gallery #volume::-moz-range-track {
+.component-gallery .volume-slider::-moz-range-track {
   height: var(--slider-track-height);
   border: 0;
   border-radius: var(--radius-round);
   background: linear-gradient(to right, var(--strong) var(--fill), var(--input) var(--fill));
 }
-.component-gallery #volume::-webkit-slider-thumb {
+.component-gallery .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   box-sizing: border-box;
@@ -298,7 +321,7 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
   background: var(--strong);
   box-shadow: var(--frame-shadow);
 }
-.component-gallery #volume::-moz-range-thumb {
+.component-gallery .volume-slider::-moz-range-thumb {
   box-sizing: border-box;
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
@@ -308,13 +331,13 @@ dialog[open], dialog[open]::backdrop { opacity: 1; translate: none; }
   box-shadow: var(--frame-shadow);
 }
 @supports (corner-shape: squircle) {
-  .component-gallery #volume { corner-shape: round; }
-  .component-gallery #volume::-webkit-slider-runnable-track { corner-shape: round; }
-  .component-gallery #volume::-moz-range-track { corner-shape: round; }
-  .component-gallery #volume::-webkit-slider-thumb { corner-shape: round; }
-  .component-gallery #volume::-moz-range-thumb { corner-shape: round; }
+  .component-gallery .volume-slider { corner-shape: round; }
+  .component-gallery .volume-slider::-webkit-slider-runnable-track { corner-shape: round; }
+  .component-gallery .volume-slider::-moz-range-track { corner-shape: round; }
+  .component-gallery .volume-slider::-webkit-slider-thumb { corner-shape: round; }
+  .component-gallery .volume-slider::-moz-range-thumb { corner-shape: round; }
 }
-.component-gallery #volume-value {
+.component-gallery .volume-value {
   min-width: 4ch;
   font-size: var(--text-caption);
   font-variant-numeric: tabular-nums;
@@ -526,7 +549,7 @@ input[type=radio]:checked::before {
 .component-gallery .select-preview :is(summary.field, select.field) {
   min-height: var(--gallery-select-height);
 }
-.component-gallery #detail-picker .picker-options button {
+.component-gallery .detail-picker .picker-options button {
   min-height: var(--gallery-select-option-height);
   padding-block: calc(var(--space-1) / 2);
 }
@@ -535,39 +558,17 @@ input[type=radio]:checked::before {
   gap: var(--space-2);
   min-height: var(--control-compact);
 }
+.component-gallery textarea.field {
+  padding: var(--space-2) var(--space-3);
+}
 .component-gallery textarea.field:not(.composer-sample) {
   min-height: var(--gallery-textarea-height);
-  padding: var(--space-3) var(--space-4);
 }
 .component-gallery #notice:not(:empty) {
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
 }
 .component-gallery dialog { padding: var(--space-5); }
-.component-gallery dialog::backdrop { background: var(--dialog-backdrop-bg); }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .component-gallery dialog {
-    background: var(--dialog-glass-bg);
-    -webkit-backdrop-filter: blur(var(--dialog-glass-blur));
-    backdrop-filter: blur(var(--dialog-glass-blur));
-  }
-  .component-gallery dialog::backdrop {
-    -webkit-backdrop-filter: blur(var(--dialog-backdrop-blur));
-    backdrop-filter: blur(var(--dialog-backdrop-blur));
-  }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .component-gallery dialog {
-    background: var(--popup-bg);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .component-gallery dialog::backdrop {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
 /* Gallery typography uses the same roles at every density and state. */
 .component-gallery :is(.sample-table, output, .calendar-nav strong) {
   font-size: var(--text-control);
@@ -579,8 +580,8 @@ input[type=radio]:checked::before {
 .component-gallery .field,
 .component-gallery textarea,
 .component-gallery select,
-.component-gallery #detail-picker > summary,
-.component-gallery #detail-picker .picker-options button {
+.component-gallery .detail-picker > summary,
+.component-gallery .detail-picker .picker-options button {
   font: var(--weight-regular) var(--text-control)/var(--leading-standard) var(--font-sans);
 }
 .component-gallery [role=tabpanel],

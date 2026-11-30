@@ -117,7 +117,7 @@
   --disabled-input-bg: var(--gray-350);
   --disabled-border: #d9d9d9;
   --popup-bg: var(--surface);
-  --dialog-glass-bg: color-mix(in srgb, var(--popup-bg) 20%, transparent);
+  --dialog-glass-bg: color-mix(in srgb, var(--popup-bg) 80%, transparent);
   --dialog-glass-blur: 5px;
   --dialog-backdrop-bg: color-mix(in srgb, var(--outer) 20%, transparent);
   --dialog-backdrop-blur: 2px;

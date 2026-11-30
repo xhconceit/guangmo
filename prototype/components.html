@@ -14,162 +14,220 @@ try {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
 <link rel="stylesheet" href="./ui.css">
+<link rel="stylesheet" href="./gallery.css">
 <script src="./theme.js"></script>
-<body class="component-gallery"><aside class="gallery-rail" aria-label="原型导航"><nav><a href="./index.html" aria-label="返回对话" title="返回对话"><i aria-hidden="true" class="ph-icon ph ph-chat-circle"></i></a><a href="./components.html" aria-label="组件库" title="组件库" aria-current="page"><i aria-hidden="true" class="ph-icon ph-fill ph-squares-four"></i></a></nav><button id="theme" type="button" class="icon-button" aria-label="切换暗色主题" title="切换暗色主题" aria-pressed="false"><i aria-hidden="true" class="ph-icon ph-icon-moon ph ph-moon"></i><i aria-hidden="true" class="ph-icon ph-icon-sun ph ph-sun"></i></button></aside><header>
-  <a href="./index.html">广莫原型</a>
-
+<body class="component-gallery"><aside class="gallery-rail" aria-label="原型导航"><nav><a href="./index.html" aria-label="返回对话" title="返回对话"><i aria-hidden="true" class="ph-icon ph ph-chat-circle"></i></a><a href="./components.html" aria-label="组件库" title="组件库" aria-current="page"><i aria-hidden="true" class="ph-icon ph-fill ph-squares-four"></i></a></nav><button id="theme" type="button" class="icon-button" aria-label="切换暗色主题" title="切换暗色主题" aria-pressed="false"><i aria-hidden="true" class="ph-icon ph-icon-moon ph ph-moon"></i><i aria-hidden="true" class="ph-icon ph-icon-sun ph ph-sun"></i></button></aside><header class="gallery-header">
+  <a href="./index.html"><img src="../design/guangmo-logo-river.svg" alt="">广莫原型</a>
+  <span aria-hidden="true">/</span><h1>组件库</h1>
 </header>
-<main>
-  <h1>组件库</h1>
-  <p class="gallery-intro">基础控件、交互状态与尺寸预览</p>
+<main class="gallery-layout">
+  <nav class="catalog" aria-label="组件目录"></nav>
   <div class="samples">
-    <section>
-      <h2>按钮</h2>
-      <div class="preview row">
-        <button type="button" class="primary">保存</button>
-        <button type="button" class="secondary">预览</button>
-        <button type="button" class="ghost">取消</button>
-        <button type="button" disabled>保存</button>
-      </div>
-      <div class="row size-row" role="group" aria-label="胶囊按钮示例">
-        <div class="size-example" style="--sample-size: 40px"><button type="button" class="primary pill">保存</button><small>胶囊 · 主要</small></div>
-        <div class="size-example" style="--sample-size: 28px"><button type="button" class="secondary pill">预览</button><small>胶囊 · 次要</small></div>
-      </div>
-      <div class="row size-row"><div class="size-example" style="--sample-size: 36px"><button type="button" class="primary">发送</button><small>伴读发送 · 36px</small></div><div class="size-example" style="--sample-size: 36px"><button type="button" class="primary">发送</button><small>发送 · 36px</small></div></div>
-    </section>
-    <section>
-      <h2>图标按钮</h2>
-      <div class="row">
-        <button type="button" class="icon" title="添加" aria-label="添加"><i aria-hidden="true" class="ph-icon ph ph-plus"></i></button>
-        <button type="button" class="icon ghost" id="favorite" aria-label="收藏" aria-pressed="false"><i aria-hidden="true" class="ph-icon star-regular ph ph-star"></i><i aria-hidden="true" class="ph-icon star-fill ph-fill ph-star"></i></button>
-        <button type="button" class="icon" aria-label="移除" disabled><i aria-hidden="true" class="ph-icon ph ph-minus"></i></button>
-      </div>
-      <div class="row size-row" role="group" aria-label="圆形图标按钮示例">
-        <div class="size-example" style="--sample-size: 40px"><button type="button" class="icon circle" aria-label="圆形添加示例"><i aria-hidden="true" class="ph-icon ph ph-plus"></i></button><small>圆形 · 默认</small></div>
-        <div class="size-example" style="--sample-size: 40px"><button type="button" class="icon circle primary" aria-label="圆形发送示例"><i aria-hidden="true" class="ph-icon ph ph-arrow-up"></i></button><small>圆形 · 主要</small></div>
-      </div>
-      <div class="row size-row"><div class="size-example" style="--sample-size: 36px"><button type="button" class="icon" aria-label="关闭示例"><i aria-hidden="true" class="ph-icon ph ph-x"></i></button><small>关闭 · 36px</small></div><div class="size-example" style="--sample-size: 36px"><button type="button" class="icon" aria-label="添加附件示例"><i aria-hidden="true" class="ph-icon ph ph-plus"></i></button><small>附件 · 36px</small></div></div>
-    </section>
-    <section>
-      <h2>复选框</h2>
-      <div class="preview row">
-        <label class="row"><span class="checkbox-control"><input type="checkbox" checked><i class="ph ph-check" aria-hidden="true"></i></span> 包含已确认的记忆</label>
-        <label class="row"><span class="checkbox-control"><input type="checkbox" disabled><i class="ph ph-check" aria-hidden="true"></i></span> 包含归档资料</label>
-      </div>
-    </section>
-    <section>
-      <h2>单选框</h2>
-      <div class="row" role="group" aria-label="排序方式">
-        <label class="row"><input type="radio" name="sort" checked> 最近</label>
-        <label class="row"><input type="radio" name="sort"> 名称</label>
-        <label class="row"><input type="radio" name="sort" disabled> 自定义</label>
-      </div>
-    </section>
-    <section>
-      <h2>开关</h2>
-      <label class="switch"><input type="checkbox" role="switch"> 桌面通知</label>
-      <label class="switch"><input type="checkbox" role="switch" disabled> 邮件通知</label>
-      <label class="switch"><input type="checkbox" role="switch" checked disabled> 系统通知</label>
-    </section>
-    <section>
-      <h2>下拉选择</h2>
-      <details class="picker select-preview" id="detail-picker">
-        <summary class="field" aria-label="内容详略：简明"><span>简明</span><i class="ph ph-caret-down select-caret" aria-hidden="true"></i></summary>
-        <div class="picker-panel picker-options">
-          <button type="button" aria-pressed="true">简明</button>
-          <button type="button" aria-pressed="false">详细</button>
+    <div class="component-group">
+      <h2 class="group-title"><i class="ph ph-cursor-click" aria-hidden="true"></i>操作</h2>
+      <section id="button" data-category="操作" aria-labelledby="button-heading">
+        <h3 id="button-heading">按钮</h3>
+        <table class="button-specimens" aria-label="按钮外观与状态">
+          <thead><tr><th scope="col">类型</th><th scope="col">默认</th><th scope="col">带图标</th><th scope="col">禁用</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">主要</th>
+              <td><button type="button" class="primary" data-feedback="示例已保存">保存</button></td>
+              <td><button type="button" class="primary" data-feedback="示例已保存"><i class="ph ph-check" aria-hidden="true"></i>保存</button></td>
+              <td><button type="button" class="primary" disabled>保存</button></td>
+            </tr>
+            <tr>
+              <th scope="row">次级</th>
+              <td><button type="button" class="secondary" id="button-details" data-dialog="info-dialog">查看详情</button></td>
+              <td><button type="button" class="secondary" data-dialog="info-dialog"><i class="ph ph-file-text" aria-hidden="true"></i>查看详情</button></td>
+              <td><button type="button" class="secondary" disabled>查看详情</button></td>
+            </tr>
+            <tr>
+              <th scope="row">文本</th>
+              <td><button type="button" class="ghost" data-feedback="已取消">取消</button></td>
+              <td><button type="button" class="ghost" data-feedback="已取消"><i class="ph ph-x" aria-hidden="true"></i>取消</button></td>
+              <td><button type="button" class="ghost" disabled>取消</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="button-sizes">
+          <span>胶囊</span>
+          <button type="button" class="pill secondary" data-feedback="示例消息已发送">发送</button><small>36 px</small>
+          <button type="button" class="pill primary large-button" data-feedback="示例消息已发送">发送</button><small>40 px</small>
         </div>
-      </details>
-      <label class="preview select-preview">内容详略
-        <span class="select-field"><select class="field" disabled><option>简明</option></select><i class="ph ph-caret-down select-caret" aria-hidden="true"></i></span>
-      </label>
-    </section>
-    <section>
-      <h2>滑块</h2>
-      <div class="row"><input id="volume" style="--fill: 60%" type="range" aria-label="音量" value="60"><output for="volume" id="volume-value">60%</output></div>
-    </section>
-    <section>
-      <h2>单行输入框</h2>
-      <div class="preview row">
-        <label class="field-label">资料标题<input class="field" placeholder="例如：阅读笔记" aria-describedby="title-hint"></label>
-        <p class="hint" id="title-hint">用于在资料列表中识别这份文档</p>
-        <label class="field-label">资料来源<input class="field" value="来源由系统填写" disabled></label>
-      </div>
-    </section>
-    <section>
-      <h2>多行输入框</h2>
-      <div class="preview"><textarea class="field" rows="3" aria-label="备注" placeholder="输入备注"></textarea></div>
-      <label class="preview">备注<textarea class="field" rows="3" disabled>已归档的阅读笔记。</textarea></label>
-      <div class="size-row composer-sizes"><label class="size-example" style="--sample-size: 52px"><textarea class="field composer-sample" rows="1" placeholder="输入消息"></textarea><small>对话中 · 最小高度 52px</small></label><label class="size-example" style="--sample-size: 88px"><textarea class="field composer-sample" rows="1" placeholder="输入消息"></textarea><small>首页空态 · 最小高度 88px</small></label></div>
-    </section>
-    <section>
-      <h2>搜索框</h2>
-      <div class="preview"><input class="field" type="search" aria-label="搜索资料" placeholder="搜索资料"></div>
-    </section>
-    <section>
-      <h2>日期选择器</h2>
-      <details class="picker" id="date-picker">
-        <summary class="field">选择日期</summary>
-        <div class="picker-panel">
-          <div class="row calendar-nav">
-            <button type="button" id="previous-month" aria-label="上个月"><i aria-hidden="true" class="ph-icon ph ph-caret-left"></i></button>
-            <strong id="calendar-month" aria-live="polite"></strong>
-            <button type="button" id="next-month" aria-label="下个月"><i aria-hidden="true" class="ph-icon ph ph-caret-right"></i></button>
+      </section>
+      <section id="icon-button" data-category="操作" aria-labelledby="icon-button-heading">
+        <h3 id="icon-button-heading">图标按钮</h3>
+        <div class="demo-stage">
+          <div class="sample-action"><button type="button" class="icon" id="add-item" aria-label="添加" title="添加"><i class="ph-icon ph ph-plus" aria-hidden="true"></i></button><span>添加</span></div>
+          <div class="sample-action"><button type="button" class="icon ghost" id="favorite" aria-label="收藏" title="收藏" aria-pressed="false"><i class="ph-icon star-regular ph ph-star" aria-hidden="true"></i><i class="ph-icon star-fill ph-fill ph-star" aria-hidden="true"></i></button><span>收藏</span></div>
+          <div class="sample-action"><button type="button" class="icon circle primary large-button" aria-label="发送" title="发送" data-feedback="示例消息已发送"><i class="ph-icon ph ph-arrow-up" aria-hidden="true"></i></button><span>发送</span></div>
+          <div class="sample-action"><button type="button" class="icon" id="remove-item" aria-label="移除" title="移除" disabled><i class="ph-icon ph ph-minus" aria-hidden="true"></i></button><span>移除</span></div>
+          <output id="item-count">0 个条目</output>
+        </div>
+      </section>
+    </div>
+    <div class="component-group">
+      <h2 class="group-title"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i>表单</h2>
+      <section id="checkbox" data-category="表单" aria-labelledby="checkbox-heading">
+        <h3 id="checkbox-heading">复选框</h3>
+        <div class="demo-stage">
+          <label class="row"><span class="checkbox-control"><input type="checkbox" checked><i class="ph ph-check" aria-hidden="true"></i></span>包含已确认的记忆</label>
+          <label class="row"><span class="checkbox-control"><input type="checkbox"><i class="ph ph-check" aria-hidden="true"></i></span>包含草稿</label>
+          <label class="row"><span class="checkbox-control"><input type="checkbox" disabled><i class="ph ph-check" aria-hidden="true"></i></span>已归档</label>
+        </div>
+      </section>
+      <section id="radio" data-category="表单" aria-labelledby="radio-heading">
+        <h3 id="radio-heading">单选框</h3>
+        <div class="demo-stage">
+          <div class="row" role="group" aria-label="排序方式">
+            <label class="row"><input type="radio" name="sort" checked> 最近</label>
+            <label class="row"><input type="radio" name="sort"> 名称</label>
+            <label class="row"><input type="radio" name="sort" disabled> 自定义</label>
           </div>
-          <div class="calendar" id="calendar"></div>
         </div>
-      </details>
-    </section>
-    <section>
-      <h2>标签页</h2>
-      <div class="row tab-switch" role="tablist" aria-label="资料视图">
-        <button type="button" role="tab" id="overview-tab" aria-selected="true" aria-controls="overview">概览</button>
-        <button type="button" role="tab" id="notes-tab" aria-selected="false" aria-controls="notes" tabindex="-1">笔记</button>
-      </div>
-      <div id="overview" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">共 3 份学习资料</div>
-      <div id="notes" role="tabpanel" aria-labelledby="notes-tab" tabindex="0" hidden>暂无笔记</div>
-    </section>
-    <section>
-      <h2>弹窗</h2>
-      <div class="preview row"><button type="button" id="show-dialog">打开示例</button></div>
-      <dialog id="example-dialog" aria-labelledby="dialog-title">
-        <h2 id="dialog-title">保存备注</h2>
-        <p>将当前备注添加到学习资料。</p>
-        <form method="dialog" class="row">
-          <button type="submit" value="cancel" autofocus>取消</button>
-          <button type="submit" value="save" class="primary">保存</button>
-        </form>
-      </dialog>
-    </section>
-    <section>
-      <h2>消息提示</h2>
-      <div class="row"><button type="button" id="show-notice">显示提示</button><p id="notice" role="status"></p></div>
-    </section>
-    <section>
-      <h2>表格</h2>
-      <table class="sample-table" aria-label="常规资料表">
-        <thead><tr><th scope="col">资料</th><th scope="col">类型</th><th scope="col">状态</th></tr></thead>
-        <tbody>
-          <tr><td>阅读笔记</td><td>文本</td><td>已完成</td></tr>
-          <tr><td>学习提纲</td><td>文档</td><td>待整理</td></tr>
-        </tbody>
-      </table>
-      <small class="table-caption">常规</small>
-      <table class="sample-table compact" aria-label="紧凑资料表">
-        <thead><tr><th scope="col">资料</th><th scope="col">类型</th><th scope="col">状态</th></tr></thead>
-        <tbody>
-          <tr><td>阅读笔记</td><td>文本</td><td>已完成</td></tr>
-          <tr><td>学习提纲</td><td>文档</td><td>待整理</td></tr>
-        </tbody>
-      </table>
-      <small class="table-caption">紧凑</small>
-    </section>
-    <section>
-      <h2>进度条</h2>
-      <div class="row"><progress aria-label="学习进度" max="100" value="65"></progress><small>65%</small></div>
-    </section>
+      </section>
+      <section id="switch" data-category="表单" aria-labelledby="switch-heading">
+        <h3 id="switch-heading">开关</h3>
+        <div class="demo-stage">
+          <label class="switch"><input type="checkbox" role="switch" checked>桌面通知</label>
+          <label class="switch"><input type="checkbox" role="switch">邮件提醒</label>
+          <label class="switch"><input type="checkbox" role="switch" disabled>团队通知</label>
+        </div>
+      </section>
+      <section id="select" data-category="表单" aria-labelledby="select-heading">
+        <h3 id="select-heading">下拉选择</h3>
+        <div class="demo-stage">
+          <details class="picker select-preview detail-picker" id="detail-picker">
+            <summary class="field" aria-label="内容详略：简明"><span>简明</span><i class="ph ph-caret-down select-caret" aria-hidden="true"></i></summary>
+            <div class="picker-panel picker-options">
+              <button type="button" aria-pressed="true">简明</button>
+              <button type="button" aria-pressed="false">详细</button>
+            </div>
+          </details>
+          <label class="select-preview">
+            <span class="select-field"><select class="field" aria-label="锁定的详略设置" disabled><option>已锁定</option></select><i class="ph ph-caret-down select-caret" aria-hidden="true"></i></span>
+          </label>
+        </div>
+      </section>
+      <section id="slider" data-category="表单" aria-labelledby="slider-heading">
+        <h3 id="slider-heading">滑块</h3>
+        <div class="demo-stage">
+          <div class="row"><input class="volume-slider" id="volume" style="--fill: 60%" type="range" aria-label="音量" value="60"><output class="volume-value" for="volume" id="volume-value">60%</output></div>
+        </div>
+      </section>
+      <section id="input" data-category="表单" aria-labelledby="input-heading">
+        <h3 id="input-heading">单行输入框</h3>
+        <div class="demo-stage">
+          <form id="title-form" novalidate>
+            <label class="field-label" for="title-input">资料标题</label>
+            <div class="field-action"><input class="field" id="title-input" required placeholder="例如：阅读笔记" aria-describedby="title-status"><button type="submit" class="secondary">保存</button></div>
+            <p class="hint" id="title-status" role="status"></p>
+          </form>
+          <label class="field-label">资料编号<input class="field" value="DOC-001" disabled></label>
+        </div>
+      </section>
+      <section id="textarea" data-category="表单" aria-labelledby="textarea-heading">
+        <h3 id="textarea-heading">多行输入框</h3>
+        <div class="demo-stage">
+          <label class="field-label">备注<textarea class="field" rows="3" placeholder="输入备注"></textarea></label>
+          <label class="field-label">消息<textarea class="field composer-sample" id="message-input" rows="1" placeholder="输入消息"></textarea></label>
+        </div>
+      </section>
+      <section id="search" data-category="表单" aria-labelledby="search-heading">
+        <h3 id="search-heading">搜索框</h3>
+        <div class="demo-stage">
+          <div class="preview">
+            <input class="field" id="search-input" type="search" aria-label="搜索资料" placeholder="搜索资料">
+            <ul id="search-results"><li>阅读笔记</li><li>学习提纲</li><li>项目草稿</li></ul>
+            <p id="empty-results" role="status" hidden>没有匹配的资料</p>
+          </div>
+        </div>
+      </section>
+      <section id="date" data-category="表单" aria-labelledby="date-heading">
+        <h3 id="date-heading">日期选择器</h3>
+        <div class="demo-stage">
+          <details class="picker date-picker" id="date-picker">
+            <summary class="field">选择日期</summary>
+            <div class="picker-panel">
+              <div class="row calendar-nav">
+                <button type="button" id="previous-month" aria-label="上个月"><i aria-hidden="true" class="ph-icon ph ph-caret-left"></i></button>
+                <strong id="calendar-month" aria-live="polite"></strong>
+                <button type="button" id="next-month" aria-label="下个月"><i aria-hidden="true" class="ph-icon ph ph-caret-right"></i></button>
+              </div>
+              <div class="calendar" id="calendar"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+    <div class="component-group">
+      <h2 class="group-title"><i class="ph ph-compass" aria-hidden="true"></i>导航</h2>
+      <section id="tabs" data-category="导航" aria-labelledby="tabs-heading">
+        <h3 id="tabs-heading">标签页</h3>
+        <div class="demo-stage">
+          <div class="row tab-switch" role="tablist" aria-label="资料视图">
+            <button type="button" role="tab" id="overview-tab" aria-selected="true" aria-controls="overview">概览</button>
+            <button type="button" role="tab" id="notes-tab" aria-selected="false" aria-controls="notes" tabindex="-1">笔记</button>
+          </div>
+          <div id="overview" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">共 3 份学习资料</div>
+          <div id="notes" role="tabpanel" aria-labelledby="notes-tab" tabindex="0" hidden>暂无笔记</div>
+        </div>
+      </section>
+    </div>
+    <div class="component-group">
+      <h2 class="group-title"><i class="ph ph-chat-circle" aria-hidden="true"></i>反馈</h2>
+      <section id="dialog" data-category="反馈" aria-labelledby="dialog-heading">
+        <h3 id="dialog-heading">弹窗</h3>
+        <div class="demo-stage">
+          <div class="preview row"><button type="button" id="show-dialog" class="primary">保存备注</button><button type="button" class="secondary" data-dialog="info-dialog">资料详情</button></div>
+          <dialog id="example-dialog" aria-labelledby="dialog-title">
+            <h2 id="dialog-title">保存备注</h2>
+            <p>将当前备注添加到学习资料。</p>
+            <form method="dialog" class="row">
+              <button type="submit" value="cancel" autofocus>取消</button>
+              <button type="submit" value="save" class="primary">保存</button>
+            </form>
+          </dialog>
+        </div>
+      </section>
+      <section id="notification" data-category="反馈" aria-labelledby="notice-heading">
+        <h3 id="notice-heading">消息提示</h3>
+        <div class="demo-stage">
+          <div class="row"><button type="button" id="show-notice" class="secondary"><i class="ph ph-check-circle" aria-hidden="true"></i>成功提示</button><button type="button" class="secondary" data-feedback="保存失败，请重试"><i class="ph ph-warning-circle" aria-hidden="true"></i>错误提示</button></div>
+        </div>
+      </section>
+    </div>
+    <div class="component-group">
+      <h2 class="group-title"><i class="ph ph-chart-bar" aria-hidden="true"></i>数据展示</h2>
+      <section id="table" data-category="数据展示" aria-labelledby="table-heading">
+        <h3 id="table-heading">表格</h3>
+        <div class="demo-stage">
+          <label class="switch"><input type="checkbox" role="switch" id="table-density">紧凑排列</label>
+          <table class="sample-table" aria-label="资料表">
+            <thead><tr><th scope="col">资料</th><th scope="col">类型</th><th scope="col">状态</th></tr></thead>
+            <tbody>
+              <tr><td>阅读笔记</td><td>文本</td><td>已完成</td></tr>
+              <tr><td>学习提纲</td><td>文档</td><td>待整理</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="progress" data-category="数据展示" aria-labelledby="progress-heading">
+        <h3 id="progress-heading">进度条</h3>
+        <div class="demo-stage">
+          <div class="row"><progress aria-label="学习进度" max="100" value="65"></progress><output id="progress-value">65%</output><button type="button" id="advance-progress">推进一步</button></div>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
+<p id="notice" role="status"></p>
+<dialog id="info-dialog" aria-labelledby="info-title">
+  <h2 id="info-title">资料详情</h2>
+  <p>阅读笔记 · 文本</p>
+  <form method="dialog"><button type="submit" class="primary">关闭</button></form>
+</dialog>
 <script>
 const themeButton = document.querySelector('#theme');
 function applyTheme(dark) {
@@ -184,204 +242,6 @@ themeButton.onclick = () => animateTheme(themeButton, () => {
   applyTheme(dark);
   try { localStorage.setItem('guangmo-theme', dark ? 'dark' : 'light'); } catch {}
 });
-const exampleDialog = document.querySelector('#example-dialog');
-document.querySelector('#show-dialog').onclick = () => {
-  exampleDialog.returnValue = '';
-  exampleDialog.showModal();
-};
-exampleDialog.addEventListener('close', () => {
-  if (exampleDialog.returnValue === 'save') showNotice('示例备注已保存');
-});
-const favorite = document.querySelector('#favorite');
-favorite.onclick = () => {
-  const selected = favorite.getAttribute('aria-pressed') === 'false';
-  favorite.setAttribute('aria-pressed', String(selected));
-
-};
-
-const volume = document.querySelector('#volume');
-volume.oninput = () => {
-  const percentage = volume.value + '%';
-  volume.style.setProperty('--fill', percentage);
-  document.querySelector('#volume-value').value = percentage;
-};
-
-const tabs = [...document.querySelectorAll('[role=tab]')];
-function updateTabIndicator() {
-  const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
-  const tablist = selected.closest('[role=tablist]');
-  tablist.style.setProperty('--tab-x', selected.offsetLeft + 'px');
-  tablist.style.setProperty('--tab-y', selected.offsetTop + 'px');
-  tablist.style.setProperty('--tab-width', selected.offsetWidth + 'px');
-  tablist.style.setProperty('--tab-height', selected.offsetHeight + 'px');
-}
-function selectTab(selected) {
-  for (const tab of tabs) {
-    const active = tab === selected;
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-  }
-  updateTabIndicator();
-}
-updateTabIndicator();
-const tabResizeObserver = new ResizeObserver(updateTabIndicator);
-tabResizeObserver.observe(tabs[0].closest('[role=tablist]'));
-tabs.forEach(tab => tabResizeObserver.observe(tab));
-for (const tab of tabs) {
-  tab.onclick = () => selectTab(tab);
-  tab.onkeydown = (event) => {
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    event.preventDefault();
-    const direction = event.key === 'ArrowRight' ? 1 : -1;
-    const next = event.key === 'Home' ? tabs[0] : event.key === 'End' ? tabs.at(-1) : tabs[(tabs.indexOf(tab) + direction + tabs.length) % tabs.length];
-    selectTab(next);
-    next.focus();
-  };
-}
-
-const notice = document.querySelector('#notice');
-let noticeTimer;
-function showNotice(message) {
-  notice.textContent = message;
-  notice.classList.add('visible');
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(hideNotice, 3000);
-}
-function hideNotice() {
-  notice.classList.remove('visible');
-  noticeTimer = setTimeout(() => { notice.textContent = ''; }, 180);
-}
-document.querySelector('#show-notice').onclick = () => showNotice('备注已保存');
-notice.addEventListener('pointerenter', () => clearTimeout(noticeTimer));
-notice.addEventListener('pointerleave', () => {
-  noticeTimer = setTimeout(hideNotice, 3000);
-});
-const detailPicker = document.querySelector('#detail-picker');
-const detailSummary = detailPicker.querySelector('summary');
-const options = detailPicker.querySelectorAll('button');
-for (const option of options) {
-  option.onclick = () => {
-    for (const button of options) button.setAttribute('aria-pressed', String(button === option));
-    detailSummary.querySelector('span').textContent = option.textContent;
-    detailSummary.setAttribute('aria-label', '内容详略：' + option.textContent);
-    detailPicker.open = false;
-    detailSummary.focus();
-  };
-}
-
-const datePicker = document.querySelector('#date-picker');
-const dateSummary = datePicker.querySelector('summary');
-const calendar = document.querySelector('#calendar');
-const today = new Date();
-today.setHours(0, 0, 0, 0);
-let focusedDate = new Date(today);
-const month = new Date();
-month.setHours(0, 0, 0, 0);
-month.setDate(1);
-const dateFormat = new Intl.DateTimeFormat('zh-CN', {dateStyle: 'long'});
-const monthFormat = new Intl.DateTimeFormat('zh-CN', {year: 'numeric', month: 'long'});
-let selectedDate;
-
-function renderCalendar(restoreFocus = false) {
-  document.querySelector('#calendar-month').textContent = monthFormat.format(month);
-  calendar.replaceChildren();
-  for (const weekday of '日一二三四五六') {
-    const label = document.createElement('span');
-    label.textContent = weekday;
-    calendar.append(label);
-  }
-  for (let index = 0; index < month.getDay(); index++) calendar.append(document.createElement('span'));
-  const lastDay = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-  for (let day = 1; day <= lastDay; day++) {
-    const date = new Date(month);
-    date.setDate(day);
-    const formatted = dateFormat.format(date);
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = day;
-    button.setAttribute('aria-label', formatted);
-    button.setAttribute('aria-pressed', String(selectedDate === formatted));
-    if (date.getTime() === today.getTime()) button.setAttribute('aria-current', 'date');
-    button.tabIndex = day === focusedDate.getDate() ? 0 : -1;
-    button.addEventListener('focus', () => {
-      focusedDate = new Date(date);
-      for (const other of calendar.querySelectorAll('button')) other.tabIndex = other === button ? 0 : -1;
-    });
-    button.onkeydown = event => {
-      const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -date.getDay(), End: 6 - date.getDay() };
-      if (!(event.key in offsets)) return;
-      event.preventDefault();
-      focusedDate = new Date(date);
-      focusedDate.setDate(date.getDate() + offsets[event.key]);
-      month.setFullYear(focusedDate.getFullYear(), focusedDate.getMonth(), 1);
-      renderCalendar(true);
-    };
-    button.onclick = () => {
-      selectedDate = formatted;
-      dateSummary.textContent = formatted;
-      datePicker.open = false;
-      dateSummary.focus();
-      renderCalendar();
-    };
-    calendar.append(button);
-  }
-  if (restoreFocus) calendar.querySelector('button[tabindex="0"]')?.focus();
-  positionPicker(datePicker);
-}
-function changeMonth(offset) {
-  month.setMonth(month.getMonth() + offset);
-  const day = Math.min(focusedDate.getDate(), new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate());
-  focusedDate = new Date(month.getFullYear(), month.getMonth(), day);
-  renderCalendar();
-}
-document.querySelector('#previous-month').onclick = () => changeMonth(-1);
-document.querySelector('#next-month').onclick = () => changeMonth(1);
-renderCalendar();
-
-const pickers = [...document.querySelectorAll('details.picker')];
-function positionPicker(picker) {
-  if (!picker.open) return;
-  const panel = picker.querySelector('.picker-panel');
-  const trigger = picker.querySelector('summary').getBoundingClientRect();
-  const viewport = window.visualViewport;
-  const viewportTop = viewport?.offsetTop ?? 0;
-  const viewportBottom = viewportTop + (viewport?.height ?? window.innerHeight);
-  const below = Math.max(0, viewportBottom - trigger.bottom - 14);
-  const above = Math.max(0, trigger.top - viewportTop - 14);
-  panel.style.removeProperty('--picker-max-height');
-  const opensUp = panel.getBoundingClientRect().height > below && above > below;
-  picker.classList.toggle('opens-up', opensUp);
-  panel.style.setProperty('--picker-max-height', `${opensUp ? above : below}px`);
-}
-let pickerPositionFrame;
-function schedulePickerPosition() {
-  cancelAnimationFrame(pickerPositionFrame);
-  pickerPositionFrame = requestAnimationFrame(() => {
-    for (const picker of pickers) positionPicker(picker);
-  });
-}
-window.addEventListener('resize', schedulePickerPosition);
-window.addEventListener('scroll', schedulePickerPosition, { passive: true });
-window.visualViewport?.addEventListener('resize', schedulePickerPosition);
-window.visualViewport?.addEventListener('scroll', schedulePickerPosition);
-document.addEventListener('click', event => {
-  for (const picker of pickers) {
-    if (picker.open && !picker.contains(event.target)) picker.open = false;
-  }
-});
-for (const picker of pickers) {
-  picker.addEventListener('toggle', () => {
-    if (picker.open) {
-      for (const other of pickers) if (other !== picker) other.open = false;
-      positionPicker(picker);
-    }
-  });
-  picker.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !picker.open) return;
-    picker.open = false;
-    picker.querySelector('summary').focus();
-  });
-}
 </script>
+<script src="./gallery.js"></script>
 </html>
