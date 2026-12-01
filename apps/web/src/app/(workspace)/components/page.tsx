@@ -46,17 +46,17 @@ export default function ComponentsPage() {
 
       <section
         aria-labelledby="buttons-heading"
-        className="grid gap-example-gap border-t border-line py-group-inset md:grid-cols-4"
+        className="grid gap-(--space-3) border-t border-line py-(--space-5) md:grid-cols-4"
       >
         <h2 id="buttons-heading">
           按钮
         </h2>
 
-        <div className="grid min-w-0 gap-example-gap md:col-span-3">
+        <div className="grid min-w-0 gap-(--space-3) md:col-span-3">
           {buttonExamples.map(({ variant, label, action }) => (
             <div
               key={variant}
-              className="flex flex-wrap items-center gap-example-gap"
+              className="flex flex-wrap items-center gap-(--space-3)"
             >
               <span className="text-secondary">{label}</span>
               <Button variant={variant}>{action}</Button>

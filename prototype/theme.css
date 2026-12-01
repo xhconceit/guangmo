@@ -3,7 +3,6 @@
 
 /* 原型展示样式使用的局部变量。 */
 :root {
-  --radius: var(--radius-md);
   --gallery-textarea-height: 96px;
   --gallery-select-width: 120px;
   --gallery-select-height: 32px;

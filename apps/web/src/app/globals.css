@@ -28,16 +28,10 @@
   --color-line: var(--line);
 
   --spacing-compact: var(--control-compact);
-  --spacing-control-inset: var(--space-3);
   --spacing-panel-gap: var(--panel-gap);
   --spacing-page-inset: var(--page-inset);
   --spacing-frame-gap: var(--frame-gap);
   --spacing-header: var(--header-height);
-  --spacing-example-gap: var(--space-3);
-  --spacing-group-inset: var(--space-5);
-
-  --radius-control: var(--radius-button);
-  --radius-field: var(--radius-lg);
 
   --breakpoint-sm: 40rem; /* 640px */
   --breakpoint-md: 48rem; /* 768px */
