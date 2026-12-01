@@ -184,12 +184,6 @@ details.picker[open] { z-index: 4; }
 .picker-options button { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-3); border-color: transparent; border-radius: 999px; background: transparent; text-align: left; font-size: var(--text-control); line-height: var(--leading-standard); }
 .picker-options button:hover { background: var(--hover); }
 .picker-options [aria-pressed=true] { background: var(--panel); }
-@keyframes picker-enter {
-  from { opacity: 0; transform: translateY(var(--picker-enter-y, -3px)); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.picker.opens-up { --picker-enter-y: 3px; }
-.picker[open] > .picker-panel { animation: picker-enter 140ms ease-out; }
 .sample-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: var(--text-control); }
 .sample-table th, .sample-table td {
   padding: var(--space-2) var(--space-3);

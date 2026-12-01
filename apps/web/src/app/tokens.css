@@ -227,18 +227,18 @@
   --duration-color: var(--time-150); /* 文字、底色和边框变色 */
   --duration-check-stroke: var(--time-240); /* 复选框绘制勾线 */
   --duration-radio-select: var(--time-220); /* 单选框选中圆点放大 */
-  --duration-popup: var(--time-200); /* 浮层显隐 */
-  --duration-dialog-enter: var(--time-300); /* 模态弹窗展开，遮罩同步淡入 */
-  --duration-dialog-exit: var(--time-250); /* 模态弹窗收回，遮罩同步淡出 */
+  --duration-popup: var(--time-200); /* 上下文菜单显隐等短过渡 */
+  --duration-dialog-enter: var(--time-300); /* 模态弹窗、下拉选择和日期面板展开 */
+  --duration-dialog-exit: var(--time-250); /* 模态弹窗、下拉选择和日期面板收回 */
   --duration-theme: var(--time-400); /* 主题从切换位置向外扩散 */
 
   /* 浮层显隐和主题扩散各自使用的缓动曲线。 */
   --ease-popup: var(--easing-out);
   --ease-dialog-exit: var(--easing-out); /* 按下关闭后立即收拢，末段逐渐放缓 */
   --ease-theme: var(--easing-in-out);
-  --scale-dialog-enter: var(--scale-92); /* 模态弹窗打开时的起始比例 */
-  --scale-dialog-exit: var(--scale-92); /* 模态弹窗关闭时的结束比例 */
-  --dialog-travel-y: var(--size-6); /* 模态弹窗向下展开、向上收回的距离 */
+  --scale-dialog-enter: var(--scale-92); /* 弹窗和选择面板打开时的起始比例 */
+  --scale-dialog-exit: var(--scale-92); /* 弹窗和选择面板关闭时的结束比例 */
+  --dialog-travel-y: var(--size-6); /* 弹窗和选择面板展开或收回的垂直距离 */
 
   /* 开关轨道的外部尺寸和内部滑块尺寸。inset 从边框内侧量到滑块。 */
   --switch-width: var(--size-36);

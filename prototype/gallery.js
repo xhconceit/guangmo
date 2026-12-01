@@ -184,7 +184,7 @@ function renderCalendar(restoreFocus = false) {
     calendar.append(button);
   }
   if (restoreFocus) calendar.querySelector('button[tabindex="0"]')?.focus();
-  positionPicker(datePicker);
+  if (datePicker.open) positionPicker(datePicker);
 }
 function changeMonth(offset) {
   month.setMonth(month.getMonth() + offset);
@@ -198,7 +198,6 @@ renderCalendar();
 
 const pickers = [...document.querySelectorAll('details.picker')];
 function positionPicker(picker) {
-  if (!picker.open) return;
   const panel = picker.querySelector('.picker-panel');
   const trigger = picker.querySelector('summary').getBoundingClientRect();
   const viewport = window.visualViewport;
@@ -207,7 +206,7 @@ function positionPicker(picker) {
   const below = Math.max(0, viewportBottom - trigger.bottom - 14);
   const above = Math.max(0, trigger.top - viewportTop - 14);
   panel.style.removeProperty('--picker-max-height');
-  const opensUp = panel.getBoundingClientRect().height > below && above > below;
+  const opensUp = panel.offsetHeight > below && above > below;
   picker.classList.toggle('opens-up', opensUp);
   panel.style.setProperty('--picker-max-height', `${opensUp ? above : below}px`);
 }
@@ -215,7 +214,7 @@ let pickerPositionFrame;
 function schedulePickerPosition() {
   cancelAnimationFrame(pickerPositionFrame);
   pickerPositionFrame = requestAnimationFrame(() => {
-    for (const picker of pickers) positionPicker(picker);
+    for (const picker of pickers) if (picker.open) positionPicker(picker);
   });
 }
 window.addEventListener('resize', schedulePickerPosition);
@@ -228,6 +227,10 @@ document.addEventListener('click', event => {
   }
 });
 for (const picker of pickers) {
+  picker.querySelector('summary').addEventListener('click', () => {
+    // 在浏览器展开 details 之前确定方向，让入场首帧贴着触发控件。
+    if (!picker.open) positionPicker(picker);
+  });
   picker.addEventListener('toggle', () => {
     if (picker.open) {
       for (const other of pickers) if (other !== picker) other.open = false;

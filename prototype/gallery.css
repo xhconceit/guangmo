@@ -147,8 +147,9 @@
   background: var(--surface);
 }
 .motion-preview :is(.gallery-rail, .gallery-header, .catalog, .group-title),
-.motion-preview .component-group > section:not(:is(#checkbox, #radio, #switch, #select, #dialog)),
-.motion-preview .demo-stage label:has(:disabled) {
+.motion-preview .component-group > section:not(:is(#checkbox, #radio, #switch, #select, #date, #dialog)),
+.motion-preview .demo-stage label:has(:disabled),
+.motion-preview .disabled-date {
   display: none;
 }
 .motion-preview .gallery-layout {
@@ -159,12 +160,12 @@
 .motion-preview .gallery-layout .samples {
   max-width: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(8.25rem, auto);
   gap: var(--space-3);
 }
 .motion-preview .component-group { display: contents; }
-.motion-preview #dialog { grid-column: 1 / -1; }
 @media (width < 36rem) {
-  .motion-preview .gallery-layout .samples { grid-template-columns: minmax(0, 1fr); }
+  .motion-preview .gallery-layout .samples { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
 }
 .motion-preview .component-group > section > h3,
 .motion-preview .demo-stage {

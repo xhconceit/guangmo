@@ -144,35 +144,64 @@ dialog::backdrop { background: var(--dialog-backdrop-bg); }
 }
 
 @keyframes popup-fade { from { opacity: 0; } to { opacity: 1; } }
-#context-menu:not([hidden]), .picker[open] > .picker-panel {
+#context-menu:not([hidden]) {
   animation: popup-fade var(--duration-popup) var(--ease-popup);
 }
-dialog, dialog::backdrop {
+dialog, dialog::backdrop, .picker-panel {
   opacity: 0;
   transition-property: scale, translate, opacity, display, overlay;
   transition-duration: var(--duration-dialog-exit);
   transition-timing-function: var(--ease-dialog-exit);
   transition-behavior: allow-discrete;
 }
+/* 单独过渡距展开位置的距离，面板翻到控件上方时即可反转方向。 */
+@property --picker-offset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 @media (prefers-reduced-motion: no-preference) {
+  /* details 的内容在面板完成退场后才折叠。 */
+  .picker::details-content {
+    transition: content-visibility var(--duration-dialog-exit) allow-discrete;
+  }
+  .picker-panel {
+    --picker-direction: -1;
+    transition-property: scale, opacity, --picker-offset;
+    translate: 0 calc(var(--picker-direction) * var(--picker-offset));
+    transform-origin: center top;
+  }
+  .picker.opens-up > .picker-panel {
+    --picker-direction: 1;
+    transform-origin: center bottom;
+  }
+  .picker:not([open]) > .picker-panel {
+    scale: var(--scale-dialog-exit);
+    --picker-offset: var(--dialog-travel-y);
+  }
   dialog:not([open]), dialog[data-closing] {
     scale: var(--scale-dialog-exit);
     translate: 0 calc(-1 * var(--dialog-travel-y));
   }
   @starting-style {
+    .picker[open] > .picker-panel {
+      scale: var(--scale-dialog-enter);
+      --picker-offset: var(--dialog-travel-y);
+    }
     dialog[open]:not([data-closing]) {
       scale: var(--scale-dialog-enter);
       translate: 0 calc(-1 * var(--dialog-travel-y));
     }
   }
 }
-dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop {
+.picker:not([open]) > .picker-panel { pointer-events: none; }
+dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .picker[open] > .picker-panel {
   opacity: 1;
   transition-duration: var(--duration-dialog-enter);
   transition-timing-function: var(--ease-popup);
 }
 @starting-style {
-  dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop { opacity: 0; }
+  dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .picker[open] > .picker-panel { opacity: 0; }
 }
 /* Gallery feedback keeps its subtle entrance while sharing popup timing. */
 @keyframes content-appear {
@@ -189,11 +218,11 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop {
   transition: opacity var(--duration-popup) var(--ease-popup), translate var(--duration-popup) var(--ease-popup);
 }
 .component-gallery #notice.visible { opacity: 1; translate: 0 0; pointer-events: auto; }
-/* Progressive fade-out for popovers whose visibility uses hidden/details. */
+/* The context menu uses the hidden attribute to toggle visibility. */
 @supports (transition-behavior: allow-discrete) {
-  #context-menu, .picker-panel { transition: opacity var(--duration-popup) var(--ease-popup), display var(--duration-popup) allow-discrete; }
-  #context-menu[hidden], .picker:not([open]) > .picker-panel { opacity: 0; }
-  @starting-style { #context-menu:not([hidden]), .picker[open] > .picker-panel { opacity: 0; } }
+  #context-menu { transition: opacity var(--duration-popup) var(--ease-popup), display var(--duration-popup) allow-discrete; }
+  #context-menu[hidden] { opacity: 0; }
+  @starting-style { #context-menu:not([hidden]) { opacity: 0; } }
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { z-index: 1; }
