@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
+import { SendButton } from "./send-button";
 
 type MessageComposerProps = {
   value: string;
@@ -54,13 +54,6 @@ export function MessageComposer({
         event.currentTarget.form?.requestSubmit()
       }}
     />
-    <Button
-      type="submit"
-      size="sm"
-      shape="pill"
-      disabled={!value.trim()}
-    >
-      发送
-    </Button>
+    <SendButton type="submit" disabled={!value.trim()} />
   </form>)
 }

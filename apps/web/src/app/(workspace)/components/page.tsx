@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
+import { SendButton } from "@/features/conversation/components/send-button";
 
 export const metadata: Metadata = {
   title: "组件库 · 广莫",
@@ -21,10 +22,20 @@ const buttonExamples = [
 ] as const;
 
 const sizeExamples = [
-  { label: "主要胶囊", action: "保存", variant: "primary", shape: "pill", height: "h-10" },
-  { label: "次级胶囊", action: "预览", variant: "secondary", shape: "pill", height: "h-compact" },
-  { label: "发送 · 36px", action: "发送", variant: "primary", shape: "rounded", height: "h-compact" },
-] as const;
+  {
+    label: "主要胶囊",
+    button: <Button shape="pill" className="h-10">保存</Button>,
+  },
+  {
+    label: "次级胶囊",
+    button: (
+      <Button variant="secondary" shape="pill" className="h-compact">
+        预览
+      </Button>
+    ),
+  },
+  { label: "发送 · 36px", button: <SendButton /> },
+];
 
 export default function ComponentsPage() {
   return (
@@ -55,11 +66,9 @@ export default function ComponentsPage() {
             </div>
           ))}
           <div className="flex flex-wrap items-end gap-4">
-            {sizeExamples.map(({ label, action, variant, shape, height }) => (
+            {sizeExamples.map(({ label, button }) => (
               <figure key={label} className="grid justify-items-center gap-2">
-                <Button variant={variant} shape={shape} className={height}>
-                  {action}
-                </Button>
+                {button}
                 <figcaption className="text-xs text-secondary">{label}</figcaption>
               </figure>
             ))}
