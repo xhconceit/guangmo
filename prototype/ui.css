@@ -1,29 +1,23 @@
 /* Shared prototype UI. Page/demo layout is isolated in the lower prototype layer. */
 /* Hidden is a behavioral state, not a component appearance. It must beat flex/grid display rules. */
 [hidden] { display: none !important; }
-body { font: var(--weight-regular) var(--text-body)/var(--leading-standard) var(--font-sans); }
+body { font-family: var(--font-sans); font-weight: var(--weight-regular); line-height: var(--leading-standard); }
 *, *::before, *::after { box-sizing: border-box; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
-h1, .greeting h1, #learning h1 { font: var(--weight-semibold) var(--text-page-title)/var(--leading-title) var(--font-sans); }
-h2, h3, #learning h2, .secondary-panel h2, .lab-head h2, .study-note h3 { font: var(--weight-semibold) var(--text-section-title)/var(--leading-standard) var(--font-sans); }
-#today .welcome h1 { font: var(--weight-medium) var(--text-welcome)/var(--leading-title) var(--font-sans); }
 p, .chat-result, .study-paper p, .study-message, .lab-message, .lab-output, .lab-source-preview,
 .study-note p, .knowledge-card p, .subtitle, .secondary-panel p, .study-empty, .study-guide,
 .lab-overview p, dialog p { font: var(--weight-regular) var(--text-body)/var(--leading-reading) var(--font-sans); }
-.study-paper h2 { font: var(--weight-semibold) var(--text-page-title)/var(--leading-title) var(--font-sans); }
-button, summary, label, .history-items button, .history-new-chat, .study-button,
-.study-tabs button, .lab-switch button, .lab-source button, .lab-prompts button,
-.lab-tile, .lab-artifact, .lab-answer, .study-passage button, .picker-options button,
-.detail-picker .picker-options button, .calendar button,
-#study-welcome .study-tools button, .study-message button, .knowledge-actions button,
-.study-composer .primary, .study-selection .study-button {
-  font: var(--weight-medium) var(--text-control)/var(--leading-standard) var(--font-sans);
+button, label, summary, select, input, textarea {
+  font-family: var(--font-sans);
+  line-height: var(--leading-standard);
 }
+select, summary { font-size: var(--text-label); font-weight: var(--weight-medium); }
+input, textarea { font-weight: var(--weight-regular); }
 small, .hint, .eyebrow, .footer, .message-author, .study-meta, .study-tag,
 .study-status, .lab-small, .lab-source small, .lab-artifact small, .history-label,
 .table-caption, .calendar > span, #attachment-label, #lab-notice, #knowledge-summary,
 #knowledge-status, #study-save-status, #study-reference-status, .study-heading p,
 #today .welcome p, .study-message .message-author, .study-guide::before {
-  font: var(--weight-regular) var(--text-caption)/var(--leading-standard) var(--font-sans);
+  font: var(--weight-regular) var(--text-detail)/var(--leading-standard) var(--font-sans);
 }
 button { min-height: var(--control-compact); border-radius: var(--radius-button); }
 button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar nav a::before {
@@ -34,7 +28,6 @@ button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar n
 input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select, .field,
 .new-composer textarea, #today .new-composer textarea, .study-composer textarea,
 .lab-compose textarea, .knowledge-controls select, .knowledge-card select, .detail-picker > summary {
-  font: var(--weight-regular) var(--text-input)/var(--leading-standard) var(--font-sans);
   background: var(--input); color: var(--text);
   border-radius: var(--radius-round);
 }
@@ -88,7 +81,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
 }
 .history-label { padding-inline: var(--space-3); }
 .lab-source, .lab-artifact { min-height: var(--list-multiline); padding-inline: var(--space-3); }
-#today .prompt-options button { border: 0; background: transparent; padding: var(--space-2) var(--space-3); font-size: var(--text-control); }
+#today .prompt-options button { border: 0; background: transparent; padding: var(--space-2) var(--space-3); }
 #today .prompt-options button:hover { background: var(--hover); }
 #today .prompt-options { gap: var(--space-2); margin-top: var(--space-4); }
 .study-button[aria-pressed=true] { background: var(--selected); color: var(--text); }
@@ -398,7 +391,7 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 }
 .component-gallery .volume-value {
   min-width: 4ch;
-  font-size: var(--text-caption);
+  font-size: var(--text-detail);
   font-variant-numeric: var(--numeric-tabular);
   color: var(--secondary);
 }
@@ -633,22 +626,3 @@ input[type=radio]:checked::before {
   border-radius: var(--radius-md);
 }
 .component-gallery dialog { padding: var(--space-5); }
-/* Gallery typography uses the same roles at every density and state. */
-.component-gallery :is(.sample-table, output, .calendar-nav strong) {
-  font-size: var(--text-control);
-  line-height: var(--leading-standard);
-}
-.component-gallery .samples > section > h2 {
-  font: var(--weight-medium) var(--text-body)/var(--leading-standard) var(--font-sans);
-}
-.component-gallery .field,
-.component-gallery textarea,
-.component-gallery select,
-.component-gallery .detail-picker > summary,
-.component-gallery .detail-picker .picker-options button {
-  font: var(--weight-regular) var(--text-control)/var(--leading-standard) var(--font-sans);
-}
-.component-gallery [role=tabpanel],
-.component-gallery #notice {
-  font: var(--weight-regular) var(--text-control)/var(--leading-standard) var(--font-sans);
-}

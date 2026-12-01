@@ -7,6 +7,7 @@
   <meta name="description" content="查看广莫的基础 token 和语义 token，结合对话原型了解颜色、排版、布局与动效。">
   <link rel="icon" href="../design/guangmo-logo-river.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../apps/web/src/app/tokens.css" id="shared-tokens">
+  <link rel="stylesheet" href="../apps/web/src/app/typography.css">
   <link rel="stylesheet" href="design-intro.css">
   <script src="../prototype/theme.js" defer></script>
   <script src="design-intro.js" defer></script>
@@ -68,7 +69,7 @@
       <div class="chapter-heading">
         <div>
           <h2 id="tokens-title">设计变量</h2>
-          <p>基础 token 定义可选的值，语义 token 表达界面用途。正文和输入文字共用一档字号，输入区底色则随主题选取不同灰阶。</p>
+          <p>基础 token 定义可选的值，语义 token 表达界面用途。正文和输入文字共用 Body 角色，输入区底色则随主题选取不同灰阶。</p>
         </div>
         <a class="quiet-link" href="../apps/web/src/app/tokens.css">查看全部定义</a>
       </div>
@@ -77,8 +78,8 @@
           <tr><th scope="col">用途</th><th scope="col">基础 token</th><th scope="col">语义 token</th><th scope="col">当前值</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">排版 · 正文</th><td data-token-source>—</td><td><code>--text-body</code></td><td data-token-value>—</td></tr>
-          <tr><th scope="row">排版 · 输入文字</th><td data-token-source>—</td><td><code>--text-input</code></td><td data-token-value>—</td></tr>
+          <tr><th scope="row">排版 · 正文与输入文字</th><td data-token-source>—</td><td><code>--text-body</code></td><td data-token-value>—</td></tr>
+          <tr><th scope="row">排版 · 控件标签</th><td data-token-source>—</td><td><code>--text-label</code></td><td data-token-value>—</td></tr>
           <tr><th scope="row">颜色 · 输入区底色</th><td data-token-source>—</td><td><code>--input</code></td><td data-token-value>—</td></tr>
           <tr><th scope="row">布局 · 面板间距</th><td data-token-source>—</td><td><code>--panel-gap</code></td><td data-token-value>—</td></tr>
           <tr><th scope="row">动效 · 主题扩散时长</th><td data-token-source>—</td><td><code>--duration-theme</code></td><td data-token-value>—</td></tr>
@@ -100,55 +101,80 @@
       <div class="chapter-heading">
         <div>
           <h2 id="typography-title">文字排版</h2>
-          <p>标题、正文和控件按用途取字号与字重，长文使用更宽松的行距。色值用等宽字体显示，日期和读数使用等宽数字。</p>
+          <p>标题按页面层级排列，正文与输入文字共用 Body，控件标签使用 Label，时间和署名使用 Detail。</p>
         </div>
+        <a class="quiet-link" href="../design/design-system.md#字体与排版">查看排版规范</a>
       </div>
-      <figure class="type-samples" aria-labelledby="typography-title">
-        <div class="type-row">
-          <span class="type-welcome">今天，想从哪里开始？</span>
-          <p class="type-note">Heading · 新对话欢迎语 <span><span data-length="--text-welcome"></span> · 中等 <span data-length="--weight-medium"></span></span></p>
+      <div class="type-samples">
+        <h3 id="heading-samples">页面标题层级</h3>
+        <dl aria-labelledby="heading-samples">
+          <div style="--sample-size:var(--text-heading-xxl)">
+            <dt>今天，想从哪里开始？</dt>
+            <dd>h1 · Heading / XXL · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-heading-xl)">
+            <dt>本周想推进的事</dt>
+            <dd>h2 · Heading / XL · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-heading-l)">
+            <dt>把读书笔记整理成文章</dt>
+            <dd>h3 · Heading / L · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-heading-m)">
+            <dt>第一稿的结构</dt>
+            <dd>h4 · Heading / M · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-heading-s)">
+            <dt>开头的两个例子</dt>
+            <dd>h5 · Heading / S · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-heading-xs)">
+            <dt>可以引用的原文</dt>
+            <dd>h6 · Heading / XS · <span data-length="--sample-size"></span></dd>
+          </div>
+        </dl>
+        <h3 id="body-samples">正文、控件与说明</h3>
+        <dl aria-labelledby="body-samples">
+          <div style="--sample-size:var(--text-body)">
+            <dt class="type-body">我想先整理这周读到的三个观点。</dt>
+            <dd>Body · 正文与输入 · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-label)">
+            <dt class="type-label">保存草稿</dt>
+            <dd>Label · 按钮与标签 · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-detail)">
+            <dt class="detail">编辑于今天下午</dt>
+            <dd>Detail · 署名、时间与辅助说明 · <span data-length="--sample-size"></span></dd>
+          </div>
+        </dl>
+        <h3 id="display-samples">可选展示标题</h3>
+        <dl aria-labelledby="display-samples">
+          <div style="--sample-size:var(--text-heading-xxxxl)">
+            <dt>广莫手记</dt>
+            <dd>Heading / XXXXL · <span data-length="--sample-size"></span></dd>
+          </div>
+          <div style="--sample-size:var(--text-heading-xxxl)">
+            <dt>十二月的阅读笔记</dt>
+            <dd>Heading / XXXL · <span data-length="--sample-size"></span></dd>
+          </div>
+        </dl>
+      </div>
+      <section class="reading-sample" aria-labelledby="reading-sample-title">
+        <h3 id="reading-sample-title">对话回复的行距与段间距</h3>
+        <p class="detail">广莫</p>
+        <h4>把阅读挪到周六</h4>
+        <p class="type-body">周六读原定的那一章，周三晚上留空。</p>
+        <div class="type-gap" style="--sample:var(--space-5)">
+          <span>两条建议间距 <span data-length="--sample"></span></span>
         </div>
-        <div class="type-row">
-          <span class="type-page-title">项目</span>
-          <p class="type-note">Heading · 页面标题 <span><span data-length="--text-page-title"></span> · 半粗体 <span data-length="--weight-semibold"></span></span></p>
+        <h4>周日留给复习</h4>
+        <div class="type-gap" style="--sample:var(--space-2)">
+          <span>小标题与正文 <span data-length="--sample"></span></span>
         </div>
-        <div class="type-reply">
-          <div class="type-row">
-            <span class="type-author">广莫</span>
-            <p class="type-note">Detail · 作者署名 <span><span data-length="--text-caption"></span> · 常规 <span data-length="--weight-regular"></span></span></p>
-          </div>
-          <p class="type-heading">把阅读挪到周六</p>
-          <p class="type-body">周六读原定的那一章，周三晚上留空。</p>
-          <div class="type-gap" style="--sample:var(--space-5)">
-            <span>两条建议间距 <span data-length="--space-5"></span></span>
-          </div>
-          <div class="type-row">
-            <span class="type-heading">周日留给复习</span>
-            <p class="type-note">Title · 回复小标题 <span><span data-length="--text-section-title"></span> · 半粗体 <span data-length="--weight-semibold"></span></span></p>
-          </div>
-          <div class="type-gap" style="--sample:var(--space-2)">
-            <span>小标题与正文 <span data-length="--space-2"></span></span>
-          </div>
-          <div class="type-row">
-            <span class="type-body">花十分钟回顾这一章，记下一个还没弄懂的问题。</span>
-            <p class="type-note">Body · 回答正文 <span><span data-length="--text-body"></span> · 常规 <span data-length="--weight-regular"></span> · <span data-length="--leading-reading"></span> 倍行高</span></p>
-          </div>
-        </div>
-        <div class="type-controls">
-          <div class="type-row">
-            <span class="type-input">例如：帮我安排本周的学习…</span>
-            <p class="type-note">Component · 输入框文字 <span><span data-length="--text-input"></span> · 常规 <span data-length="--weight-regular"></span></span></p>
-          </div>
-          <div class="type-row">
-            <span class="type-button">上下文</span>
-            <p class="type-note">Component · 按钮文字 <span><span data-length="--text-control"></span> · 中等 <span data-length="--weight-medium"></span></span></p>
-          </div>
-          <div class="type-row">
-            <code class="type-code">var(--text-body)</code>
-            <p class="type-note">Code · 变量名和色值 <span>等宽字体</span></p>
-          </div>
-        </div>
-      </figure>
+        <p class="type-body">花十分钟回顾这一章，记下一个还没弄懂的问题。</p>
+        <p class="detail reading-note">正文使用 <span data-length="--leading-reading"></span> 倍行高。变量名和色值使用等宽字体，如 <code>var(--text-body)</code>。</p>
+      </section>
     </section>
 
     <section id="palette" class="chapter palette" aria-labelledby="palette-title">
@@ -163,7 +189,7 @@
           <span class="measure-label palette-note canvas-note">对话画布 <span data-color="--surface"></span></span>
           <p class="palette-bubble">周三晚上没空了，想把这周的阅读挪到周末。怎么安排？</p>
           <div class="palette-reply">
-            <span class="type-author">广莫</span>
+            <span class="detail">广莫</span>
             <p class="type-heading">把阅读挪到周六</p>
             <div class="palette-text-row">
               <p class="type-body">周六读原定的那一章，周三晚上留空。</p>

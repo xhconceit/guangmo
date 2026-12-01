@@ -8,7 +8,7 @@
 
 广莫的共享变量按「基础 token → 语义 token」组织。基础 token 保存可复用的取值或档位，如灰阶、字号、间距、圆角和时长。语义 token 按用途命名，引用或组合基础值。正式 Web、交互原型与设计系统展示页共用一份定义。[共用设计变量](../apps/web/src/app/tokens.css) · [查看变量示例](../docs/广莫设计系统.html#tokens)
 
-组件优先使用已有的语义 token。例如正文和输入文字目前都取 16px，`--text-body` 和 `--text-input` 各自引用 `--font-size-200`。单独调整输入字号时改 `--text-input` 的映射。调整整个字号档位时改基础值，并检查两个用途。
+组件优先使用已有的语义 token。例如正文和输入文字都使用 `--text-body`。调整某个角色的字号时更新它的映射，调整基础字号时检查引用该档位的所有角色。
 
 布局使用 `--panel-gap`、`--conversation-width` 等用途变量。普通局部间距没有对应角色时，可直接从 `--space-1` 至 `--space-8` 选取。控件专有尺寸按所属控件命名，如 `--switch-width`。色板展示基础尺度时直接读取各档变量。
 
@@ -32,15 +32,23 @@
 
 ### 字体与排版
 
-界面使用系统无衬线字体，先按文字在页面中的用途选择角色，再配合行高和字重。广莫借用 Spectrum 的角色名称，字号使用本项目的尺度。[Spectrum 排版系统](https://spectrum.adobe.com/foundations/typography/typography-system)
+界面使用系统无衬线字体。标题按内容层级选用 `h1` 至 `h6`，包括新对话欢迎语在内的页面主标题使用 `h1`。标题统一取半粗体（`--weight-semibold`）和标题行高（`--leading-title`）。[查看排版示例](../docs/广莫设计系统.html#typography)
 
-| 角色 | 广莫中的用途 | 字号变量 |
-| --- | --- | --- |
-| Heading | 新对话欢迎语、页面标题 | `--text-welcome`、`--text-page-title` |
-| Title | 区块标题 | `--text-section-title` |
-| Body | 对话回复和阅读正文 | `--text-body` |
-| Detail | 作者署名、辅助说明 | `--text-caption` |
-| Component | 输入文字、按钮及其他控件标签 | `--text-input`、`--text-control` |
+| 角色 | 用途 | 字号 | 语义 token |
+| --- | --- | --- | --- |
+| Heading / XXL | h1 | 28px | `--text-heading-xxl` |
+| Heading / XL | h2 | 22px | `--text-heading-xl` |
+| Heading / L | h3 | 20px | `--text-heading-l` |
+| Heading / M | h4 | 18px | `--text-heading-m` |
+| Heading / S | h5 | 16px | `--text-heading-s` |
+| Heading / XS | h6 | 14px | `--text-heading-xs` |
+| Body | 对话回复、阅读正文、输入文字 | 16px | `--text-body` |
+| Label | 按钮、表单标签及其他控件标签 | 14px | `--text-label` |
+| Detail | 作者署名、时间、图注及辅助说明 | 12px | `--text-detail` |
+| Heading / XXXL | 可选展示标题 | 32px | `--text-heading-xxxl` |
+| Heading / XXXXL | 可选展示标题 | 36px | `--text-heading-xxxxl` |
+
+正文和辅助说明使用常规字重，长文使用 `--leading-reading` 行高。控件标签使用中等字重。展示标题可按版面选用扩展字号，同时保留对应的 HTML 标题层级。[HTML 元素与排版角色的映射](../apps/web/src/app/typography.css)
 
 Code 用于代码和色值等需要逐字符辨认的内容，字体取 `--font-code`。日历日期、进度百分比等需要数字对齐的内容保留所在角色的字号和字体，用 `font-variant-numeric: var(--numeric-tabular)` 保持数字等宽。
 

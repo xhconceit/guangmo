@@ -1,0 +1,31 @@
+h1 { font-size: var(--text-heading-xxl); }
+h2 { font-size: var(--text-heading-xl); }
+h3 { font-size: var(--text-heading-l); }
+h4 { font-size: var(--text-heading-m); }
+h5 { font-size: var(--text-heading-s); }
+h6 { font-size: var(--text-heading-xs); }
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-title);
+}
+
+body,
+textarea,
+input:where(
+  :not([type]), [type="text"], [type="search"], [type="email"],
+  [type="password"], [type="tel"], [type="url"], [type="number"]
+) {
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+}
+
+button, label {
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+}
+
+figcaption, .detail {
+  font-size: var(--text-detail);
+  font-weight: var(--weight-regular);
+}

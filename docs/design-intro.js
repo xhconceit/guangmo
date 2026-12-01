@@ -177,9 +177,8 @@ const radiusUses = {
 
 const lengthLabels = document.querySelectorAll("[data-length]");
 function updateDimensions() {
-  const tokenStyles = getComputedStyle(root);
   for (const label of lengthLabels) {
-    label.textContent = tokenStyles.getPropertyValue(label.dataset.length).trim();
+    label.textContent = getComputedStyle(label).getPropertyValue(label.dataset.length).trim();
   }
 }
 window.addEventListener("resize", updateDimensions);

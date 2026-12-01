@@ -11,7 +11,6 @@
 .gallery-header > span { color: var(--muted); }
 .component-gallery .gallery-header h1 {
   margin: 0;
-  font: var(--weight-medium) var(--text-control)/var(--leading-standard) var(--font-sans);
 }
 .component-gallery .gallery-layout {
   display: grid;
@@ -34,14 +33,14 @@
   margin: 0;
   padding: var(--space-1) var(--space-3);
   color: var(--muted);
-  font: var(--weight-medium) var(--text-caption)/var(--leading-standard) var(--font-sans);
+  font: var(--weight-medium) var(--text-detail)/var(--leading-standard) var(--font-sans);
 }
 .catalog a {
   display: block;
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--secondary);
-  font-size: var(--text-control);
+  font-size: var(--text-label);
   line-height: var(--leading-standard);
   text-decoration: none;
 }
@@ -62,7 +61,6 @@
   align-items: center;
   gap: var(--space-3);
   margin: 0 0 var(--space-1);
-  font: var(--weight-semibold) var(--text-page-title)/var(--leading-title) var(--font-sans);
 }
 .group-title i { color: var(--secondary); }
 .component-group > section {
@@ -76,7 +74,6 @@
   margin: 0;
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--line);
-  font: var(--weight-semibold) var(--text-body)/var(--leading-standard) var(--font-sans);
 }
 #button, #icon-button, #textarea, #table, #progress { grid-column: 1 / -1; }
 .demo-stage {
@@ -86,7 +83,7 @@
   gap: var(--space-3) var(--space-4);
   padding: var(--space-5);
 }
-.button-specimens { width: 100%; border-collapse: collapse; font-size: var(--text-control); }
+.button-specimens { width: 100%; border-collapse: collapse; font-size: var(--text-label); }
 .button-specimens :is(th, td) { padding: var(--space-3) var(--space-2); text-align: center; }
 .button-specimens th { font-weight: var(--weight-medium); }
 .button-specimens th:first-child { text-align: left; padding-left: var(--space-5); }
@@ -94,8 +91,8 @@
 .button-specimens tr { border-bottom: 1px solid var(--line); }
 .button-specimens button i, #notification button i { margin-inline-end: var(--space-1); }
 .button-sizes { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-5); }
-.button-sizes > span { margin-right: var(--space-3); font-size: var(--text-control); }
-.button-sizes > small, .sample-action > span, #item-count { color: var(--secondary); font-size: var(--text-caption); }
+.button-sizes > span { margin-right: var(--space-3); font-size: var(--text-label); }
+.button-sizes > small, .sample-action > span, #item-count { color: var(--secondary); font-size: var(--text-detail); }
 .button-sizes > small + button { margin-left: var(--space-4); }
 .component-gallery .button-sizes .pill { border-radius: var(--radius-round); }
 .component-gallery .samples .large-button { min-height: 40px; }
@@ -125,7 +122,7 @@
 }
 #textarea .composer-sample { min-height: 52px; max-height: 160px; resize: none; }
 #tabs [role=tabpanel], #table table { flex-basis: 100%; }
-#search-results { margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); font-size: var(--text-control); }
+#search-results { margin: var(--space-2) 0 0; padding-inline-start: var(--space-5); }
 #empty-results { color: var(--secondary); }
 .sample-table.compact :is(th, td) { height: auto; }
 .progress-example {
@@ -136,7 +133,7 @@
   gap: var(--space-3);
   width: 100%;
   min-height: var(--control-compact);
-  font-size: var(--text-control);
+  font-size: var(--text-label);
   font-variant-numeric: var(--numeric-tabular);
 }
 .progress-example progress { width: 100%; }

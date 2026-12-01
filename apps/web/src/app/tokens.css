@@ -10,8 +10,11 @@
   --font-size-100: 14px;
   --font-size-200: 16px;
   --font-size-300: 18px;
+  --font-size-400: 20px;
+  --font-size-500: 22px;
   --font-size-700: 28px;
   --font-size-800: 32px;
+  --font-size-900: 36px;
   --line-height-140: 1.4;
   --line-height-150: 1.5;
   --line-height-175: 1.75;
@@ -129,13 +132,19 @@
   --font-sans: var(--font-family-system);
   --font-code: var(--font-family-mono); /* 代码与色值 */
   --numeric-tabular: var(--font-variant-tabular); /* 让日期和读数中的数字等宽 */
-  --text-welcome: var(--font-size-800); /* 新对话欢迎语 */
-  --text-page-title: var(--font-size-700); /* 页面标题 */
-  --text-section-title: var(--font-size-300); /* 区块标题 */
-  --text-body: var(--font-size-200); /* 正文 */
-  --text-input: var(--font-size-200); /* 输入框中的文字 */
-  --text-control: var(--font-size-100); /* 按钮和控件标签 */
-  --text-caption: var(--font-size-75); /* 署名和辅助说明 */
+
+  /* XXXXL 和 XXXL 供展示标题使用，XXL 至 XS 对应六级标题。 */
+  --text-heading-xxxxl: var(--font-size-900);
+  --text-heading-xxxl: var(--font-size-800);
+  --text-heading-xxl: var(--font-size-700);
+  --text-heading-xl: var(--font-size-500);
+  --text-heading-l: var(--font-size-400);
+  --text-heading-m: var(--font-size-300);
+  --text-heading-s: var(--font-size-200);
+  --text-heading-xs: var(--font-size-100);
+  --text-body: var(--font-size-200); /* 正文和输入文字 */
+  --text-label: var(--font-size-100); /* 按钮和控件标签 */
+  --text-detail: var(--font-size-75); /* 署名、时间和辅助说明 */
 
   --leading-title: var(--line-height-140);
   --leading-standard: var(--line-height-150);

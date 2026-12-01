@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./typography.css" layer(base);
 
 @theme inline {
   --color-surface: var(--surface);
@@ -18,8 +19,6 @@
   --color-disabled: var(--disabled-foreground);
   --color-disabled-bg: var(--disabled-bg);
   --color-disabled-input: var(--disabled-input-bg);
-  --text-field: var(--text-input);
-  --text-field--line-height: var(--leading-standard);
   --color-focus: var(--focus);
 
   --color-strong: var(--strong);
@@ -50,18 +49,6 @@
 
   --container-conversation: var(--conversation-width);
   --container-content: var(--content-width);
-
-  --text-page-heading: var(--text-page-title);
-  --text-page-heading--line-height: var(--leading-title);
-  --text-page-heading--font-weight: var(--weight-semibold);
-
-  --text-button: var(--text-control);
-  --text-button--line-height: var(--leading-standard);
-  --text-button--font-weight: var(--weight-medium);
-
-  --text-gallery-category: var(--text-body);
-  --text-gallery-category--line-height: var(--leading-standard);
-  --text-gallery-category--font-weight: var(--weight-medium);
 }
 
 @utility control-focus {
@@ -99,11 +86,7 @@
     background: var(--outer);
     color: var(--text);
     font-family: var(--font-sans);
-  }
-
-  h1 {
-    font-size: 32px;
-    margin-bottom: 8px;
+    line-height: var(--leading-standard);
   }
 }
 /* @media (prefers-reduced-motion: no-preference) { */

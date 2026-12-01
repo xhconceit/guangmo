@@ -38,7 +38,7 @@ export function Button({
         "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
         "m-0 border border-transparent",
         shape === "pill" ? "rounded-full" : "rounded-control",
-        "text-button px-control-inset min-h-compact",
+        "px-control-inset min-h-compact",
         "control-transition",
         "enabled:cursor-pointer",
         "disabled:cursor-not-allowed disabled:border-[color:var(--disabled-border)] disabled:text-disabled",

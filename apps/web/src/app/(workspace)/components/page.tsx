@@ -40,7 +40,7 @@ const sizeExamples = [
 export default function ComponentsPage() {
   return (
     <div lang="zh-CN" className="mx-auto max-w-content">
-      <h1 className="m-0 text-page-heading">
+      <h1>
         组件库
       </h1>
 
@@ -48,7 +48,7 @@ export default function ComponentsPage() {
         aria-labelledby="buttons-heading"
         className="grid gap-example-gap border-t border-line py-group-inset md:grid-cols-4"
       >
-        <h2 id="buttons-heading" className="text-gallery-category">
+        <h2 id="buttons-heading">
           按钮
         </h2>
 
@@ -69,7 +69,7 @@ export default function ComponentsPage() {
             {sizeExamples.map(({ label, button }) => (
               <figure key={label} className="grid justify-items-center gap-2">
                 {button}
-                <figcaption className="text-xs text-secondary">{label}</figcaption>
+                <figcaption className="text-secondary">{label}</figcaption>
               </figure>
             ))}
           </div>

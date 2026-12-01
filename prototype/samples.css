@@ -10,7 +10,7 @@ header a:hover { color: var(--text); }
 #theme { background: transparent; border-color: transparent; }
 #theme:hover { background: var(--hover); }
 main { padding: var(--space-3) var(--space-5) var(--space-5); }
-h1 { margin: 0 0 var(--space-4); font-size: var(--text-page-title); font-weight: var(--weight-semibold); }
+h1 { margin: 0 0 var(--space-4); }
 .samples { display: grid; gap: 0; }
 .samples > section {
   display: grid;
@@ -29,11 +29,11 @@ h1 { margin: 0 0 var(--space-4); font-size: var(--text-page-title); font-weight:
 .samples .size-example { gap: var(--space-2); }
 .samples .composer-sizes { gap: var(--space-4); }
 .gallery-intro { max-width: var(--content-width); margin: 0 auto var(--space-4); color: var(--secondary); }
-h2 { font-size: var(--text-section-title); font-weight: var(--weight-semibold); margin: 0 0 var(--space-1); }
+h2 { margin: 0 0 var(--space-1); }
 .preview { max-width: 380px; }
 .row:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
 button, input, textarea, select { font: inherit; color: inherit; }
-button { padding: var(--space-1) var(--space-2); border: 1px solid transparent; border-radius: 12px; background: var(--hover); cursor: pointer; font-size: var(--text-control); line-height: var(--leading-standard); }
+button { padding: var(--space-1) var(--space-2); border: 1px solid transparent; border-radius: 12px; background: var(--hover); cursor: pointer; font-size: var(--text-label); line-height: var(--leading-standard); }
 button:hover { background: var(--selected); }
 .primary { background: var(--strong); color: var(--on-strong); }
 .primary:hover { background: var(--strong); opacity: .85; }
@@ -42,7 +42,7 @@ button:hover { background: var(--selected); }
   border-color: transparent;
   border-radius: 11px;
   background: var(--hover);
-  font-size: var(--text-control);
+  font-size: var(--text-label);
   line-height: var(--leading-standard);
   corner-shape: round;
 }
@@ -55,7 +55,7 @@ button:disabled { background: var(--selected); color: var(--muted); cursor: defa
 .icon[aria-pressed=true] { background: var(--selected); }
 .field-label { width: 100%; }
 .field:disabled { background: var(--panel); color: var(--muted); }
-.hint { display: block; margin: 0; font-size: var(--text-caption); color: var(--secondary); }
+.hint { display: block; margin: 0; font-size: var(--text-detail); color: var(--secondary); }
 .tab-switch {
   position: relative;
   display: inline-flex;
@@ -86,8 +86,8 @@ button:disabled { background: var(--selected); color: var(--muted); cursor: defa
   padding: var(--space-1) var(--space-3);
 }
 progress { width: min(220px, 70%); }
-label { display: grid; gap: var(--space-1); font-size: var(--text-control); }
-.field { width: 100%; padding: var(--space-1) var(--space-3); border: 1px solid transparent; border-radius: 12px; background: var(--input); font-size: var(--text-control); line-height: var(--leading-standard); }
+label { display: grid; gap: var(--space-1); font-size: var(--text-label); }
+.field { width: 100%; padding: var(--space-1) var(--space-3); border: 1px solid transparent; border-radius: 12px; background: var(--input); }
 input.field { border-radius: 999px; }
 textarea.field { display: block; border-radius: 20px; }
 .field:where(:not(:disabled):hover) { border-color: var(--input-line); }
@@ -103,16 +103,16 @@ input.field:focus, textarea.field:focus {
 ::placeholder { color: var(--muted); opacity: 1; }
 textarea { resize: vertical; }
 input, progress { accent-color: var(--strong); }
-[role=tabpanel], output { color: var(--secondary); font-size: var(--text-control); }
+[role=tabpanel], output { color: var(--secondary); }
 [role=tabpanel]:not([hidden]) { margin-top: var(--space-1); }
 summary { cursor: pointer; }
 details ul { list-style: none; padding: 0; margin: var(--space-2) 0 0; }
 details li + li { margin-top: var(--space-1); }
-#notice { position: fixed; z-index: 5; right: 24px; bottom: 24px; margin: 0; font-size: var(--text-control); }
+#notice { position: fixed; z-index: 5; right: 24px; bottom: 24px; margin: 0; }
 #notice:not(:empty) { padding: var(--space-1) var(--space-3); border-radius: 14px; background: var(--strong); color: var(--on-strong); box-shadow: var(--popup-shadow); }
 #notice { max-width: calc(100vw - 48px); overflow-wrap: anywhere; }
 dialog { padding: var(--space-4); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--text); max-width: min(420px, calc(100% - 32px)); box-shadow: var(--popup-shadow); }
-dialog p { margin: var(--space-2) 0 var(--space-3); color: var(--secondary); font-size: var(--text-control); }
+dialog p { margin: var(--space-2) 0 var(--space-3); color: var(--secondary); }
 button, .field {
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
 }
@@ -146,9 +146,9 @@ details.picker { position: relative; max-width: 380px; }
 details.picker[open] { z-index: 4; }
 .samples .select-preview { width: var(--gallery-select-width); max-width: 100%; }
 .date-picker { width: 280px; max-width: 100%; }
-.detail-picker > summary { padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3); font-size: var(--text-control); line-height: var(--leading-standard); }
+.detail-picker > summary { padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3); font-size: var(--text-label); line-height: var(--leading-standard); }
 .detail-picker > .picker-panel { padding: var(--space-1); border-radius: 16px; }
-.detail-picker .picker-options button { padding: var(--space-1) var(--space-2); font-size: var(--text-control); line-height: var(--leading-standard); }
+.detail-picker .picker-options button { padding: var(--space-1) var(--space-2); font-size: var(--text-label); line-height: var(--leading-standard); }
 .picker summary { position: relative; list-style: none; border-radius: 999px; -webkit-user-select: none; user-select: none; }
 .picker > summary.field { padding-right: var(--space-6); }
 .picker summary::-webkit-details-marker { display: none; }
@@ -172,19 +172,19 @@ details.picker[open] { z-index: 4; }
 .picker.opens-up > .picker-panel { inset: auto 0 calc(100% + 6px); }
 .date-picker > .picker-panel { width: min(100%, 280px); padding: var(--space-2); }
 .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); text-align: center; }
-.calendar button { position: relative; justify-self: center; width: 32px; max-width: 100%; height: 32px; padding: 0; border-color: transparent; border-radius: 50%; background: transparent; font-size: var(--text-control); line-height: 30px; font-variant-numeric: var(--numeric-tabular); }
-.calendar > span { color: var(--muted); font-size: var(--text-caption); line-height: 22px; }
+.calendar button { position: relative; justify-self: center; width: 32px; max-width: 100%; height: 32px; padding: 0; border-color: transparent; border-radius: 50%; background: transparent; font-size: var(--text-label); line-height: 30px; font-variant-numeric: var(--numeric-tabular); }
+.calendar > span { color: var(--muted); font-size: var(--text-detail); line-height: 22px; }
 .calendar [aria-current=date] { font-weight: 600; }
 .calendar [aria-current=date]::after { content: ''; position: absolute; bottom: 2px; left: calc(50% - 1.5px); width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .calendar-nav { justify-content: space-between; margin-bottom: var(--space-1); }
-.calendar-nav strong { font-size: var(--text-control); font-weight: 600; }
+.calendar-nav strong { font-size: var(--text-label); font-weight: 600; }
 .calendar-nav button { width: 32px; height: 32px; padding: 0; border-color: transparent; border-radius: 50%; background: transparent; color: var(--secondary); }
 .calendar-nav button:hover { background: var(--hover); color: var(--text); }
 .picker-options { display: grid; gap: var(--space-1); }
-.picker-options button { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-3); border-color: transparent; border-radius: 999px; background: transparent; text-align: left; font-size: var(--text-control); line-height: var(--leading-standard); }
+.picker-options button { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-3); border-color: transparent; border-radius: 999px; background: transparent; text-align: left; font-size: var(--text-label); line-height: var(--leading-standard); }
 .picker-options button:hover { background: var(--hover); }
 .picker-options [aria-pressed=true] { background: var(--panel); }
-.sample-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: var(--text-control); }
+.sample-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: var(--text-body); }
 .sample-table th, .sample-table td {
   padding: var(--space-2) var(--space-3);
   height: var(--control-compact);
@@ -194,16 +194,15 @@ details.picker[open] { z-index: 4; }
 .sample-table tbody tr:last-child td { border-bottom: 0; }
 .sample-table th { background: var(--panel); color: var(--secondary); font-weight: 600; }
 .sample-table tbody tr:hover { background: var(--panel); }
-.sample-table.compact { font-size: var(--text-control); }
 .sample-table.compact :is(th, td) { padding: var(--space-1) var(--space-3); }
-.table-caption { display: block; margin-top: var(--space-1); color: var(--secondary); font-size: var(--text-caption); }
+.table-caption { display: block; margin-top: var(--space-1); color: var(--secondary); font-size: var(--text-detail); }
 .table-caption + .sample-table { margin-top: var(--space-3); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none ; transition: none ; }
 }
 .size-row { margin-top: var(--space-2); }
 .size-example { display: grid; justify-items: start; gap: var(--space-1); }
-.size-example small { color: var(--secondary); font-size: var(--text-caption); }
+.size-example small { color: var(--secondary); font-size: var(--text-detail); }
 .size-example button { min-height: var(--sample-size); padding-block: 0; }
 .size-example .icon { width: var(--sample-size); height: var(--sample-size); }
 .size-example .composer-sample { min-height: var(--sample-size); }
