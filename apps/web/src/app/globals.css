@@ -37,8 +37,6 @@
   --spacing-group-inset: var(--space-5);
 
   --radius-control: var(--radius-button);
-  --radius-workspace: var(--radius-panel);
-  --radius-navigation: var(--radius-nav);
   --radius-field: var(--radius-lg);
 
   --breakpoint-sm: 40rem; /* 640px */

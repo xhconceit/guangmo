@@ -42,7 +42,7 @@ textarea, textarea.field, .lab-dialog textarea, #study-note-dialog textarea {
 }
 .new-composer, #today .new-composer, .study-composer form, .lab-compose, .composer-sample {
   background: var(--input); border: var(--border-width) solid var(--input-line);
-  border-radius: var(--radius-composer); box-shadow: var(--frame-shadow); padding: var(--space-4);
+  border-radius: var(--corner-radius-500); box-shadow: var(--frame-shadow); padding: var(--space-4);
 }
 .lab-compose { margin: var(--space-3); }
 .new-composer:focus-within, #today .new-composer:focus-within, .study-composer form:focus-within, .lab-compose:focus-within {
@@ -76,7 +76,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
 .app { gap: var(--panel-gap); }
 .chat-home, #today .chat-home:not(.has-messages) { max-width: var(--conversation-width); }
 .page:not(#today):not(#learning) { max-width: var(--content-width); }
-.sidebar-compact .workspace-sidebar nav a::before { border-radius: var(--radius-nav); }
+.sidebar-compact .workspace-sidebar nav a::before { border-radius: var(--corner-radius-300); }
 #theme-toggle { width: 44px; height: 44px; flex-shrink: 0; }
 .icon-button, .attach-button, .history-header .history-close { width: var(--control-compact); height: var(--control-compact); }
 .history-items button, .history-new-chat, .picker-options button, .study-outline button {
@@ -305,12 +305,12 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 /* The component gallery uses the same persistent rail and theme access. */
 .component-gallery { background: var(--outer); padding: var(--frame-gap); padding-left: calc(var(--frame-gap) + var(--rail-width) + var(--panel-gap)); min-height: 100dvh; }
 .component-gallery > header, .component-gallery > main { background: var(--surface); max-width: none; margin: 0; }
-.component-gallery > header { border-radius: var(--radius-panel) var(--radius-panel) 0 0; height: var(--header-height); }
-.component-gallery > main { border-radius: 0 0 var(--radius-panel) var(--radius-panel); min-height: calc(100dvh - var(--header-height) - var(--frame-gap) * 2); }
+.component-gallery > header { border-radius: var(--corner-radius-300) var(--corner-radius-300) 0 0; height: var(--header-height); }
+.component-gallery > main { border-radius: 0 0 var(--corner-radius-300) var(--corner-radius-300); min-height: calc(100dvh - var(--header-height) - var(--frame-gap) * 2); }
 .component-gallery .samples, .component-gallery h1 { max-width: var(--content-width); margin-inline: auto; }
-.gallery-rail { position: fixed; left: var(--frame-gap); top: var(--frame-gap); bottom: var(--frame-gap); width: var(--rail-width); padding: var(--space-2) var(--space-1); display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-panel); box-shadow: var(--frame-shadow); }
+.gallery-rail { position: fixed; left: var(--frame-gap); top: var(--frame-gap); bottom: var(--frame-gap); width: var(--rail-width); padding: var(--space-2) var(--space-1); display: flex; flex-direction: column; background: var(--surface); border-radius: var(--corner-radius-300); box-shadow: var(--frame-shadow); }
 .gallery-rail nav a, .gallery-rail #theme { display: grid; place-items: center; position: relative; isolation: isolate; width: 44px; height: 44px; color: var(--secondary); border: 0; }
-.gallery-rail nav a::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: var(--radius-nav); }
+.gallery-rail nav a::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: var(--corner-radius-300); }
 .gallery-rail nav a:hover::before { background: var(--hover); }
 .gallery-rail nav a[aria-current]::before { background: var(--selected); }
 .gallery-rail nav a[aria-current], .gallery-rail nav a:hover { color: var(--text); }

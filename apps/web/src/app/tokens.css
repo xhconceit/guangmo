@@ -196,11 +196,6 @@
   --conversation-width: var(--size-736); /* 对话区最大宽度 */
   --content-width: var(--size-880); /* 常规内容页最大宽度 */
 
-  /* 组件外轮廓 */
-  --radius-panel: var(--corner-radius-300); /* 工作区面板 */
-  --radius-nav: var(--corner-radius-300); /* 导航项的选中背景 */
-  --radius-composer: var(--corner-radius-500); /* 对话输入区外框 */
-
   /* 各用途的底色可独立调整，即使当前使用同一档灰色。 */
   --secondary-bg: var(--gray-350); /* 次级按钮底色 */
   --avatar-bg: var(--gray-350); /* 头像底色 */

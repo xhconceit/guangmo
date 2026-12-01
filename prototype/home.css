@@ -40,7 +40,7 @@ main:has(#today.active) .topbar {
 #today .new-composer {
   padding: var(--space-5) var(--space-4) var(--space-4);
   border: 1px solid var(--line);
-  border-radius: var(--radius-composer);
+  border-radius: var(--corner-radius-500);
   background: var(--input);
   box-shadow: var(--frame-shadow);
 }

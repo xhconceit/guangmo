@@ -119,7 +119,7 @@ nav a:hover, .quiet-link:hover { color: var(--text); text-decoration: underline;
 }
 .palette-chat {
   position: relative; padding: var(--chat-inset); background: var(--surface); color: var(--text);
-  border: var(--border-width) solid var(--line); border-radius: var(--radius-panel); corner-shape: var(--corner-shape);
+  border: var(--border-width) solid var(--line); border-radius: var(--corner-radius-300); corner-shape: var(--corner-shape);
 }
 .palette-bubble {
   width: fit-content; max-width: 82%; margin-left: auto; padding: var(--space-2) var(--space-3);
@@ -206,9 +206,9 @@ nav a:hover, .quiet-link:hover { color: var(--text); text-decoration: underline;
 }
 .sample-frame { position: relative; padding: var(--frame-gap); background: var(--hatching), var(--outer); }
 .sample-columns { position: relative; display: grid; grid-template-columns: var(--rail-width) minmax(0, 1fr); gap: var(--panel-gap); background-color: var(--outer); }
-.sample-rail, .sample-page { background-color: var(--surface); border-radius: var(--radius-panel); corner-shape: var(--corner-shape); }
+.sample-rail, .sample-page { background-color: var(--surface); border-radius: var(--corner-radius-300); corner-shape: var(--corner-shape); }
 .sample-rail { display: flex; align-items: center; flex-direction: column; gap: var(--space-3); padding-block: var(--space-4); }
-.sample-rail span { display: grid; place-items: center; width: var(--control-compact); height: var(--control-compact); background: var(--selected); border-radius: var(--radius-nav); }
+.sample-rail span { display: grid; place-items: center; width: var(--control-compact); height: var(--control-compact); background: var(--selected); border-radius: var(--corner-radius-300); }
 .theme-dark .sample-rail img { filter: invert(1); }
 .sample-page {
   position: relative; padding: var(--space-4) var(--page-inset);
@@ -263,7 +263,7 @@ nav a:hover, .quiet-link:hover { color: var(--text); text-decoration: underline;
   align-items: start; isolation: isolate; min-width: 0;
 }
 .card-example { --curve: var(--radius-lg); flex: 1 1 16rem; }
-.composer-example { --curve: var(--radius-composer); flex: 1.5 1 21rem; }
+.composer-example { --curve: var(--corner-radius-500); flex: 1.5 1 21rem; }
 .send-example { --curve: calc(var(--control-compact) / 2); flex: none; }
 .shape-gallery figure > :first-child { position: relative; z-index: 1; }
 .shape-gallery figcaption {
@@ -279,7 +279,7 @@ nav a:hover, .quiet-link:hover { color: var(--text); text-decoration: underline;
 .shape-gallery figcaption > span { display: block; color: var(--secondary); font-variant-numeric: var(--numeric-tabular); }
 .shape-composer {
   padding: var(--space-4); border: var(--border-width) solid var(--input-line);
-  border-radius: var(--radius-composer); corner-shape: var(--corner-shape);
+  border-radius: var(--corner-radius-500); corner-shape: var(--corner-shape);
   background: var(--input); box-shadow: var(--frame-shadow);
 }
 .shape-composer p { min-height: var(--space-8); font-size: var(--text-body); line-height: var(--leading-normal); }

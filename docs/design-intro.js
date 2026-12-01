@@ -127,8 +127,8 @@ function measureSizes(pattern) {
 
 function renderRadiusScale(uses) {
   const radiusScale = document.getElementById("radius-scale");
-  for (const [value, names] of measureSizes(/^--radius-/)) {
-    const isPill = names.includes("--radius-round");
+  for (const [value, names] of measureSizes(/^--(?:corner-)?radius-/)) {
+    const isPill = names.includes("--corner-radius-full");
     const step = document.createElement("div");
     step.style.setProperty("--sample", "var(" + names[0] + ")");
     if (isPill) step.classList.add("pill-step");
@@ -168,10 +168,9 @@ const radiusUses = {
   "--radius-sm": "临时提示",
   "--radius-md": "弹出菜单",
   "--radius-button": "常规按钮",
-  "--radius-panel": "工作区面板",
-  "--radius-nav": "导航选中底色",
+  "--corner-radius-300": "工作区面板、导航选中底色",
   "--radius-lg": "项目卡片",
-  "--radius-composer": "对话输入框",
+  "--corner-radius-500": "对话输入区外框",
   "--radius-round": "发送按钮"
 };
 

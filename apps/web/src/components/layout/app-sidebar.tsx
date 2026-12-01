@@ -42,7 +42,7 @@ export function AppSidebar() {
               href={item.href}
               className="
             group flex size-11 shrink-0 items-center justify-center
-            rounded-navigation text-secondary
+            rounded-(--corner-radius-300) text-secondary
             focus-visible:outline-2 focus-visible:outline-offset-[-2px]
             focus-visible:outline-focus
             "
@@ -53,7 +53,7 @@ export function AppSidebar() {
               <span
                 className={[
                   "flex size-9 items-center justify-center",
-                  "rounded-navigation control-transition ease-in-out",
+                  "rounded-(--corner-radius-300) control-transition ease-in-out",
                   active
                     ? "bg-selected text-foreground"
                     : "group-hover:bg-hover group-hover:text-foreground",
