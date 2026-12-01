@@ -16,7 +16,9 @@
 
 ### 动效
 
-按动作选取时长。控件变色用 `--duration-color`，复选框绘制勾线用 `--duration-check-stroke`，单选框的选中圆点放大用 `--duration-radio-select`。浮层显隐使用 `--duration-popup` 和 `--ease-popup`。普通模式下，弹窗本体与遮罩打开时同步淡入，关闭时在原位淡出。从按钮中心展开新主题使用 `--duration-theme` 和 `--ease-theme`。[操作示例与当前取值](../docs/广莫设计系统.html#motion)
+按动作选取时长。控件变色用 `--duration-color`，复选框绘制勾线用 `--duration-check-stroke`，单选框的选中圆点放大用 `--duration-radio-select`。菜单等浮层显隐使用 `--duration-popup` 和 `--ease-popup`。从按钮中心展开新主题使用 `--duration-theme` 和 `--ease-theme`。
+
+普通模式下，模态弹窗从稍高处向下展开，同时从 `--scale-dialog-enter` 放大至原尺寸并淡入，使用 `--duration-dialog-enter` 和 `--ease-popup`。关闭时向上收回，同时收小至 `--scale-dialog-exit` 并淡出，使用 `--duration-dialog-exit` 和 `--ease-dialog-exit`。进退场的位移距离均为 `--dialog-travel-y`，缩放以弹窗自身中心为原点。遮罩在原位与弹窗同步淡入淡出。[操作示例与当前取值](../docs/广莫设计系统.html#motion)
 
 ### 圆角
 

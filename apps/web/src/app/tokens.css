@@ -107,14 +107,18 @@
   --blur-100: 2px;
   --blur-200: 5px;
 
-  /* 动效使用的时长和缓动。 */
+  /* 动效使用的时长、缓动和缩放比例。 */
   --time-150: 150ms;
   --time-200: 200ms;
   --time-220: 220ms;
   --time-240: 240ms;
+  --time-250: 250ms;
+  --time-300: 300ms;
   --time-400: 400ms;
+  --easing-in: ease-in;
   --easing-out: ease-out;
   --easing-in-out: ease-in-out;
+  --scale-92: 0.92;
 }
 
 /* 正式 Web、原型和设计系统展示页按用途引用以下语义 token。 */
@@ -213,7 +217,7 @@
   --popup-glass-blur: var(--blur-200);
 
   /* 模态弹窗后方的遮罩有独立的颜色和模糊半径。 */
-  --dialog-backdrop-bg: color-mix(in srgb, var(--outer) var(--opacity-20), var(--transparent));
+  --dialog-backdrop-bg: color-mix(in srgb, var(--gray-1150) var(--opacity-20), var(--transparent)); /* 压暗父窗口，关闭时恢复亮度 */
   --dialog-backdrop-blur: var(--blur-100);
 
   --border-width: var(--stroke-100); /* 常规边框线宽 */
@@ -224,11 +228,17 @@
   --duration-check-stroke: var(--time-240); /* 复选框绘制勾线 */
   --duration-radio-select: var(--time-220); /* 单选框选中圆点放大 */
   --duration-popup: var(--time-200); /* 浮层显隐 */
+  --duration-dialog-enter: var(--time-300); /* 模态弹窗展开，遮罩同步淡入 */
+  --duration-dialog-exit: var(--time-250); /* 模态弹窗收回，遮罩同步淡出 */
   --duration-theme: var(--time-400); /* 主题从切换位置向外扩散 */
 
   /* 浮层显隐和主题扩散各自使用的缓动曲线。 */
   --ease-popup: var(--easing-out);
+  --ease-dialog-exit: var(--easing-out); /* 按下关闭后立即收拢，末段逐渐放缓 */
   --ease-theme: var(--easing-in-out);
+  --scale-dialog-enter: var(--scale-92); /* 模态弹窗打开时的起始比例 */
+  --scale-dialog-exit: var(--scale-92); /* 模态弹窗关闭时的结束比例 */
+  --dialog-travel-y: var(--size-6); /* 模态弹窗向下展开、向上收回的距离 */
 
   /* 开关轨道的外部尺寸和内部滑块尺寸。inset 从边框内侧量到滑块。 */
   --switch-width: var(--size-36);

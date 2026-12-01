@@ -149,16 +149,31 @@ dialog::backdrop { background: var(--dialog-backdrop-bg); }
 }
 dialog, dialog::backdrop {
   opacity: 0;
-  transition:
-    opacity var(--duration-popup) var(--ease-popup),
-    display var(--duration-popup) allow-discrete,
-    overlay var(--duration-popup) allow-discrete;
+  transition-property: scale, translate, opacity, display, overlay;
+  transition-duration: var(--duration-dialog-exit);
+  transition-timing-function: var(--ease-dialog-exit);
+  transition-behavior: allow-discrete;
 }
-dialog[open], dialog[open]::backdrop { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog:not([open]), dialog[data-closing] {
+    scale: var(--scale-dialog-exit);
+    translate: 0 calc(-1 * var(--dialog-travel-y));
+  }
+  @starting-style {
+    dialog[open]:not([data-closing]) {
+      scale: var(--scale-dialog-enter);
+      translate: 0 calc(-1 * var(--dialog-travel-y));
+    }
+  }
+}
+dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop {
+  opacity: 1;
+  transition-duration: var(--duration-dialog-enter);
+  transition-timing-function: var(--ease-popup);
+}
 @starting-style {
-  dialog[open], dialog[open]::backdrop { opacity: 0; }
+  dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop { opacity: 0; }
 }
-dialog[data-closing], dialog[data-closing]::backdrop { opacity: 0; }
 /* Gallery feedback keeps its subtle entrance while sharing popup timing. */
 @keyframes content-appear {
   from { opacity: 0; transform: translateY(5px); }
