@@ -42,7 +42,7 @@ export function AppSidebar() {
               href={item.href}
               className="
             group flex size-11 shrink-0 items-center justify-center
-            rounded-(--corner-radius-300) text-secondary
+            rounded-(--radius-md) text-secondary
             focus-visible:outline-2 focus-visible:outline-offset-[-2px]
             focus-visible:outline-focus
             "
@@ -53,7 +53,7 @@ export function AppSidebar() {
               <span
                 className={[
                   "flex size-9 items-center justify-center",
-                  "rounded-(--corner-radius-300) control-transition ease-in-out",
+                  "rounded-(--radius-md) control-transition ease-in-out",
                   active
                     ? "bg-selected text-foreground"
                     : "group-hover:bg-hover group-hover:text-foreground",
@@ -129,7 +129,7 @@ export function AppSidebar() {
             data-corner="round"
             className="
           flex size-7 items-center justify-center
-          rounded-full bg-avatar text-secondary text-[11px]
+          rounded-(--radius-round) bg-avatar text-secondary text-[11px]
           "
           >
             我

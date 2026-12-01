@@ -155,10 +155,11 @@
 
   /* 连续曲率风格与圆角尺寸分开配置。 */
   --corner-shape: var(--curve-squircle);
-  --radius-sm: var(--corner-radius-100); /* 小圆角，如工作台临时提示 */
-  --radius-md: var(--corner-radius-200); /* 中圆角，如弹出菜单 */
-  --radius-lg: var(--corner-radius-400); /* 大圆角，如项目卡片 */
-  --radius-button: var(--corner-radius-300); /* 常规按钮及工具入口 */
+  --radius-xs: var(--corner-radius-100); /* 临时提示 */
+  --radius-sm: var(--corner-radius-200); /* 弹出菜单 */
+  --radius-md: var(--corner-radius-300); /* 常规按钮、导航项、工作区面板 */
+  --radius-lg: var(--corner-radius-400); /* 项目卡片、多行文本框 */
+  --radius-xl: var(--corner-radius-500); /* 对话输入区外框 */
   --radius-round: var(--corner-radius-full); /* 胶囊和圆形控件 */
 
   /* 工作台背景与交互层次 */

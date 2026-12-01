@@ -114,10 +114,10 @@ function renderGrayScale() {
   }
 }
 
-function measureSizes(pattern) {
+function measureSizes(matches) {
   const tokenStyles = getComputedStyle(root);
   const bySize = new Map();
-  for (const name of Array.from(tokenStyles).filter(name => pattern.test(name))) {
+  for (const name of Array.from(tokenStyles).filter(matches)) {
     const value = tokenStyles.getPropertyValue(name).trim();
     if (!bySize.has(value)) bySize.set(value, []);
     bySize.get(value).push(name);
@@ -127,17 +127,19 @@ function measureSizes(pattern) {
 
 function renderRadiusScale(uses) {
   const radiusScale = document.getElementById("radius-scale");
-  for (const [value, names] of measureSizes(/^--(?:corner-)?radius-/)) {
-    const isPill = names.includes("--corner-radius-full");
-    const step = document.createElement("div");
-    step.style.setProperty("--sample", "var(" + names[0] + ")");
-    if (isPill) step.classList.add("pill-step");
-    const size = document.createElement("dt");
-    size.textContent = isPill ? "胶囊形" : value;
-    const usage = document.createElement("dd");
-    usage.textContent = names.map(name => uses[name]).filter(Boolean).join("、");
-    step.append(size, usage);
-    radiusScale.append(step);
+  for (const [value, names] of measureSizes(name => Object.hasOwn(uses, name))) {
+    for (const name of names) {
+      const isPill = name === "--radius-round";
+      const step = document.createElement("div");
+      step.style.setProperty("--sample", "var(" + name + ")");
+      if (isPill) step.classList.add("pill-step");
+      const size = document.createElement("dt");
+      size.textContent = name.slice("--radius-".length) + " · " + (isPill ? "胶囊形" : value);
+      const usage = document.createElement("dd");
+      usage.textContent = uses[name];
+      step.append(size, usage);
+      radiusScale.append(step);
+    }
   }
 }
 
@@ -154,7 +156,7 @@ const spacingUses = {
 
 function renderSpacingScale() {
   const spacingScale = document.getElementById("spacing-scale");
-  for (const [value, names] of measureSizes(/^--space-\d+$/)) {
+  for (const [value, names] of measureSizes(name => /^--space-\d+$/.test(name))) {
     const size = document.createElement("dt");
     size.textContent = value;
     size.style.setProperty("--sample", "var(" + names[0] + ")");
@@ -165,13 +167,12 @@ function renderSpacingScale() {
 }
 
 const radiusUses = {
-  "--radius-sm": "临时提示",
-  "--radius-md": "弹出菜单",
-  "--radius-button": "常规按钮",
-  "--corner-radius-300": "工作区面板、导航选中底色",
-  "--radius-lg": "项目卡片",
-  "--corner-radius-500": "对话输入区外框",
-  "--radius-round": "发送按钮"
+  "--radius-xs": "临时提示",
+  "--radius-sm": "弹出菜单",
+  "--radius-md": "常规按钮、工作区面板和导航选中底色",
+  "--radius-lg": "项目卡片和多行文本框",
+  "--radius-xl": "对话输入区外框",
+  "--radius-round": "胶囊形发送按钮和圆形控件"
 };
 
 const lengthLabels = document.querySelectorAll("[data-length]");

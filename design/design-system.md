@@ -8,7 +8,7 @@
 
 广莫的共享变量按「基础 token → 语义 token」组织。基础 token 保存可复用的取值或档位，如灰阶、字号、间距、圆角和时长。语义 token 按用途命名，引用或组合基础值。正式 Web、交互原型与设计系统展示页共用一份定义。[共用设计变量](../apps/web/src/app/tokens.css) · [查看变量示例](../docs/广莫设计系统.html#tokens)
 
-组件优先使用已有的语义 token。例如正文和输入文字都使用 `--text-body`。调整某个角色的字号时更新它的映射，调整基础字号时检查引用该档位的所有角色。正式 Web 的 Tailwind 工具类可直接引用共享变量，例如 `rounded-(--radius-button)` 和 `gap-(--space-3)`。
+组件优先使用已有的语义 token。例如正文和输入文字都使用 `--text-body`。调整某个角色的字号时更新它的映射，调整基础字号时检查引用该档位的所有角色。正式 Web 的 Tailwind 工具类可直接引用共享变量，例如 `rounded-(--radius-md)` 和 `gap-(--space-3)`。
 
 布局使用 `--panel-gap`、`--conversation-width` 等用途变量。普通局部间距没有对应角色时，可直接从 `--space-1` 至 `--space-8` 选取。控件专有尺寸按所属控件命名，如 `--switch-width`。色板展示基础尺度时直接读取各档变量。
 
@@ -24,7 +24,16 @@
 
 ### 圆角
 
-工作区面板和导航项直接使用基础圆角 `--corner-radius-300`（20px）。对话输入区有独立外框时，外框使用 `--corner-radius-500`（56px）。按钮沿用 `--radius-button`，胶囊形按钮使用 `--radius-round`。
+圆角按大小选档，同一档可用于多种组件。[圆角展示](../docs/广莫设计系统.html#shapes)
+
+| 档位 | 半径 | 常见用途 |
+| --- | --- | --- |
+| `--radius-xs` | 12px | 临时提示 |
+| `--radius-sm` | 16px | 菜单、弹窗 |
+| `--radius-md` | 20px | 常规按钮、导航项、工作区面板 |
+| `--radius-lg` | 24px | 项目卡片、多行文本框 |
+| `--radius-xl` | 56px | 对话输入区外框 |
+| `--radius-round` | 完全圆角 | 胶囊、圆形控件 |
 
 ### 颜色与层次
 

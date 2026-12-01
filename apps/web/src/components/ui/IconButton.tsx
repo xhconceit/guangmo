@@ -30,7 +30,7 @@ export function IconButton({
       className={[
         "inline-flex shrink-0 items-center justify-center",
         "[&_svg]:shrink-0",
-        "m-0 border-0 p-0 rounded-(--radius-button)",
+        "m-0 border-0 p-0 rounded-(--radius-md)",
         "bg-transparent text-secondary",
         "size-compact control-transition",
         "enabled:cursor-pointer enabled:hover:bg-hover",

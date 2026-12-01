@@ -37,7 +37,7 @@ export function Button({
       className={[
         "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap",
         "m-0 border border-transparent",
-        shape === "pill" ? "rounded-full" : "rounded-(--radius-button)",
+        shape === "pill" ? "rounded-(--radius-round)" : "rounded-(--radius-md)",
         "px-(--space-3) min-h-compact",
         "control-transition",
         "enabled:cursor-pointer",

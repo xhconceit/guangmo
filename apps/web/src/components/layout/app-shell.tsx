@@ -20,7 +20,7 @@ export function AppShell({ sidebar, header, children }: AppShellProps) {
       <aside
         className="
           min-h-0 overflow-y-auto
-          rounded-(--corner-radius-300) bg-surface
+          rounded-(--radius-md) bg-surface
           px-1 py-2"
       >
         {sidebar}
@@ -29,7 +29,7 @@ export function AppShell({ sidebar, header, children }: AppShellProps) {
       <div
         className="
         flex min-w-0 min-h-0  flex-col
-        rounded-(--corner-radius-300) bg-surface
+        rounded-(--radius-md) bg-surface
       "
       >
         {header != null && (

@@ -22,7 +22,7 @@ small, .hint, .eyebrow, .footer, .message-author, .study-meta, .study-tag,
 #today .welcome p, .study-message .message-author, .study-guide::before {
   font: var(--weight-regular) var(--text-detail)/var(--leading-normal) var(--font-sans);
 }
-button { min-height: var(--control-compact); border-radius: var(--radius-button); }
+button { min-height: var(--control-compact); border-radius: var(--radius-md); }
 button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar nav a::before {
   transition: color var(--duration-color), background-color var(--duration-color), border-color var(--duration-color);
 }
@@ -42,7 +42,7 @@ textarea, textarea.field, .lab-dialog textarea, #study-note-dialog textarea {
 }
 .new-composer, #today .new-composer, .study-composer form, .lab-compose, .composer-sample {
   background: var(--input); border: var(--border-width) solid var(--input-line);
-  border-radius: var(--corner-radius-500); box-shadow: var(--frame-shadow); padding: var(--space-4);
+  border-radius: var(--radius-xl); box-shadow: var(--frame-shadow); padding: var(--space-4);
 }
 .lab-compose { margin: var(--space-3); }
 .new-composer:focus-within, #today .new-composer:focus-within, .study-composer form:focus-within, .lab-compose:focus-within {
@@ -76,7 +76,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
 .app { gap: var(--panel-gap); }
 .chat-home, #today .chat-home:not(.has-messages) { max-width: var(--conversation-width); }
 .page:not(#today):not(#learning) { max-width: var(--content-width); }
-.sidebar-compact .workspace-sidebar nav a::before { border-radius: var(--corner-radius-300); }
+.sidebar-compact .workspace-sidebar nav a::before { border-radius: var(--radius-md); }
 #theme-toggle { width: 44px; height: 44px; flex-shrink: 0; }
 .icon-button, .attach-button, .history-header .history-close { width: var(--control-compact); height: var(--control-compact); }
 .history-items button, .history-new-chat, .picker-options button, .study-outline button {
@@ -88,7 +88,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
 #today .prompt-options button:hover { background: var(--hover); }
 #today .prompt-options { gap: var(--space-2); margin-top: var(--space-4); }
 .study-button[aria-pressed=true] { background: var(--selected); color: var(--text); }
-.study-tabs, .lab-switch, .tab-switch { background: var(--hover); border-radius: var(--radius-md); }
+.study-tabs, .lab-switch, .tab-switch { background: var(--hover); border-radius: var(--radius-sm); }
 :is(.study-tabs, .lab-switch) > button { position: relative; }
 :is(.study-tabs, .lab-switch) > button:not(:disabled):is(:hover, :active) {
   background: transparent;
@@ -113,7 +113,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
   border-color: var(--pressed-bg);
 }
 dialog, #context-menu, .picker-panel {
-  background: var(--popup-bg); color: var(--text); border-radius: var(--radius-md); box-shadow: var(--popup-shadow);
+  background: var(--popup-bg); color: var(--text); border-radius: var(--radius-sm); box-shadow: var(--popup-shadow);
 }
 dialog::backdrop { background: var(--dialog-backdrop-bg); }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -229,7 +229,7 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
   input[type=radio]::before, .calendar [aria-current=date]::after, #today .attach-button, #today .context-button { corner-shape: round; }
 }
 .component-gallery header, .component-gallery main { max-width: var(--content-width); padding-inline: var(--page-inset); }
-.component-gallery .secondary { border-radius: var(--radius-button); }
+.component-gallery .secondary { border-radius: var(--radius-md); }
 .component-gallery progress {
   height: var(--gallery-progress-height);
   -webkit-appearance: none;
@@ -268,7 +268,7 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 .component-gallery .tab-switch { gap: var(--space-1); }
 .component-gallery .tab-switch::before {
   transition: transform var(--duration-popup) var(--ease-popup), width var(--duration-popup) var(--ease-popup), height var(--duration-popup) var(--ease-popup);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-md);
 }
 .component-gallery .tab-switch [role=tab] {
   min-height: var(--gallery-tab-height);
@@ -305,12 +305,12 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 /* The component gallery uses the same persistent rail and theme access. */
 .component-gallery { background: var(--outer); padding: var(--frame-gap); padding-left: calc(var(--frame-gap) + var(--rail-width) + var(--panel-gap)); min-height: 100dvh; }
 .component-gallery > header, .component-gallery > main { background: var(--surface); max-width: none; margin: 0; }
-.component-gallery > header { border-radius: var(--corner-radius-300) var(--corner-radius-300) 0 0; height: var(--header-height); }
-.component-gallery > main { border-radius: 0 0 var(--corner-radius-300) var(--corner-radius-300); min-height: calc(100dvh - var(--header-height) - var(--frame-gap) * 2); }
+.component-gallery > header { border-radius: var(--radius-md) var(--radius-md) 0 0; height: var(--header-height); }
+.component-gallery > main { border-radius: 0 0 var(--radius-md) var(--radius-md); min-height: calc(100dvh - var(--header-height) - var(--frame-gap) * 2); }
 .component-gallery .samples, .component-gallery h1 { max-width: var(--content-width); margin-inline: auto; }
-.gallery-rail { position: fixed; left: var(--frame-gap); top: var(--frame-gap); bottom: var(--frame-gap); width: var(--rail-width); padding: var(--space-2) var(--space-1); display: flex; flex-direction: column; background: var(--surface); border-radius: var(--corner-radius-300); box-shadow: var(--frame-shadow); }
+.gallery-rail { position: fixed; left: var(--frame-gap); top: var(--frame-gap); bottom: var(--frame-gap); width: var(--rail-width); padding: var(--space-2) var(--space-1); display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--frame-shadow); }
 .gallery-rail nav a, .gallery-rail #theme { display: grid; place-items: center; position: relative; isolation: isolate; width: 44px; height: 44px; color: var(--secondary); border: 0; }
-.gallery-rail nav a::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: var(--corner-radius-300); }
+.gallery-rail nav a::before { content: ''; position: absolute; inset: 4px; z-index: -1; border-radius: var(--radius-md); }
 .gallery-rail nav a:hover::before { background: var(--hover); }
 .gallery-rail nav a[aria-current]::before { background: var(--selected); }
 .gallery-rail nav a[aria-current], .gallery-rail nav a:hover { color: var(--text); }
@@ -623,6 +623,6 @@ input[type=radio]:checked::before {
 }
 .component-gallery #notice:not(:empty) {
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 .component-gallery dialog { padding: var(--space-5); }
