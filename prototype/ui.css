@@ -1,14 +1,17 @@
 /* Shared prototype UI. Page/demo layout is isolated in the lower prototype layer. */
 /* Hidden is a behavioral state, not a component appearance. It must beat flex/grid display rules. */
 [hidden] { display: none !important; }
-body { font-family: var(--font-sans); font-weight: var(--weight-regular); line-height: var(--leading-standard); }
+body { font-family: var(--font-sans); }
 *, *::before, *::after { box-sizing: border-box; scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track); }
-p, .chat-result, .study-paper p, .study-message, .lab-message, .lab-output, .lab-source-preview,
-.study-note p, .knowledge-card p, .subtitle, .secondary-panel p, .study-empty, .study-guide,
-.lab-overview p, dialog p { font: var(--weight-regular) var(--text-body)/var(--leading-reading) var(--font-sans); }
+/* 阅读正文与回答采用宽松行高，短说明沿用页面正文行高。 */
+.chat-message.assistant, .study-message:not(.user), .lab-message:not(.user),
+.study-passage p, .study-note, .knowledge-card, .doubt-item details,
+.lab-output, .lab-source-preview, blockquote, #study-selection-text {
+  line-height: var(--leading-loose);
+}
 button, label, summary, select, input, textarea {
   font-family: var(--font-sans);
-  line-height: var(--leading-standard);
+  line-height: var(--leading-normal);
 }
 select, summary { font-size: var(--text-label); font-weight: var(--weight-medium); }
 input, textarea { font-weight: var(--weight-regular); }
@@ -17,7 +20,7 @@ small, .hint, .eyebrow, .footer, .message-author, .study-meta, .study-tag,
 .table-caption, .calendar > span, #attachment-label, #lab-notice, #knowledge-summary,
 #knowledge-status, #study-save-status, #study-reference-status, .study-heading p,
 #today .welcome p, .study-message .message-author, .study-guide::before {
-  font: var(--weight-regular) var(--text-detail)/var(--leading-standard) var(--font-sans);
+  font: var(--weight-regular) var(--text-detail)/var(--leading-normal) var(--font-sans);
 }
 button { min-height: var(--control-compact); border-radius: var(--radius-button); }
 button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar nav a::before {
@@ -405,9 +408,6 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 .lab-compose textarea::placeholder, input::placeholder, textarea::placeholder { color: var(--secondary); }
 /* Keep shortcut pills and captions readable at every viewport. */
 #today .prompt-options button { min-height: var(--control-compact); }
-blockquote, .study-message blockquote, .study-selection, .knowledge-card blockquote {
-  font: var(--weight-regular) var(--text-body)/var(--leading-reading) var(--font-sans);
-}
 .component-gallery .icon { width: var(--control-compact); height: var(--control-compact); }
 .component-gallery .size-example .icon { width: max(var(--control-compact), var(--sample-size)); height: max(var(--control-compact), var(--sample-size)); }
 

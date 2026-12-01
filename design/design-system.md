@@ -32,7 +32,7 @@
 
 ### 字体与排版
 
-界面使用系统无衬线字体。标题按内容层级选用 `h1` 至 `h6`，包括新对话欢迎语在内的页面主标题使用 `h1`。标题统一取半粗体（`--weight-semibold`）和标题行高（`--leading-title`）。[查看排版示例](../docs/广莫设计系统.html#typography)
+界面使用系统无衬线字体。标题按内容层级选用 `h1` 至 `h6`，包括新对话欢迎语在内的页面主标题使用 `h1`。标题统一取半粗体（`--weight-semibold`）。[查看排版示例](../docs/广莫设计系统.html#typography)
 
 | 角色 | 用途 | 字号 | 语义 token |
 | --- | --- | --- | --- |
@@ -48,7 +48,9 @@
 | Heading / XXXL | 可选展示标题 | 32px | `--text-heading-xxxl` |
 | Heading / XXXXL | 可选展示标题 | 36px | `--text-heading-xxxxl` |
 
-正文和辅助说明使用常规字重，长文使用 `--leading-reading` 行高。控件标签使用中等字重。展示标题可按版面选用扩展字号，同时保留对应的 HTML 标题层级。[HTML 元素与排版角色的映射](../apps/web/src/app/typography.css)
+正文和辅助说明使用常规字重，控件标签使用中等字重。展示标题可按版面选用扩展字号，同时保留对应的 HTML 标题层级。[HTML 元素与排版角色的映射](../apps/web/src/app/typography.css)
+
+行高使用 Tailwind 的原生档位。标题取 `--leading-tight`（1.25 倍），常规正文、输入、控件标签和辅助说明取 `--leading-normal`（1.5 倍），长文和对话回复取 `--leading-loose`（2 倍）。[Tailwind 默认主题](https://github.com/tailwindlabs/tailwindcss/blob/main/packages/tailwindcss/theme.css)
 
 Code 用于代码和色值等需要逐字符辨认的内容，字体取 `--font-code`。日历日期、进度百分比等需要数字对齐的内容保留所在角色的字号和字体，用 `font-variant-numeric: var(--numeric-tabular)` 保持数字等宽。
 

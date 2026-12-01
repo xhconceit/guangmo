@@ -52,7 +52,6 @@ main:has(#today.active) .topbar {
 #today .new-composer textarea {
   min-height: 88px;
   padding: 0 var(--space-1);
-  line-height: 1.75;
 }
 
 #today .composer-toolbar {

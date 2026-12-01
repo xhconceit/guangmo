@@ -2,7 +2,7 @@
 @layer prototype {
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--surface); color: var(--text); font: var(--weight-regular) var(--text-body)/var(--leading-standard) var(--font-sans); }
+body { margin: 0; background: var(--surface); color: var(--text); font: var(--weight-regular) var(--text-body)/var(--leading-normal) var(--font-sans); }
 header, main { max-width: 560px; margin: auto; }
 header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-2) var(--space-5); gap: var(--space-3); }
 header a { color: var(--secondary); text-decoration: none; }
@@ -33,7 +33,7 @@ h2 { margin: 0 0 var(--space-1); }
 .preview { max-width: 380px; }
 .row:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1); }
 button, input, textarea, select { font: inherit; color: inherit; }
-button { padding: var(--space-1) var(--space-2); border: 1px solid transparent; border-radius: 12px; background: var(--hover); cursor: pointer; font-size: var(--text-label); line-height: var(--leading-standard); }
+button { padding: var(--space-1) var(--space-2); border: 1px solid transparent; border-radius: 12px; background: var(--hover); cursor: pointer; font-size: var(--text-label); line-height: var(--leading-normal); }
 button:hover { background: var(--selected); }
 .primary { background: var(--strong); color: var(--on-strong); }
 .primary:hover { background: var(--strong); opacity: .85; }
@@ -43,7 +43,7 @@ button:hover { background: var(--selected); }
   border-radius: 11px;
   background: var(--hover);
   font-size: var(--text-label);
-  line-height: var(--leading-standard);
+  line-height: var(--leading-normal);
   corner-shape: round;
 }
 .secondary:hover { background: var(--selected); }
@@ -146,9 +146,9 @@ details.picker { position: relative; max-width: 380px; }
 details.picker[open] { z-index: 4; }
 .samples .select-preview { width: var(--gallery-select-width); max-width: 100%; }
 .date-picker { width: 280px; max-width: 100%; }
-.detail-picker > summary { padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3); font-size: var(--text-label); line-height: var(--leading-standard); }
+.detail-picker > summary { padding: var(--space-1) var(--space-6) var(--space-1) var(--space-3); font-size: var(--text-label); line-height: var(--leading-normal); }
 .detail-picker > .picker-panel { padding: var(--space-1); border-radius: 16px; }
-.detail-picker .picker-options button { padding: var(--space-1) var(--space-2); font-size: var(--text-label); line-height: var(--leading-standard); }
+.detail-picker .picker-options button { padding: var(--space-1) var(--space-2); font-size: var(--text-label); line-height: var(--leading-normal); }
 .picker summary { position: relative; list-style: none; border-radius: 999px; -webkit-user-select: none; user-select: none; }
 .picker > summary.field { padding-right: var(--space-6); }
 .picker summary::-webkit-details-marker { display: none; }
@@ -181,7 +181,7 @@ details.picker[open] { z-index: 4; }
 .calendar-nav button { width: 32px; height: 32px; padding: 0; border-color: transparent; border-radius: 50%; background: transparent; color: var(--secondary); }
 .calendar-nav button:hover { background: var(--hover); color: var(--text); }
 .picker-options { display: grid; gap: var(--space-1); }
-.picker-options button { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-3); border-color: transparent; border-radius: 999px; background: transparent; text-align: left; font-size: var(--text-label); line-height: var(--leading-standard); }
+.picker-options button { display: flex; align-items: center; justify-content: space-between; padding: var(--space-1) var(--space-3); border-color: transparent; border-radius: 999px; background: transparent; text-align: left; font-size: var(--text-label); line-height: var(--leading-normal); }
 .picker-options button:hover { background: var(--hover); }
 .picker-options [aria-pressed=true] { background: var(--panel); }
 .sample-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: var(--text-body); }

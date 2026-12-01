@@ -7,7 +7,7 @@ h6 { font-size: var(--text-heading-xs); }
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: var(--weight-semibold);
-  line-height: var(--leading-title);
+  line-height: var(--leading-tight);
 }
 
 body,
@@ -18,14 +18,17 @@ input:where(
 ) {
   font-size: var(--text-body);
   font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
 }
 
 button, label {
   font-size: var(--text-label);
   font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
 }
 
 figcaption, .detail {
   font-size: var(--text-detail);
   font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
 }

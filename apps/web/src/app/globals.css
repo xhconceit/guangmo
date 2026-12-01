@@ -86,7 +86,6 @@
     background: var(--outer);
     color: var(--text);
     font-family: var(--font-sans);
-    line-height: var(--leading-standard);
   }
 }
 /* @media (prefers-reduced-motion: no-preference) { */
