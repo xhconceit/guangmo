@@ -17,7 +17,7 @@ window.animateTheme = async function (button, apply) {
     await document.documentElement.animate({
       clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
     }, {
-      duration: parseFloat(style.getPropertyValue('--duration-theme')),
+      duration: parseFloat(style.getPropertyValue('--duration-400')),
       easing: style.getPropertyValue('--ease-theme').trim(),
       pseudoElement: '::view-transition-new(root)',
     }).finished;

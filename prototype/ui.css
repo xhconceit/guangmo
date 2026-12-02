@@ -24,10 +24,10 @@ small, .hint, .eyebrow, .footer, .message-author, .study-meta, .study-tag,
 }
 button { min-height: var(--control-compact); border-radius: var(--radius-md); }
 button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar nav a::before {
-  transition: color var(--duration-color), background-color var(--duration-color), border-color var(--duration-color);
+  transition: color var(--duration-150), background-color var(--duration-150), border-color var(--duration-150);
 }
-.workspace-sidebar nav .ph-icon { transition: color var(--duration-color); }
-.sample-table tbody tr { transition: background-color var(--duration-color); }
+.workspace-sidebar nav .ph-icon { transition: color var(--duration-150); }
+.sample-table tbody tr { transition: background-color var(--duration-150); }
 input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select, .field,
 .new-composer textarea, #today .new-composer textarea, .study-composer textarea,
 .lab-compose textarea, .knowledge-controls select, .knowledge-card select, .detail-picker > summary {
@@ -88,7 +88,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
 #today .prompt-options button:hover { background: var(--hover); }
 #today .prompt-options { gap: var(--space-2); margin-top: var(--space-4); }
 .study-button[aria-pressed=true] { background: var(--selected); color: var(--text); }
-.study-tabs, .lab-switch, .tab-switch { background: var(--hover); border-radius: var(--radius-sm); }
+.study-tabs, .lab-switch, .tab-switch { background: var(--tab-bg); border-radius: var(--radius-sm); }
 :is(.study-tabs, .lab-switch) > button { position: relative; }
 :is(.study-tabs, .lab-switch) > button:not(:disabled):is(:hover, :active) {
   background: transparent;
@@ -107,7 +107,7 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
   border: var(--border-width) solid transparent;
   border-radius: inherit;
   pointer-events: none;
-  transition: border-color var(--duration-color);
+  transition: border-color var(--duration-150);
 }
 :is(.study-tabs, .lab-switch) > button:not(:disabled):active::after {
   border-color: var(--pressed-bg);
@@ -141,12 +141,12 @@ dialog::backdrop { background: var(--dialog-backdrop-bg); }
 
 @keyframes popup-fade { from { opacity: 0; } to { opacity: 1; } }
 #context-menu:not([hidden]) {
-  animation: popup-fade var(--duration-popup) var(--ease-popup);
+  animation: popup-fade var(--duration-200) var(--ease-popup);
 }
 dialog, dialog::backdrop, .picker-panel {
   opacity: 0;
   transition-property: scale, translate, opacity, display, overlay;
-  transition-duration: var(--duration-dialog-exit);
+  transition-duration: var(--duration-250);
   transition-timing-function: var(--ease-dialog-exit);
   transition-behavior: allow-discrete;
 }
@@ -159,7 +159,7 @@ dialog, dialog::backdrop, .picker-panel {
 @media (prefers-reduced-motion: no-preference) {
   /* details 的内容在面板完成退场后才折叠。 */
   .picker::details-content {
-    transition: content-visibility var(--duration-dialog-exit) allow-discrete;
+    transition: content-visibility var(--duration-250) allow-discrete;
   }
   .picker-panel {
     --picker-direction: -1;
@@ -172,20 +172,20 @@ dialog, dialog::backdrop, .picker-panel {
     transform-origin: center bottom;
   }
   .picker:not([open]) > .picker-panel {
-    scale: var(--scale-dialog-exit);
+    scale: var(--scale-dialog-closed);
     --picker-offset: var(--dialog-travel-y);
   }
   dialog:not([open]), dialog[data-closing] {
-    scale: var(--scale-dialog-exit);
+    scale: var(--scale-dialog-closed);
     translate: 0 calc(-1 * var(--dialog-travel-y));
   }
   @starting-style {
     .picker[open] > .picker-panel {
-      scale: var(--scale-dialog-enter);
+      scale: var(--scale-dialog-closed);
       --picker-offset: var(--dialog-travel-y);
     }
     dialog[open]:not([data-closing]) {
-      scale: var(--scale-dialog-enter);
+      scale: var(--scale-dialog-closed);
       translate: 0 calc(-1 * var(--dialog-travel-y));
     }
   }
@@ -193,7 +193,7 @@ dialog, dialog::backdrop, .picker-panel {
 .picker:not([open]) > .picker-panel { pointer-events: none; }
 dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .picker[open] > .picker-panel {
   opacity: 1;
-  transition-duration: var(--duration-dialog-enter);
+  transition-duration: var(--duration-300);
   transition-timing-function: var(--ease-popup);
 }
 @starting-style {
@@ -205,18 +205,18 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
   to { opacity: 1; transform: translateY(0); }
 }
 .component-gallery [role=tabpanel]:not([hidden]) {
-  animation: content-appear var(--duration-popup) var(--ease-popup) both;
+  animation: content-appear var(--duration-200) var(--ease-popup) both;
 }
 .component-gallery #notice {
   opacity: 0;
   translate: 0 5px;
   pointer-events: none;
-  transition: opacity var(--duration-popup) var(--ease-popup), translate var(--duration-popup) var(--ease-popup);
+  transition: opacity var(--duration-200) var(--ease-popup), translate var(--duration-200) var(--ease-popup);
 }
 .component-gallery #notice.visible { opacity: 1; translate: 0 0; pointer-events: auto; }
 /* The context menu uses the hidden attribute to toggle visibility. */
 @supports (transition-behavior: allow-discrete) {
-  #context-menu { transition: opacity var(--duration-popup) var(--ease-popup), display var(--duration-popup) allow-discrete; }
+  #context-menu { transition: opacity var(--duration-200) var(--ease-popup), display var(--duration-200) allow-discrete; }
   #context-menu[hidden] { opacity: 0; }
   @starting-style { #context-menu:not([hidden]) { opacity: 0; } }
 }
@@ -237,13 +237,13 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
   border: 0;
   border-radius: var(--radius-round);
   overflow: hidden;
-  background: var(--input);
+  background: var(--track-bg);
   box-shadow: none;
 }
 .component-gallery progress::-webkit-progress-bar {
   border: 0;
   border-radius: var(--radius-round);
-  background: var(--input);
+  background: var(--track-bg);
   box-shadow: none;
 }
 .component-gallery progress::-webkit-progress-value {
@@ -267,7 +267,7 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 .component-gallery .field:not(textarea):not(input) { border: var(--border-width) solid var(--input-line); }
 .component-gallery .tab-switch { gap: var(--space-1); }
 .component-gallery .tab-switch::before {
-  transition: transform var(--duration-popup) var(--ease-popup), width var(--duration-popup) var(--ease-popup), height var(--duration-popup) var(--ease-popup);
+  transition: transform var(--duration-200) var(--ease-popup), width var(--duration-200) var(--ease-popup), height var(--duration-200) var(--ease-popup);
   border-radius: var(--radius-md);
 }
 .component-gallery .tab-switch [role=tab] {
@@ -356,13 +356,13 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
   height: var(--slider-track-height);
   border: 0;
   border-radius: var(--radius-round);
-  background: linear-gradient(to right, var(--slider-fill-color) var(--fill), var(--input) var(--fill));
+  background: linear-gradient(to right, var(--slider-fill-color) var(--fill), var(--track-bg) var(--fill));
 }
 .component-gallery .volume-slider::-moz-range-track {
   height: var(--slider-track-height);
   border: 0;
   border-radius: var(--radius-round);
-  background: linear-gradient(to right, var(--slider-fill-color) var(--fill), var(--input) var(--fill));
+  background: linear-gradient(to right, var(--slider-fill-color) var(--fill), var(--track-bg) var(--fill));
 }
 .component-gallery .volume-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -458,7 +458,7 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 /* The check has one left-to-right stroke: reveal its short leg first. */
 .checkbox-control > .ph-check::before {
   clip-path: inset(0 100% 0 0);
-  transition: clip-path var(--duration-check-stroke) ease-in-out;
+  transition: clip-path var(--duration-240) ease-in-out;
 }
 .checkbox-control input:checked + .ph-check::before {
   clip-path: inset(0 0% 0 0);
@@ -466,13 +466,13 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 input[type=radio]::before {
   opacity: 0;
   transform: scale(0);
-  transition: opacity var(--duration-color) ease-out, transform var(--duration-color) ease-in;
+  transition: opacity var(--duration-150) ease-out, transform var(--duration-150) ease-in;
 }
 input[type=radio]:checked::before {
   opacity: 1;
   transform: scale(1);
-  transition: opacity var(--duration-color) ease-out,
-    transform var(--duration-radio-select) cubic-bezier(.2, .8, .3, 1.45);
+  transition: opacity var(--duration-150) ease-out,
+    transform var(--duration-220) cubic-bezier(.2, .8, .3, 1.45);
 }
 .checkbox-control input:disabled + .ph-check { color: var(--disabled-foreground); }
 
@@ -544,7 +544,7 @@ input[type=radio]:checked::before {
   border-radius: var(--radius-round);
   background: var(--secondary);
   transform: translateY(-50%);
-  transition: transform var(--duration-color), background-color var(--duration-color);
+  transition: transform var(--duration-150), background-color var(--duration-150);
 }
 .switch input[role=switch]:checked { background: var(--strong); }
 .switch input[role=switch]:checked::before {

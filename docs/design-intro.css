@@ -122,8 +122,8 @@ nav a:hover, .quiet-link:hover { color: var(--text); text-decoration: underline;
   border: var(--border-width) solid var(--line); border-radius: var(--radius-md); corner-shape: var(--corner-shape);
 }
 .palette-bubble {
-  width: fit-content; max-width: 82%; margin-left: auto; padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-lg); corner-shape: var(--corner-shape); background: var(--input);
+  position: relative; width: fit-content; max-width: 82%; margin-left: auto; padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-lg); corner-shape: var(--corner-shape); background: var(--bubble);
 }
 .palette-reply { margin-block: var(--space-5); }
 .palette-reply .detail { display: block; margin-bottom: var(--space-1); }
@@ -148,12 +148,13 @@ nav a:hover, .quiet-link:hover { color: var(--text); text-decoration: underline;
   width: calc(var(--label-offset) + var(--sample-depth, 0px) - var(--space-1));
 }
 .canvas-note { --label-offset: var(--leader); --sample-depth: var(--chat-inset); top: calc(var(--chat-inset) / 2); }
+.bubble-note { --label-offset: calc(var(--leader) + var(--chat-inset) + var(--border-width)); --sample-depth: var(--space-2); }
 .input-note {
   --label-offset: calc(var(--leader) + var(--chat-inset) + var(--border-width));
   --sample-depth: var(--space-6);
   top: calc(100% - var(--space-4) - var(--control-compact) - var(--space-2));
 }
-:is(.canvas-note, .input-note)::after {
+:is(.canvas-note, .bubble-note, .input-note)::after {
   content: ""; position: absolute; right: calc(100% + var(--label-offset) + var(--sample-depth) - 2px);
   top: 50%; transform: translateY(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--secondary);
 }

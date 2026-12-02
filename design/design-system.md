@@ -16,9 +16,9 @@
 
 ### 动效
 
-按动作选取时长。控件变色用 `--duration-color`，复选框绘制勾线用 `--duration-check-stroke`，单选框的选中圆点放大用 `--duration-radio-select`。上下文菜单显隐使用 `--duration-popup` 和 `--ease-popup`。从按钮中心展开新主题使用 `--duration-theme` 和 `--ease-theme`。
+动效时长按毫秒数命名，组件和脚本直接引用同一组档位。控件变色用 `--duration-150`，上下文菜单显隐和标签切换共用 `--duration-200` 与 `--ease-popup`。单选圆点放大用 `--duration-220`，复选框勾线用 `--duration-240`，主题扩散用 `--duration-400` 和 `--ease-theme`。
 
-模态弹窗、自定义下拉选择和日期面板共用一组动效。打开时从 `--scale-dialog-enter` 放大到原尺寸并淡入，使用 `--duration-dialog-enter` 和 `--ease-popup`。关闭时收小到 `--scale-dialog-exit` 并淡出，使用 `--duration-dialog-exit` 和 `--ease-dialog-exit`。进退场的垂直位移均为 `--dialog-travel-y`。[操作示例与当前取值](../docs/广莫设计系统.html#motion)
+模态弹窗、自定义下拉选择和日期面板共用收起时的缩放比例 `--scale-dialog-closed`。打开时从该比例放大到原尺寸并淡入，使用 `--duration-300` 和 `--ease-popup`。关闭时缩回该比例并淡出，使用 `--duration-250` 和 `--ease-dialog-exit`。进退场的垂直位移均为 `--dialog-travel-y`。[操作示例与当前取值](../docs/广莫设计系统.html#motion)
 
 模态弹窗以自身中心缩放，向下展开、向上收回，遮罩在原位同步淡入淡出。下拉选择和日期面板从触发控件向外展开，关闭时向控件收回。面板在控件下方时向下展开，在上方时向上展开，两种位置都不显示遮罩。
 
@@ -37,7 +37,7 @@
 
 ### 颜色与层次
 
-界面以中性黑白灰为主，用浅分隔线区分相邻区域。选中项使用 `--selected`，悬停使用 `--hover`，两种状态可独立调整。
+界面以中性黑白灰为主，用浅分隔线区分相邻区域。输入控件用 `--input`，主对话中用户发出的气泡用 `--bubble`，进度条和滑块未填充的轨道共用 `--track-bg`。三者可以独立调色。标签组容器的常驻底色用 `--tab-bg`，指针悬停用 `--hover`，选中项用 `--selected`。
 
 ### 字体与排版
 
@@ -73,7 +73,7 @@ Code 用于代码和色值等需要逐字符辨认的内容，字体取 `--font-
 
 ### 页面布局
 
-界面面向桌面浏览器。阅读区和表单限制行宽，多栏工作区可充分利用横向空间。
+界面面向桌面浏览器。左侧图标栏和展开的会话列表分别使用 `--rail-width` 和 `--conversation-list-width`。阅读区和表单限制行宽，多栏工作区可充分利用横向空间。
 
 对话中的滚动和输入区定位见[对话页面规范](../docs/对话页面规范.md#已确认要求)。
 

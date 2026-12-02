@@ -14,9 +14,9 @@ function tokenValue(name) {
 }
 
 function updateTokenExamples() {
-  // 计算样式给出最终值；共享样式表中的根选择器保留基础 token 的名称。
+  // 计算样式给出当前值，原始声明保留语义 token 引用的变量名。
   const sheet = document.getElementById("shared-tokens").sheet;
-  let declarations = [];
+  let declarations;
   try {
     declarations = Array.from(sheet?.cssRules ?? [])
       .filter(rule => rule.type === CSSRule.STYLE_RULE && root.matches(rule.selectorText))
@@ -28,10 +28,13 @@ function updateTokenExamples() {
   const computed = getComputedStyle(root);
   for (const row of document.querySelectorAll(".token-examples tbody tr")) {
     const name = row.querySelector("code").textContent;
-    const declared = declarations.find(style => style.getPropertyValue(name))?.getPropertyValue(name);
-    const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(declared?.trim() ?? "");
-    row.querySelector("[data-token-source]").textContent = alias?.[1] ?? "—";
     row.querySelector("[data-token-value]").textContent = computed.getPropertyValue(name).trim() || "—";
+    const source = row.querySelector("[data-token-source]");
+    if (source) {
+      const declared = declarations?.find(style => style.getPropertyValue(name))?.getPropertyValue(name);
+      const alias = /^var\(\s*(--[\w-]+)\s*\)$/.exec(declared?.trim() ?? "");
+      source.textContent = alias?.[1] ?? (declarations ? "—" : "浏览器未开放来源");
+    }
   }
 }
 
@@ -39,11 +42,14 @@ const colorUses = {
   "--surface": "对话画布",
   "--sidebar": "侧栏底色",
   "--outer": "工作台外底色",
-  "--input": "输入区与用户气泡",
+  "--input": "输入区底色",
+  "--bubble": "用户气泡底色",
   "--panel": "卡片底色",
   "--popup-bg": "弹层底色",
   "--selected": "导航选中项",
   "--hover": "悬停底色",
+  "--track-bg": "滑块和进度条的未填充轨道",
+  "--tab-bg": "标签组底色",
   "--pressed-bg": "普通控件按下底色",
   "--pressed-strong-bg": "强调控件按下底色",
   "--scrollbar-thumb": "滚动条滑块",

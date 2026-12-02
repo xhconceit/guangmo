@@ -84,7 +84,7 @@ export function AppSidebar() {
             }
 
             const themeStyle = getComputedStyle(root);
-            const cssTime = themeStyle.getPropertyValue("--duration-theme").trim().toLowerCase();
+            const cssTime = themeStyle.getPropertyValue("--duration-400").trim().toLowerCase();
             const duration = parseFloat(cssTime) * (cssTime.endsWith("ms") ? 1 : 1000);
             if (!(duration > 0)) {
               changeTheme();

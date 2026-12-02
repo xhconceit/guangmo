@@ -65,7 +65,7 @@ button:disabled { background: var(--selected); color: var(--muted); cursor: defa
   padding: var(--space-1);
   gap: var(--space-1);
   border-radius: 13px;
-  background: var(--hover);
+  background: var(--tab-bg);
 }
 .tab-switch::before {
   content: "";

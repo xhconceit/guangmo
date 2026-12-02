@@ -113,14 +113,16 @@
   --blur-100: 2px;
   --blur-200: 5px;
 
-  /* 动效使用的时长、缓动和缩放比例。 */
-  --time-150: 150ms;
-  --time-200: 200ms;
-  --time-220: 220ms;
-  --time-240: 240ms;
-  --time-250: 250ms;
-  --time-300: 300ms;
-  --time-400: 400ms;
+  /* 动效时长按毫秒数升序排列，供各组件直接引用。 */
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-220: 220ms;
+  --duration-240: 240ms;
+  --duration-250: 250ms;
+  --duration-300: 300ms;
+  --duration-400: 400ms;
+
+  /* 缓动曲线与缩放比例 */
   --easing-in: ease-in;
   --easing-out: ease-out;
   --easing-in-out: ease-in-out;
@@ -162,51 +164,35 @@
   --radius-xl: var(--corner-radius-500); /* 对话输入区外框 */
   --radius-round: var(--corner-radius-full); /* 胶囊和圆形控件 */
 
-  /* 工作台背景与交互层次 */
+  /* 工作台背景 */
   --surface: var(--gray-0); /* 主内容画布 */
   --outer: var(--gray-100); /* 面板外侧和面板间隙露出的底色 */
   --sidebar: var(--surface); /* 侧栏底色，默认跟随主画布 */
-  --input: var(--gray-150); /* 输入区和用户消息气泡 */
   --panel: var(--gray-50); /* 画布上的内容卡片 */
-  --selected: var(--gray-350); /* 导航等条目保持选中时的底色 */
-  --hover: var(--gray-200); /* 指针悬停时的底色 */
 
-  /* 文字与边线 */
-  --text: var(--gray-1100); /* 标题和正文 */
-  --secondary: var(--gray-650); /* 输入提示、辅助文字和次要图标 */
-  --muted: var(--gray-600); /* 作者署名和次要说明 */
-  --line: var(--gray-250); /* 区块之间的分隔线 */
-  --input-line: var(--gray-400); /* 输入区边框 */
-  --strong: var(--gray-1100); /* 主按钮等强调控件的底色 */
-  --on-strong: var(--gray-0); /* 强调底色上的文字和图标 */
-  --focus: var(--gray-600); /* 键盘焦点指示色 */
-
-  /* 弹窗、菜单使用浮层阴影，面板和对话输入区使用较浅的双层阴影。 */
-  --popup-shadow: var(--shadow-geometry-300) var(--shadow-alpha-1);
-  --frame-shadow: var(--shadow-geometry-100) var(--shadow-alpha-2), var(--shadow-geometry-200) var(--shadow-alpha-3);
-
-  /* 布局 */
-  --frame-gap: var(--size-6); /* 页面四周的外距 */
-  --panel-gap: var(--space-1); /* 侧边栏、会话列表、主区之间的间距 */
-  --page-inset: var(--size-20); /* 主内容的内边距 */
-  --header-height: var(--size-52); /* 顶部栏的高度 */
-
-  --rail-width: var(--size-52); /* 左侧图标栏宽度 */
-  --sidebar-width: var(--size-240); /* 展开的会话列表宽度 */
-
-  --conversation-width: var(--size-736); /* 对话区最大宽度 */
-  --content-width: var(--size-880); /* 常规内容页最大宽度 */
-
-  /* 各用途的底色可独立调整，即使当前使用同一档灰色。 */
+  /* 组件底色 */
+  --input: var(--gray-150); /* 输入区和表单控件 */
+  --bubble: var(--gray-150); /* 主对话的用户消息气泡 */
+  --track-bg: var(--gray-150); /* 进度条和滑块尚未填充的轨道 */
+  --tab-bg: var(--gray-200); /* 标签组容器的常驻底色 */
   --secondary-bg: var(--gray-350); /* 次级按钮底色 */
   --avatar-bg: var(--gray-350); /* 头像底色 */
   --reference-highlight-bg: var(--gray-350); /* 引用文字的高亮底色 */
+  --strong: var(--gray-1100); /* 主按钮等强调控件的底色 */
+
+  /* 文字与图标 */
+  --text: var(--gray-1100); /* 标题和正文 */
+  --secondary: var(--gray-650); /* 输入提示、辅助文字和次要图标 */
+  --muted: var(--gray-600); /* 作者署名和次要说明 */
+  --on-strong: var(--gray-0); /* 强调底色上的文字和图标 */
 
   /* 滚动条的滑块与底轨 */
   --scrollbar-thumb: var(--gray-560);
   --scrollbar-track: var(--transparent);
 
-  /* 按住控件时的反馈 */
+  /* 悬停、选中和按下 */
+  --hover: var(--gray-200); /* 指针悬停时的底色 */
+  --selected: var(--gray-350); /* 导航等条目保持选中时的底色 */
   --pressed-bg: var(--gray-375); /* 普通控件 */
   --pressed-strong-bg: var(--gray-825); /* 主按钮等强调控件 */
 
@@ -215,6 +201,18 @@
   --disabled-bg: var(--gray-50); /* 禁用按钮等控件的底色 */
   --disabled-input-bg: var(--gray-350); /* 禁用输入框的底色 */
   --disabled-border: var(--gray-400); /* 禁用控件的边框 */
+  --switch-disabled-on-bg: var(--gray-350); /* 保持开启时的禁用轨道底色 */
+
+  /* 边框与焦点 */
+  --line: var(--gray-250); /* 区块之间的分隔线 */
+  --input-line: var(--gray-400); /* 输入区边框 */
+  --focus: var(--gray-600); /* 键盘焦点指示色 */
+  --border-width: var(--stroke-100); /* 常规边框线宽 */
+  --focus-width: var(--stroke-200); /* 键盘焦点环线宽 */
+
+  /* 弹窗、菜单使用浮层阴影，面板和对话输入区使用较浅的双层阴影。 */
+  --popup-shadow: var(--shadow-geometry-300) var(--shadow-alpha-1);
+  --frame-shadow: var(--shadow-geometry-100) var(--shadow-alpha-2), var(--shadow-geometry-200) var(--shadow-alpha-3);
 
   /* 弹窗、菜单和日期面板共用浮层底色和模糊效果。 */
   --popup-bg: var(--surface); /* 磨砂底色的来源，也是关闭模糊时的实色背景 */
@@ -225,25 +223,22 @@
   --dialog-backdrop-bg: color-mix(in srgb, var(--gray-1150) var(--opacity-20), var(--transparent)); /* 压暗父窗口，关闭时恢复亮度 */
   --dialog-backdrop-blur: var(--blur-100);
 
-  --border-width: var(--stroke-100); /* 常规边框线宽 */
-  --focus-width: var(--stroke-200); /* 键盘焦点环线宽 */
+  /* 布局 */
+  --frame-gap: var(--size-6); /* 页面四周的外距 */
+  --panel-gap: var(--space-1); /* 侧边栏、会话列表、主区之间的间距 */
+  --page-inset: var(--size-20); /* 主内容的内边距 */
+  --header-height: var(--size-52); /* 顶部栏的高度 */
 
-  /* 状态过渡时长 */
-  --duration-color: var(--time-150); /* 文字、底色和边框变色 */
-  --duration-check-stroke: var(--time-240); /* 复选框绘制勾线 */
-  --duration-radio-select: var(--time-220); /* 单选框选中圆点放大 */
-  --duration-popup: var(--time-200); /* 上下文菜单显隐等短过渡 */
-  --duration-dialog-enter: var(--time-300); /* 模态弹窗、下拉选择和日期面板展开 */
-  --duration-dialog-exit: var(--time-250); /* 模态弹窗、下拉选择和日期面板收回 */
-  --duration-theme: var(--time-400); /* 主题从切换位置向外扩散 */
+  --rail-width: var(--size-52); /* 左侧图标栏宽度 */
+  --conversation-list-width: var(--size-240); /* 展开的会话列表宽度 */
 
-  /* 浮层显隐和主题扩散各自使用的缓动曲线。 */
-  --ease-popup: var(--easing-out);
-  --ease-dialog-exit: var(--easing-out); /* 按下关闭后立即收拢，末段逐渐放缓 */
-  --ease-theme: var(--easing-in-out);
-  --scale-dialog-enter: var(--scale-92); /* 弹窗和选择面板打开时的起始比例 */
-  --scale-dialog-exit: var(--scale-92); /* 弹窗和选择面板关闭时的结束比例 */
-  --dialog-travel-y: var(--size-6); /* 弹窗和选择面板展开或收回的垂直距离 */
+  --conversation-width: var(--size-736); /* 对话区最大宽度 */
+  --content-width: var(--size-880); /* 常规内容页最大宽度 */
+
+  /* 控件与列表项尺寸 */
+  --control-compact: var(--size-36); /* 普通按钮最小高度，也用作紧凑图标按钮的边长 */
+  --list-single: var(--size-36); /* 单行列表项最小高度 */
+  --list-multiline: var(--size-60); /* 多行列表项最小高度 */
 
   /* 开关轨道的外部尺寸和内部滑块尺寸。inset 从边框内侧量到滑块。 */
   --switch-width: var(--size-36);
@@ -252,15 +247,17 @@
   --switch-thumb-inset: var(--size-3);
   /* 滑块从关到开的水平位移，两端各留一份边框和内距。 */
   --switch-thumb-travel: calc(var(--switch-width) - 2 * var(--border-width) - 2 * var(--switch-thumb-inset) - var(--switch-thumb-size));
-  --switch-disabled-on-bg: var(--gray-350); /* 保持开启时的禁用轨道底色 */
 
   /* 连续值滑块的轨道高度和拖动圆点直径。 */
   --slider-track-height: var(--size-6);
   --slider-thumb-size: var(--size-16);
 
-  --control-compact: var(--size-36); /* 普通按钮最小高度，也用作紧凑图标按钮的边长 */
-  --list-single: var(--size-36); /* 单行列表项最小高度 */
-  --list-multiline: var(--size-60); /* 多行列表项最小高度 */
+  /* 浮层显隐和主题扩散各自使用的缓动曲线。 */
+  --ease-popup: var(--easing-out);
+  --ease-dialog-exit: var(--easing-out); /* 按下关闭后立即收拢，末段逐渐放缓 */
+  --ease-theme: var(--easing-in-out);
+  --scale-dialog-closed: var(--scale-92); /* 弹窗和选择面板收起时的缩放比例 */
+  --dialog-travel-y: var(--size-6); /* 弹窗和选择面板展开或收回的垂直距离 */
 }
 
 /* 深色主题沿用上面的用途，为背景、文字、阴影和控件状态重新配色。 */
@@ -269,32 +266,43 @@
   --surface: var(--gray-1000);
   --outer: var(--gray-1150);
   --sidebar: var(--surface);
-  --input: var(--gray-900);
   --panel: var(--gray-950);
-  --selected: var(--gray-800);
-  --hover: var(--gray-850);
-  --text: var(--gray-300);
-  --secondary: var(--gray-450);
-  --muted: var(--gray-500);
-  --line: var(--gray-750);
-  --input-line: var(--gray-700);
-  --strong: var(--gray-300);
-  --on-strong: var(--gray-1050);
-  --focus: var(--gray-550);
-  --popup-shadow: var(--shadow-geometry-300) var(--shadow-alpha-4);
-  --frame-shadow: var(--shadow-geometry-100) var(--shadow-alpha-5), var(--shadow-geometry-200) var(--shadow-alpha-6);
+
+  --input: var(--gray-900);
+  --bubble: var(--gray-900);
+  --track-bg: var(--gray-900);
+  --tab-bg: var(--gray-850);
   --secondary-bg: var(--gray-800);
   --avatar-bg: var(--gray-800);
   --reference-highlight-bg: var(--gray-800);
+  --strong: var(--gray-300);
+
+  --text: var(--gray-300);
+  --secondary: var(--gray-450);
+  --muted: var(--gray-500);
+  --on-strong: var(--gray-1050);
+
   --scrollbar-thumb: var(--gray-580);
+
+  --hover: var(--gray-850);
+  --selected: var(--gray-800);
   --pressed-bg: var(--gray-735);
   --pressed-strong-bg: var(--gray-425);
+
   --disabled-foreground: var(--gray-500);
   --disabled-bg: var(--gray-1000);
   --disabled-input-bg: var(--gray-900);
   --disabled-border: var(--gray-720);
-  --popup-bg: var(--panel);
   --switch-disabled-on-bg: var(--gray-750);
+
+  --line: var(--gray-750);
+  --input-line: var(--gray-700);
+  --focus: var(--gray-550);
+
+  --popup-shadow: var(--shadow-geometry-300) var(--shadow-alpha-4);
+  --frame-shadow: var(--shadow-geometry-100) var(--shadow-alpha-5), var(--shadow-geometry-200) var(--shadow-alpha-6);
+
+  --popup-bg: var(--panel);
 }
 
 /* 较窄的桌面窗口收紧主内容内边距。 */
