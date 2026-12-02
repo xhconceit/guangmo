@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { SendButton } from "@/features/conversation/components/send-button";
+import { IconButtonExample } from "./icon-button-example";
 
 export const metadata: Metadata = {
   title: "组件库 · 广莫",
@@ -73,6 +74,17 @@ export default function ComponentsPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="icon-buttons-heading"
+        className="grid gap-(--space-3) border-t border-line py-(--space-5) md:grid-cols-4"
+      >
+        <h2 id="icon-buttons-heading">图标按钮</h2>
+        <div className="grid min-w-0 gap-(--space-3) md:col-span-3">
+          <IconButtonExample size="sm" />
+          <IconButtonExample size="md" />
         </div>
       </section>
     </div>

@@ -43,7 +43,9 @@ export {
   CheckCircleIcon,
   DotsThreeIcon,
   LinkIcon,
+  MinusIcon,
   MoonIcon,
+  PlusIcon,
   PlusCircleIcon,
   SunIcon,
 } from "@phosphor-icons/react";
