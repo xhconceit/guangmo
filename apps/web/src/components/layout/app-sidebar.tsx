@@ -12,7 +12,7 @@ import {
   SunIcon
 } from "@/components/ui/Icon";
 import { IconButton } from "../ui/IconButton";
-import { useState } from "react";
+import { toggleTheme } from "./theme-preference";
 
 const navigation = [
   { href: "/", label: "对话", icon: ChatCircleIcon },
@@ -24,7 +24,6 @@ const navigation = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const [isDark, setIsDark] = useState(false)
 
   return (
     <div className="flex min-h-full flex-col">
@@ -77,9 +76,8 @@ export function AppSidebar() {
           title="切换亮暗模式"
           onClick={async (event) => {
             const root = document.documentElement;
-            const changeTheme = () => setIsDark(root.classList.toggle("theme-dark"));
             if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              changeTheme();
+              toggleTheme();
               return;
             }
 
@@ -87,7 +85,7 @@ export function AppSidebar() {
             const cssTime = themeStyle.getPropertyValue("--duration-400").trim().toLowerCase();
             const duration = parseFloat(cssTime) * (cssTime.endsWith("ms") ? 1 : 1000);
             if (!(duration > 0)) {
-              changeTheme();
+              toggleTheme();
               return;
             }
             const easing = themeStyle.getPropertyValue("--ease-theme").trim();
@@ -98,7 +96,7 @@ export function AppSidebar() {
               Math.max(x, window.innerWidth - x),
               Math.max(y, window.innerHeight - y)
             );
-            const transition = document.startViewTransition(changeTheme);
+            const transition = document.startViewTransition(toggleTheme);
             try {
               await transition.ready;
             } catch {
@@ -114,9 +112,8 @@ export function AppSidebar() {
             }, { duration, easing, pseudoElement: "::view-transition-new(root)" });
           }}
         >
-          {
-            isDark ? <SunIcon aria-hidden="true" /> : <MoonIcon aria-hidden="true" />
-          }
+          <MoonIcon aria-hidden="true" className="dark:hidden" />
+          <SunIcon aria-hidden="true" className="hidden dark:block" />
         </IconButton>
 
         <IconButton size="md" label="已连接的生活" title="已连接的生活">

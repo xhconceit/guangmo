@@ -20,7 +20,7 @@ export function AppShell({ sidebar, header, children }: AppShellProps) {
       <aside
         className="
           min-h-0 overflow-y-auto
-          rounded-(--radius-md) bg-surface
+          rounded-(--radius-md) bg-sidebar
           px-1 py-2"
       >
         {sidebar}

@@ -56,7 +56,7 @@ export function Textarea({
         "m-0 block w-full min-w-0 min-h-[52px]",
         "rounded-(--radius-lg) border-0 px-3 py-2",
         "bg-input-bg text-foreground",
-        "placeholder:text-muted",
+        "placeholder:text-secondary",
         autoResize
           ? "max-h-[160px] resize-none overflow-y-auto"
           : "resize-y",

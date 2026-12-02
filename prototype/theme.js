@@ -5,6 +5,13 @@ window.animateTheme = async function (button, apply) {
     apply();
     return;
   }
+  const style = getComputedStyle(document.documentElement);
+  const cssTime = style.getPropertyValue('--duration-400').trim().toLowerCase();
+  const duration = parseFloat(cssTime) * (cssTime.endsWith('ms') ? 1 : 1000);
+  if (!(duration > 0)) {
+    apply();
+    return;
+  }
   button.dataset.themeBusy = 'true';
   const bounds = button.getBoundingClientRect();
   const x = bounds.left + bounds.width / 2;
@@ -13,11 +20,10 @@ window.animateTheme = async function (button, apply) {
   const transition = document.startViewTransition(apply);
   try {
     await transition.ready;
-    const style = getComputedStyle(document.documentElement);
     await document.documentElement.animate({
       clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
     }, {
-      duration: parseFloat(style.getPropertyValue('--duration-400')),
+      duration,
       easing: style.getPropertyValue('--ease-theme').trim(),
       pseudoElement: '::view-transition-new(root)',
     }).finished;

@@ -24,8 +24,10 @@ small, .hint, .eyebrow, .footer, .message-author, .study-meta, .study-tag,
 }
 button { min-height: var(--control-compact); border-radius: var(--radius-md); }
 button, a, input, textarea, select, summary, .new-composer, .workspace-sidebar nav a::before {
-  transition: color var(--duration-150), background-color var(--duration-150), border-color var(--duration-150);
+  transition: var(--duration-150);
+  transition-property: color, background-color, border-color;
 }
+.study-passage button { transition-property: color, background-color, border-color, opacity; }
 .workspace-sidebar nav .ph-icon { transition: color var(--duration-150); }
 .sample-table tbody tr { transition: background-color var(--duration-150); }
 input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea, select, .field,

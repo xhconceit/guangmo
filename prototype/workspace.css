@@ -86,7 +86,7 @@ body{background:var(--outer);color:var(--text)}main{background:var(--surface)}.w
 .study-paper p{letter-spacing:.2px;margin:0}
 .study-passage{position:relative;padding:var(--space-3) var(--space-3);margin:0 calc(-1 * var(--space-3));border-radius:var(--radius-xs);border:1px solid transparent;scroll-margin-top:24px}
 .study-passage.is-cited{background:var(--reference-highlight-bg);border-color:transparent}
-.study-passage button{position:absolute;right:4px;bottom:-11px;z-index:1;min-height:24px;padding:var(--space-1) var(--space-2);background:var(--surface);box-shadow:0 0 0 1px var(--line);opacity:0;transition:opacity .15s}
+.study-passage button{position:absolute;right:4px;bottom:-11px;z-index:1;min-height:24px;padding:var(--space-1) var(--space-2);background:var(--surface);box-shadow:0 0 0 1px var(--line);opacity:0}
 .study-passage:hover button,.study-passage:focus-within button{opacity:1}
 .study-guide{padding:0 0 var(--space-5);margin:0 0 var(--space-3);border-bottom:1px solid var(--line);color:var(--secondary)}
 .study-guide::before{content:'阅读之前';display:block;color:var(--muted);margin-bottom:var(--space-1);letter-spacing:1px}
@@ -136,7 +136,6 @@ main:has(#learning.active)>.footer{display:none}
 #study-reference-status:not(:empty){margin:0 var(--space-5);padding:var(--space-1) var(--space-3);background:var(--panel);border-radius:var(--radius-xs);color:var(--secondary)}
 @media(min-width:1500px){.study-layout{grid-template-columns:minmax(0,1fr) 420px;gap:var(--space-7)}.study-paper{padding-top:var(--space-6)}}
 @media(max-width:1050px){.study-layout{grid-template-columns:minmax(0,1fr) 320px;gap:var(--space-4)}.study-paper{padding:var(--space-5)}.study-messages{padding:var(--space-3) var(--space-4) var(--space-5)}}
-@media(prefers-reduced-motion:reduce){.study-passage button{transition:none}}
 
 
 #learning[data-mode=workspace]>.study-toolbar,#learning[data-mode=workspace]>.study-layout{display:none}#learning[data-mode=reader] #lab-workspace{display:none}.lab-switch{display:flex;gap:var(--space-1);background:var(--panel);padding:var(--space-1);border-radius:var(--radius-sm)}.lab-switch button{border:0;background:none;border-radius:var(--radius-xs);padding:var(--space-1) var(--space-3);color:var(--secondary)}
