@@ -47,17 +47,18 @@ textarea, textarea.field, .lab-dialog textarea, #study-note-dialog textarea {
   border-radius: var(--radius-xl); box-shadow: var(--frame-shadow); padding: var(--space-4);
 }
 .lab-compose { margin: var(--space-3); }
-.new-composer:focus-within, #today .new-composer:focus-within, .study-composer form:focus-within, .lab-compose:focus-within {
-  border-color: var(--focus); outline: var(--focus-width) solid var(--focus); outline-offset: 2px; box-shadow: var(--frame-shadow);
-}
-:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: var(--focus-width) solid var(--focus); outline-offset: 2px; box-shadow: none;
-}
-textarea:focus, textarea:focus-visible, textarea.field:focus { outline: none; box-shadow: none; }
 input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=button], [type=submit], [type=reset], [type=color]) {
-  border: 0; outline: none; box-shadow: none;
+  border: 0; box-shadow: none;
 }
-::placeholder { color: var(--muted); opacity: 1; }
+:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible,
+:is(.new-composer, .study-composer form, .lab-compose):has(textarea:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+}
+:where(button, a, input, textarea, select, summary, [tabindex]):focus-visible { box-shadow: none; }
+:is(.new-composer, .study-composer form, .lab-compose) textarea:focus-visible { outline: none; }
+::placeholder { color: var(--secondary); opacity: 1; }
+:is(input, textarea):disabled::placeholder { color: var(--disabled-foreground); }
 button:not(:disabled):active, summary:active, .workspace-sidebar nav a:active::before {
   background: var(--pressed-bg); color: var(--text); opacity: 1;
 }
@@ -100,6 +101,17 @@ button:disabled, .field:disabled, .send:disabled, input:disabled, textarea:disab
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--frame-shadow);
+}
+.tab-switch > [aria-selected=true]::before,
+:is(.study-tabs, .lab-switch) > button[aria-pressed=true]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: var(--space-1);
+  width: 1em;
+  margin-inline: auto;
+  border-bottom: var(--border-width) solid currentColor;
+  pointer-events: none;
 }
 /* An inner border preserves tab dimensions and the separate keyboard focus ring. */
 :is(.study-tabs, .lab-switch) > button::after {
@@ -406,8 +418,6 @@ dialog[open]:not([data-closing]), dialog[open]:not([data-closing])::backdrop, .p
 .workspace-sidebar nav .ph-icon { width: 20px; height: 20px; font-size: 20px; }
 .workspace-sidebar nav a.active .ph-icon-regular { display: none; }
 .workspace-sidebar nav a.active .ph-icon-fill { display: inline-block; }
-.new-composer textarea::placeholder, .study-composer textarea::placeholder,
-.lab-compose textarea::placeholder, input::placeholder, textarea::placeholder { color: var(--secondary); }
 /* Keep shortcut pills and captions readable at every viewport. */
 #today .prompt-options button { min-height: var(--control-compact); }
 .component-gallery .icon { width: var(--control-compact); height: var(--control-compact); }
@@ -505,8 +515,8 @@ input[type=radio]:checked::before {
 :is(input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=button], [type=submit], [type=reset], [type=color], [type=hidden]), textarea, select):disabled:hover,
 #today .new-composer textarea:disabled {
   background: var(--disabled-input-bg);
+  color: var(--disabled-foreground);
 }
-.component-gallery input:disabled::placeholder { color: var(--disabled-foreground); }
 .component-gallery textarea:disabled { resize: none; }
 .component-gallery input[type=radio]:disabled::before {
   background: var(--disabled-foreground);

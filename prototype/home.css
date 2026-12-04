@@ -45,10 +45,6 @@ main:has(#today.active) .topbar {
   box-shadow: var(--frame-shadow);
 }
 
-#today .new-composer:focus-within {
-  border-color: var(--input-line);
-}
-
 #today .new-composer textarea {
   min-height: 88px;
   padding: 0 var(--space-1);

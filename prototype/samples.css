@@ -91,16 +91,14 @@ label { display: grid; gap: var(--space-1); font-size: var(--text-label); }
 input.field { border-radius: 999px; }
 textarea.field { display: block; border-radius: 20px; }
 .field:where(:not(:disabled):hover) { border-color: var(--input-line); }
-.field:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 15%, transparent); }
+.field:not(input, textarea):focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 15%, transparent); }
 input.field, textarea.field,
 input.field:hover, textarea.field:hover,
 input.field:focus, textarea.field:focus {
   border-color: transparent;
   box-shadow: none;
-  outline: none;
 }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-::placeholder { color: var(--muted); opacity: 1; }
 textarea { resize: vertical; }
 input, progress { accent-color: var(--strong); }
 [role=tabpanel], output { color: var(--secondary); }

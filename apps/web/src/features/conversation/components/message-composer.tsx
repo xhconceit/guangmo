@@ -16,7 +16,11 @@ export function MessageComposer({
   onSend
 }: MessageComposerProps) {
   return (<form
-    className="flex items-end gap-2"
+    className="
+      flex items-end gap-2 rounded-(--radius-xl)
+      has-[>textarea:focus-visible]:control-focus
+      [&>textarea:focus-visible]:outline-none
+    "
     onSubmit={(event) => {
       event.preventDefault()
       if (!value.trim()) return;

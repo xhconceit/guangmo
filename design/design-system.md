@@ -218,6 +218,7 @@
 | 提供需要弱化的文字操作，如取消编辑 | `Button`，`variant="ghost"` | 操作含义清楚，需要可见文字，但只需较低的视觉强调。 |
 | 在工具栏中提供纯图标操作 | `IconButton` | 通过 `label` 写明用途。默认点击区为 36 × 36px，`sm` 和 `md` 分别显示 18px 和 20px 的图标。 |
 | 跳转到另一个页面 | 站内使用 `Link`，外部地址使用 `<a>` | 目标有独立地址时使用链接。例如「查看项目」进入项目页，「保存项目」执行当前页操作。 |
+| 在同一页面切换并列内容，如资料概览和笔记 | `Tabs` | 每项对应一个内容面板。用 `label` 为标签组命名，暂不可用的项设置 `disabled`。 |
 | 输入一行文字，如项目名称或搜索词 | `Input` | 用于预期单行完成的输入。通过关联的 `label` 说明字段用途，占位文字可提供填写示例。 |
 | 编辑多行内容，如备注或说明 | `Textarea` | 适合需要分段书写的内容。可用 `rows` 设置初始可见行数，用户可手动调高输入框。 |
 | 输入内容时希望文本框随之增高 | `Textarea`，启用 `autoResize` | 内容增加时增高，删除时缩回，到达高度上限后在框内滚动。是否按 Enter 提交由具体使用场景决定。 |
@@ -309,10 +310,6 @@
 | 范围 | 当前可核对的差异 |
 | --- | --- |
 | 对话与普通内容页 | 会话列表、独立滚动、真实发送等见[对话页接入情况](../docs/对话页面规范.md#正式-web-实现缺口)。内容占位页限宽、通用控件、浮层和反馈的接入进度见[正式 Web 界面说明](../apps/web/README.md#界面实现)。 |
-| 标签页 | [原型标签组](../prototype/ui.css)已有选中底色和阴影，尚缺文字下方的选中短线。正式 Web 尚无通用标签页组件。 |
-| 正式单行输入 | [Input](../apps/web/src/components/ui/Input.tsx)提供原生输入与基础尺寸。启用和禁用的底色、占位色、禁用值颜色及项目焦点环尚待接入，传入的 `className` 也未合并到元素上。 |
-| 禁用占位文字 | [原型组件页样式](../prototype/ui.css)只对禁用的单行输入框覆盖占位色，多行仍使用 `--secondary`。 |
-| 文本输入焦点 | 正式 [Textarea](../apps/web/src/components/ui/Textarea.tsx)清除自身焦点环，[对话输入区](../apps/web/src/features/conversation/components/message-composer.tsx)尚未在文本框聚焦时显示外框焦点环。[原型](../prototype/ui.css)隐藏独立文本框的焦点环，组合区使用 `:focus-within`，焦点移到内部按钮时外框仍然高亮。 |
 | 正式代码字体 | [展示页](../docs/design-intro.css)的 `code` 使用 `--font-code`。[正式 Web 的基础样式](../apps/web/src/app/globals.css)尚未将行内代码和代码块的默认字体映射至该变量。 |
 | 页面语言 | [正式根布局](../apps/web/src/app/layout.tsx)将中文界面标记为 `lang="en"`，[组件示例页](<../apps/web/src/app/(workspace)/components/page.tsx>)局部覆盖为 `zh-CN`。读屏检查需覆盖普通页面。 |
 | 深色 Logo | [原型组件库](../prototype/gallery.css)对正式 SVG 使用 `invert(1)`，其标准色反转后为 `#D8D6D4`。[品牌说明](./README.md)列出的白色反显是可选方案。 |
@@ -327,6 +324,6 @@
 | 设计变量 | [设计变量展示页](../docs/广莫设计系统.html#tokens) | 直观比较各档设计值，并查看排版、圆角和动效示例。 |
 | 基础样式 | [全局样式入口](../apps/web/src/app/globals.css) | 查阅样式加载顺序、设计变量对应的 Tailwind 工具类，以及焦点和状态过渡的共用写法。 |
 | 基础样式 | [基础排版样式](../apps/web/src/app/typography.css) | 查询标题、正文、控件标签和辅助文字默认使用的字号、字重与行高。 |
-| 组件示例 | [正式 Web 组件展示页源码](<../apps/web/src/app/(workspace)/components/page.tsx>) | 查看按钮、图标按钮和多行输入框的调用示例。启动 Web 应用后可访问 `/components` 体验。 |
+| 组件示例 | [正式 Web 组件展示页源码](<../apps/web/src/app/(workspace)/components/page.tsx>) | 在 `/components` 体验按钮、图标按钮、单行和多行输入框及标签页，并查看对应的调用示例。 |
 | 组件实现 | [正式 Web 基础组件](../apps/web/src/components/ui/) | 复用组件前，核对支持的属性、变体、默认行为和交互状态。 |
 | 交互原型 | [原型组件展示页](../prototype/components.html) | 体验控件的外观、状态与动效，作为设计参考。 |

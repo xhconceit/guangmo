@@ -1,4 +1,4 @@
-/* Desktop component catalog. Control previews use the shared UI styles. */
+/* Component catalog. Control previews use the shared UI styles. */
 .component-gallery .gallery-header {
   justify-content: flex-start;
   gap: var(--space-3);
@@ -50,7 +50,7 @@
 .component-gallery .samples { row-gap: var(--space-7); }
 .component-group {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-4);
   align-items: stretch;
   min-width: 0;
@@ -137,6 +137,42 @@
   font-variant-numeric: var(--numeric-tabular);
 }
 .progress-example progress { width: 100%; }
+
+@media (width < 48rem) {
+  .component-gallery .gallery-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--page-inset);
+  }
+  .catalog {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 var(--space-3);
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .catalog > div { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .catalog > div + div { margin-top: var(--space-2); }
+}
+
+@media (width < 36rem) {
+  .component-gallery .gallery-header, .demo-stage, .component-group > section > h3, .button-sizes {
+    padding-inline: var(--space-3);
+  }
+  #textarea .demo-stage { grid-template-columns: minmax(0, 1fr); }
+  .button-specimens :is(th, td), .button-specimens th:first-child { padding-inline: var(--space-1); }
+  .button-specimens th { white-space: nowrap; }
+  .button-specimens button { text-wrap: balance; }
+  .button-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: start; }
+  .button-sizes > span { grid-column: 1 / -1; }
+  .button-sizes button { grid-row: 2; }
+  .button-sizes small { grid-row: 3; }
+  .button-sizes > small + button { margin-left: 0; }
+  .progress-example { grid-template-columns: minmax(0, 1fr) auto; }
+  .progress-example label, .progress-example button { grid-column: 1 / -1; }
+  .progress-example button { justify-self: start; }
+}
 
 /* 设计系统页嵌入同一组真实控件，独立组件库保留完整目录和示例。 */
 .motion-preview .component-gallery {

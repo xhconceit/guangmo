@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { Tabs } from "@/components/ui/Tabs";
+import { Textarea } from "@/components/ui/Textarea";
 import { SendButton } from "@/features/conversation/components/send-button";
 import { IconButtonExample } from "./icon-button-example";
-import { Textarea } from "@/components/ui/Textarea";
 
 export const metadata: Metadata = {
   title: "组件库 · 广莫",
@@ -90,9 +92,27 @@ export default function ComponentsPage() {
       </section>
 
 
+      <section aria-labelledby="input-heading" className="grid gap-3 border-t border-line py-5">
+        <h2 id="input-heading">单行输入框</h2>
+        <div className="grid items-start gap-x-4 gap-y-3 p-(--space-5) sm:grid-cols-2">
+          <label className="grid gap-2">
+            资料标题
+            <Input placeholder="例如：阅读笔记" />
+          </label>
+          <label className="grid gap-2 text-disabled">
+            资料编号（禁用）
+            <Input defaultValue="DOC-001" disabled />
+          </label>
+          <label className="grid gap-2 text-disabled">
+            搜索资料（禁用）
+            <Input type="search" placeholder="搜索资料" disabled />
+          </label>
+        </div>
+      </section>
+
       <section aria-labelledby="textarea-heading" className="grid gap-3 border-t border-line py-5">
         <h2 id="textarea-heading">多行输入框</h2>
-       <div className="grid items-start gap-x-4 gap-y-3 p-(--space-5) sm:grid-cols-2">
+        <div className="grid items-start gap-x-4 gap-y-3 p-(--space-5) sm:grid-cols-2">
           <label className="grid gap-2">
             备注
             <Textarea rows={3} className="min-h-24" placeholder="输入备注" />
@@ -115,11 +135,22 @@ export default function ComponentsPage() {
 
           <label className="grid cursor-not-allowed gap-2 text-disabled">
             消息（禁用）
-            <Textarea autoResize defaultValue="当前会话已结束" disabled />
+            <Textarea autoResize placeholder="输入消息" disabled />
           </label>
         </div>
       </section>
 
+      <section aria-labelledby="tabs-heading" className="grid gap-3 border-t border-line py-5">
+        <h2 id="tabs-heading">标签页</h2>
+        <Tabs
+          label="资料视图"
+          items={[
+            { id: "overview", label: "概览", content: "共 3 份学习资料" },
+            { id: "notes", label: "笔记", content: "暂无笔记" },
+            { id: "archive", label: "归档", content: null, disabled: true },
+          ]}
+        />
+      </section>
     </div>
   );
 }
