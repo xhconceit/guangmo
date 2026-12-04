@@ -7,7 +7,7 @@
 }
 .gallery-header > a { display: inline-flex; align-items: center; gap: var(--space-2); }
 .gallery-header img { width: 24px; height: 24px; }
-.theme-dark .gallery-header img { filter: invert(1); }
+.theme-dark .gallery-header img { filter: brightness(0) invert(1); }
 .gallery-header > span { color: var(--muted); }
 .component-gallery .gallery-header h1 {
   margin: 0;

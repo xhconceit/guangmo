@@ -2,13 +2,28 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="">
 <title>广莫 / Guangmo · 个人 Agent</title>
+<script>
+const previewParams = new URLSearchParams(location.search);
+const isConversationPreview = window.parent !== window && previewParams.get('preview') === 'conversation';
+try {
+  const theme = isConversationPreview ? previewParams.get('theme') : localStorage.getItem('guangmo-theme');
+  document.documentElement.classList.toggle('theme-dark', theme === 'dark');
+} catch {}
+</script>
 <link rel="icon" type="image/svg+xml" href="../design/guangmo-logo-river.svg">
 
 <link rel="stylesheet" href="./workspace.css">
 <link rel="stylesheet" href="./home.css">
 <link rel="stylesheet" href="./theme.css">
+<script>
+function syncThemeColor() {
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+}
+syncThemeColor();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
 <link rel="stylesheet" href="./ui.css">
@@ -136,21 +151,20 @@ function requestNewChat(){if(input.value.trim()){openModal('新建对话','放�
 $('#new-chat').onclick=requestNewChat;$('#history-new-chat').onclick=requestNewChat;
 function resetChat(){page('today');history.replaceState(null,'','#today');$('#chat-result').replaceChildren();$('#chat-result').hidden=true;$('.chat-home').classList.remove('has-messages');input.value='';$('#file-input').value='';$('#attachment-label').textContent='';$('#attachment-label').title='';$('#chat-error').hidden=true;input.removeAttribute('aria-invalid');closeContext();syncInput();input.focus()}
 const themeToggle = $('#theme-toggle');
-const previewParams = new URLSearchParams(location.search);
-const isConversationPreview = window.parent !== window && previewParams.get('preview') === 'conversation';
 
-function setTheme(dark) {
-  document.documentElement.classList.toggle('theme-dark', dark);
+function syncThemeToggle() {
+  const dark = document.documentElement.classList.contains('theme-dark');
   themeToggle.title = dark ? '切换亮色主题' : '切换暗色主题';
   themeToggle.setAttribute('aria-label', themeToggle.title);
   themeToggle.setAttribute('aria-pressed', String(dark));
-  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
-  if (!isConversationPreview) {
-    try { localStorage.setItem('guangmo-theme', dark ? 'dark' : 'light'); } catch {}
-  }
 }
+function setTheme(dark) {
+  document.documentElement.classList.toggle('theme-dark', dark);
+  syncThemeColor();
+  syncThemeToggle();
+}
+syncThemeToggle();
 if (isConversationPreview) {
-  setTheme(previewParams.get('theme') === 'dark');
   const reply = $('#weekend-reply').content.firstElementChild.cloneNode(true);
   appendConversationTurn('周三晚上没空了，想把这周的阅读挪到周末。怎么安排？', reply);
   window.addEventListener('message', event => {
@@ -158,16 +172,14 @@ if (isConversationPreview) {
     const theme = event.data.theme;
     if (theme === 'light' || theme === 'dark') setTheme(theme === 'dark');
   });
-} else {
-  let savedTheme;
-  try { savedTheme = localStorage.getItem('guangmo-theme'); } catch {}
-  setTheme(savedTheme === 'dark');
 }
 themeToggle.onclick = () => animateTheme(themeToggle, () => {
   const dark = !document.documentElement.classList.contains('theme-dark');
   setTheme(dark);
   if (isConversationPreview) {
     window.parent.postMessage({ type: 'guangmo-preview-theme', theme: dark ? 'dark' : 'light' }, '*');
+  } else {
+    try { localStorage.setItem('guangmo-theme', dark ? 'dark' : 'light'); } catch {}
   }
 });
 </script>

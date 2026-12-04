@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageContent } from "@/components/layout/page-content";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Tabs } from "@/components/ui/Tabs";
@@ -43,7 +44,7 @@ const sizeExamples = [
 
 export default function ComponentsPage() {
   return (
-    <div lang="zh-CN" className="mx-auto max-w-content">
+    <PageContent>
       <h1>
         组件库
       </h1>
@@ -151,6 +152,6 @@ export default function ComponentsPage() {
           ]}
         />
       </section>
-    </div>
+    </PageContent>
   );
 }

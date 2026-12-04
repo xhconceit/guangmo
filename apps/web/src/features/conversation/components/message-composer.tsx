@@ -7,13 +7,15 @@ type MessageComposerProps = {
   value: string;
   onValueChange: (value: string) => void;
   onSend: () => void;
+  sending?: boolean;
 }
 
 
 export function MessageComposer({
   value,
   onValueChange,
-  onSend
+  onSend,
+  sending = false
 }: MessageComposerProps) {
   return (<form
     className="
@@ -23,13 +25,13 @@ export function MessageComposer({
     "
     onSubmit={(event) => {
       event.preventDefault()
-      if (!value.trim()) return;
+      if (sending || !value.trim()) return;
       onSend()
     }}
   >
     <Textarea
       autoResize
-      className="flex-1"
+      className="flex-1 [@media(max-height:20rem)]:max-h-[50dvh]"
       aria-label="信息内容"
       placeholder="输入信息..."
       value={value}
@@ -58,6 +60,6 @@ export function MessageComposer({
         event.currentTarget.form?.requestSubmit()
       }}
     />
-    <SendButton type="submit" disabled={!value.trim()} />
+    <SendButton type="submit" disabled={sending || !value.trim()} />
   </form>)
 }
