@@ -67,10 +67,10 @@
 | 公共变量 | 浅色主题 | 深色主题 | 用途 |
 | --- | --- | --- | --- |
 | `--text` | `var(--gray-1100)` | `var(--gray-300)` | 标题、正文和主要文字。 |
-| `--secondary` | `var(--gray-650)` | `var(--gray-450)` | 启用输入框的占位文字、次级按钮文字和次要图标。 |
+| `--secondary` | `var(--gray-650)` | `var(--gray-450)` | 启用的单行和多行输入框的占位文字、次级按钮文字和次要图标。 |
 | `--muted` | `var(--gray-600)` | `var(--gray-500)` | 作者署名、更新时间等辅助信息。 |
 | `--on-strong` | `var(--gray-0)` | `var(--gray-1050)` | 强调底色上的文字和图标，与 `--strong` 搭配。 |
-| `--disabled-foreground` | `var(--gray-625)` | `var(--gray-500)` | 禁用控件的名称、当前值和图标。 |
+| `--disabled-foreground` | `var(--gray-625)` | `var(--gray-500)` | 禁用控件的名称、当前值和图标。单行和多行输入框禁用后，占位文字也使用此色。 |
 
 #### 页面与内容背景
 
@@ -93,7 +93,7 @@
 | `--strong` | `var(--gray-1100)` | `var(--gray-300)` | 主按钮等强调控件的默认底色。 |
 | `--secondary-bg` | `var(--gray-350)` | `var(--gray-800)` | 次级按钮的默认底色。 |
 | `--hover` | `var(--gray-200)` | `var(--gray-850)` | 指针悬停时的底色，例如次级按钮或文本按钮的悬停态。 |
-| `--selected` | `var(--gray-350)` | `var(--gray-800)` | 导航项保持选中时的底色。标签页的选中底色见[待确认事项](#待确认事项)。 |
+| `--selected` | `var(--gray-350)` | `var(--gray-800)` | 侧栏导航项保持选中时的底色。 |
 | `--pressed-bg` | `var(--gray-375)` | `var(--gray-735)` | 普通控件被按住时的底色。 |
 | `--pressed-strong-bg` | `var(--gray-825)` | `var(--gray-425)` | 主按钮等强调控件被按住时的底色。 |
 | `--disabled-bg` | `var(--gray-50)` | `var(--gray-1000)` | 主按钮、次级按钮等控件禁用时的底色。 |
@@ -102,6 +102,8 @@
 | `--track-bg` | `var(--gray-150)` | `var(--gray-900)` | 进度条、滑块尚未填充的轨道底色。 |
 | `--scrollbar-thumb` | `var(--gray-560)` | `var(--gray-580)` | 滚动条滑块的颜色。 |
 | `--scrollbar-track` | `var(--transparent)` | `var(--transparent)` | 滚动条底轨，两个主题下均透明。 |
+
+标签组以 `--tab-bg` 为底色。选中标签使用 `--surface` 和 `--frame-shadow`，在文字下方用短线标出当前项。焦点环独立跟随键盘焦点，选中短线跟随当前显示的标签页。
 
 #### 浮层与遮罩背景
 
@@ -119,6 +121,8 @@
 | `--input-line` | `var(--gray-400)` | `var(--gray-700)` | 输入区的边框。 |
 | `--disabled-border` | `var(--gray-400)` | `var(--gray-720)` | 禁用控件的边框。 |
 | `--focus` | `var(--gray-600)` | `var(--gray-550)` | 键盘焦点指示色，帮助用户辨认当前操作位置。 |
+
+文本输入的键盘焦点环使用 `--focus-width`（2px）和 `--focus`。独立的单行或多行输入框在自身边界显示焦点环。组合输入区内的文本框获得焦点时，仅在组合区外框显示一圈。焦点移到发送等内部按钮时，外框焦点环消失，由当前按钮显示自己的焦点环。
 
 ### 品牌色
 
@@ -291,21 +295,12 @@
 - [ ] **主题恢复**　分别在首次打开、切换主题、刷新及重新打开时观察首帧。
 - [ ] **对比度**　在实际背景上测量，包括半透明浮层。普通文字至少 4.5∶1，大号文字至少 3∶1，必要图标、控件边界和焦点指示至少 3∶1。[文字判定条件](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [非文字判定条件](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
 - [ ] **键盘与选择控件**　用 `Tab` 和 `Shift + Tab` 走完流程，同时辨认焦点与选中态。检查标签点击、开关整行点击、方向键调节滑块及禁用后能否阻止操作。
+- [ ] **输入状态**　分别检查单行和多行输入框在禁用时的空值和有值状态。用键盘聚焦独立输入框，再在对话输入区填入文字，移到发送按钮并返回，逐步核对[焦点环的位置](#边框与焦点)。
 - [ ] **读屏**　检查页面语言、图标按钮及字段的名称、当前导航项（`aria-current="page"`）和禁用状态（原生控件用 `disabled`）。选择控件应读出类型和状态，滑块与进度条应读出当前值，进度条应有名称，装饰图标应被跳过。
 - [ ] **操作反馈**　提交后立即再次触发，再分别模拟成功与失败，检查操作次数、就地提示和草稿保留情况。
 - [ ] **空状态**　先打开空列表，再让非空列表的搜索落空，分别检查文案和后续操作。
 - [ ] **系统偏好**　分别开启「减少动态效果」与「减少透明效果」，检查面板、遮罩和主题切换是否符合[视觉效果与动效](#视觉效果与动效)。
 - [ ] **窗口与长内容**　拖动窗口从宽到窄，再用长标题和长正文检查一次。文字能换行，主要操作可触达，页面没有意外的横向滚动。
-
-## 待确认事项
-
-以下情况在规范与实现中有不同表现，确认前不作为统一的样式要求。
-
-| 事项 | 已有依据与需要决定的问题 |
-| --- | --- |
-| 标签页的选中底色 | 原约定为 `--selected`，[原型](../prototype/ui.css)中的选中指示面用 `--surface` 和 `--frame-shadow`。需决定标签是否与导航共用选中色。 |
-| 禁用多行输入框的占位色 | [正式 Textarea](../apps/web/src/components/ui/Textarea.tsx)的禁用占位文字使用 `--disabled-foreground`。[原型](../prototype/ui.css)只对禁用单行输入框覆盖占位色，多行仍使用 `--secondary`。需确认禁用占位文字是否与禁用值共用前景色。 |
-| 文本输入的键盘焦点 | 旧约定允许独立文本框无焦点描边，同时要求焦点可辨。[正式多行输入框](../apps/web/src/components/ui/Textarea.tsx)清除描边和阴影，[原型](../prototype/ui.css)的组合输入区由容器显示焦点。需确定独立与组合输入各由哪一层提供什么可见反馈。 |
 
 ## 实现差异
 
@@ -314,7 +309,10 @@
 | 范围 | 当前可核对的差异 |
 | --- | --- |
 | 对话与普通内容页 | 会话列表、独立滚动、真实发送等见[对话页接入情况](../docs/对话页面规范.md#正式-web-实现缺口)。内容占位页限宽、通用控件、浮层和反馈的接入进度见[正式 Web 界面说明](../apps/web/README.md#界面实现)。 |
-| 正式单行输入 | [Input](../apps/web/src/components/ui/Input.tsx)提供原生输入与基础尺寸。输入底色、占位色和禁用底色尚待接入，传入的 `className` 也未合并到元素上。 |
+| 标签页 | [原型标签组](../prototype/ui.css)已有选中底色和阴影，尚缺文字下方的选中短线。正式 Web 尚无通用标签页组件。 |
+| 正式单行输入 | [Input](../apps/web/src/components/ui/Input.tsx)提供原生输入与基础尺寸。启用和禁用的底色、占位色、禁用值颜色及项目焦点环尚待接入，传入的 `className` 也未合并到元素上。 |
+| 禁用占位文字 | [原型组件页样式](../prototype/ui.css)只对禁用的单行输入框覆盖占位色，多行仍使用 `--secondary`。 |
+| 文本输入焦点 | 正式 [Textarea](../apps/web/src/components/ui/Textarea.tsx)清除自身焦点环，[对话输入区](../apps/web/src/features/conversation/components/message-composer.tsx)尚未在文本框聚焦时显示外框焦点环。[原型](../prototype/ui.css)隐藏独立文本框的焦点环，组合区使用 `:focus-within`，焦点移到内部按钮时外框仍然高亮。 |
 | 正式代码字体 | [展示页](../docs/design-intro.css)的 `code` 使用 `--font-code`。[正式 Web 的基础样式](../apps/web/src/app/globals.css)尚未将行内代码和代码块的默认字体映射至该变量。 |
 | 页面语言 | [正式根布局](../apps/web/src/app/layout.tsx)将中文界面标记为 `lang="en"`，[组件示例页](<../apps/web/src/app/(workspace)/components/page.tsx>)局部覆盖为 `zh-CN`。读屏检查需覆盖普通页面。 |
 | 深色 Logo | [原型组件库](../prototype/gallery.css)对正式 SVG 使用 `invert(1)`，其标准色反转后为 `#D8D6D4`。[品牌说明](./README.md)列出的白色反显是可选方案。 |
