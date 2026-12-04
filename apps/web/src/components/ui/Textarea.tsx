@@ -1,3 +1,4 @@
+"use client";
 import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
 type TextareaProps = ComponentPropsWithoutRef<"textarea"> & {
@@ -53,13 +54,14 @@ export function Textarea({
       className={[
         "m-0 block w-full min-w-0 min-h-13",
         "rounded-lg border-0 px-3 py-2",
-        "bg-input-bg text-foreground",
-        "placeholder:text-secondary",
+        "bg-input-bg text-foreground control-transition",
+       "placeholder:text-secondary",
+"[scrollbar-color:var(--scrollbar-thumb)_var(--scrollbar-track)]",
         autoResize
           ? "max-h-40 resize-none overflow-y-auto"
           : "resize-y",
         "focus:outline-none focus:shadow-none",
-        "disabled:cursor-not-allowed disabled:bg-disabled-input disabled:text-disabled disabled:placeholder:text-disabled",
+        "disabled:cursor-not-allowed disabled:resize-none disabled:bg-disabled-input disabled:text-disabled disabled:placeholder:text-disabled",
         className
       ].filter(Boolean).join(" ")}
     >

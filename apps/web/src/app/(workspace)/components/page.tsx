@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { SendButton } from "@/features/conversation/components/send-button";
 import { IconButtonExample } from "./icon-button-example";
+import { Textarea } from "@/components/ui/Textarea";
 
 export const metadata: Metadata = {
   title: "组件库 · 广莫",
@@ -87,6 +88,38 @@ export default function ComponentsPage() {
           <IconButtonExample size="md" />
         </div>
       </section>
+
+
+      <section aria-labelledby="textarea-heading" className="grid gap-3 border-t border-line py-5">
+        <h2 id="textarea-heading">多行输入框</h2>
+       <div className="grid items-start gap-x-4 gap-y-3 p-(--space-5) sm:grid-cols-2">
+          <label className="grid gap-2">
+            备注
+            <Textarea rows={3} className="min-h-24" placeholder="输入备注" />
+          </label>
+
+          <label className="grid gap-2">
+            消息
+            <Textarea autoResize placeholder="输入消息" />
+          </label>
+
+          <label className="grid cursor-not-allowed gap-2 text-disabled">
+            备注（禁用）
+            <Textarea
+              rows={3}
+              className="min-h-24"
+              defaultValue="已归档的备注"
+              disabled
+            />
+          </label>
+
+          <label className="grid cursor-not-allowed gap-2 text-disabled">
+            消息（禁用）
+            <Textarea autoResize defaultValue="当前会话已结束" disabled />
+          </label>
+        </div>
+      </section>
+
     </div>
   );
 }
